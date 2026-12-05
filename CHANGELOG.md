@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+### Added
+
+- French: the player's words (`STRINGS.fr`), the board and material names in its menus, and the challenge packs' titles and goal names, chosen by `language: "fr"` or `lang="fr"` (any `fr-*` tag; `ja-*` tags now count as Japanese too). The board, material and "custom board" names that were written inline in the player are now in `STRINGS` in all three languages. New review lists `docs/strings-ja.md` and `docs/strings-fr.md`, held by `test/strings.test.mjs`, which also checks every language has every key. The builder and embed page offer French.
+
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [0.3.1] - 2026-10-31

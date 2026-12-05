@@ -56,17 +56,6 @@ export type Player = {
   set: (changes: Pick<MountOptions, "language" | "material" | "theme" | "justBoard">) => void;
   destroy: () => void;
 };
-const LABELS: Record<Shape, [string, string]> = {
-  english: ["English cross", "イギリス盤"],
-  triangle: ["Triangle", "三角盤"],
-  european: ["European challenge", "ヨーロッパ盤チャレンジ"],
-  diamond: ["Diamond challenge", "ひし形盤チャレンジ"],
-  heart: ["Heart challenge", "ハート盤チャレンジ"],
-  star: ["Star challenge", "星形盤チャレンジ"],
-  hexagon: ["Hexagon challenge", "六角盤チャレンジ"],
-  wide: ["Wide challenge · 9 × 5", "横長盤 · 9 × 5"],
-  tall: ["Tall challenge · 5 × 9", "縦長盤 · 5 × 9"],
-};
 const SHAPE_NOTES: Record<Shape, [string, string]> = {
   english: [
     "The classic cross: jump horizontally or vertically and finish at the centre.",
@@ -218,14 +207,14 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
       for (const s of SHAPES) {
         const o = document.createElement("option");
         o.value = s;
-        o.textContent = LABELS[s][lang === "ja" ? 1 : 0];
+        o.textContent = text[`shape_${s}`];
         o.selected = s === shape;
         selector.append(o);
       }
       if (custom) {
         const o = document.createElement("option");
         o.value = "custom";
-        o.textContent = lang === "ja" ? "自分の盤" : "Custom board";
+        o.textContent = text.customBoard;
         o.selected = true;
         selector.append(o);
       }
@@ -251,7 +240,7 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
       for (const m of MATERIALS) {
         const o = document.createElement("option");
         o.value = m;
-        o.textContent = lang === "ja" ? { stone: "石", wood: "木", glass: "ガラス" }[m] : m;
+        o.textContent = text[`material_${m}`];
         o.selected = material === m;
         materials.append(o);
       }

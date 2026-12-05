@@ -11,7 +11,7 @@ Nine outlines, custom rectangles, seeded solvable challenges and accessible Engl
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/tobiishi/docs/api/main/index.html"><img alt="3.8 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-3.8%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/tobiishi/docs/api/main/index.html"><img alt="4.0 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-4.0%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tobiishi#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -67,7 +67,7 @@ Or in a page, with nothing else to set up:
 <tobiishi-game shape="triangle" language="en" material="wood"></tobiishi-game>
 ```
 
-The player takes the board, the jumps, Undo, Restart, a new challenge and a hint, and speaks English or Japanese. The same game from a script, in a page you already have:
+The player takes the board, the jumps, Undo, Restart, a new challenge and a hint, and speaks English, Japanese or French. The same game from a script, in a page you already have:
 
 ```ts no-run
 import { mount } from "@johnmorrisdotca/tobiishi/play";
@@ -80,7 +80,7 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 
 - **Puzzle sites and apps** that need a playable board and an immutable rules engine: the position, the jump, Undo, a saved-game code and a check that a position is solved, as plain functions with no DOM.
 - **Teachers and learners** exploring jumps, board geometry and solvability: nine outlines on a square lattice and a triangular one, a bounded solver and challenges whose answers can be replayed.
-- **Players** who enjoy the classic cross, the triangle, hearts, stars and short goal challenges, in English or Japanese, by touch, mouse or keyboard.
+- **Players** who enjoy the classic cross, the triangle, hearts, stars and short goal challenges, in English, Japanese or French, by touch, mouse or keyboard.
 - **Anyone who needs a board of their own**: `makeBoard` takes any set of integer holes, and the player and the drawing follow its geometry.
 
 ## Features
@@ -88,7 +88,7 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 - **Nine boards**, from the English cross and the triangle to a heart, a star and a hexagon, and any rectangle you ask for, each with its jumps, undo and a saved-game code. See [Boards](#boards).
 - **Seeded challenges that can be solved**, grown backward from one peg, each carrying an answer that is replayed; and nine named packs of short goal challenges, 81 in all. See [Short goal challenge packs](#short-goal-challenge-packs).
 - **A bounded solver**, hints along a proved answer, and a `helped` mark so a host can score assisted play apart. See [The engine](#the-engine).
-- **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English and Japanese. See [Draw and custom element](#draw-and-custom-element) and [Accessibility](#accessibility).
+- **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English, Japanese and French. See [Draw and custom element](#draw-and-custom-element) and [Accessibility](#accessibility).
 - **A pure, immutable engine** and a custom element, with no DOM in the core, so servers and workers can import it.
 - **Zero runtime dependencies.**
 
@@ -704,7 +704,7 @@ tobiishi-game { --accent: #8a1c1c; --surface: #fffdf8; }
 - **Contrast.** On the `stone` board a peg is 13.9:1 against the board and the accent ring 4.8:1. The `wood` and `glass` pegs are 2.5:1 and 2.9:1 against their boards, under the 3:1 that WCAG 2.2 asks of a graphic, so `stone` is the default and the material to use where that matters.
 - **Touch targets.** Buttons and menus are at least 44 px high. A hole is a button about 10% of the board's width: 64 px on the English cross at the player's full width of 600 px, but about 28 px on a phone on a board nine holes across (the heart, the wide board), which is under the 44 px that is the usual minimum. The buttons of two neighbouring holes do not overlap, but the gap between them is only a fifth of a hole's width, so on a phone a tap can land on the wrong hole. It is a known shortfall.
 - **Reduced motion.** Nothing in the drawing or the player moves, so `prefers-reduced-motion` has nothing to change.
-- **Language.** The player's words are English and Japanese, chosen by `language`; set the host page's `lang` to match.
+- **Language.** The player's words are English, Japanese and French, chosen by `language` (or the element's or page's `lang`, any `ja-*` or `fr-*` tag); set the host page's `lang` to match. The challenge packs' titles and goal names are in all three. Every word is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), made and held by `test/strings.test.mjs`; **the Japanese and French are not yet reviewed by a native reader.** The demo page switches between English and Japanese; its builder and embed page also offer French.
 
 ## Browser support
 
@@ -844,7 +844,7 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.3.1, changes nothing a player sees.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.4.0, adds French to the player and the challenge packs.
 
 ## Licence
 

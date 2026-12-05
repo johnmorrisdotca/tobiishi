@@ -146,7 +146,7 @@ const options = [
     "choice",
     ["Language", "Controls and spoken holes."],
     ["読み上げる言語", "操作ボタンと穴の読み上げに使います。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

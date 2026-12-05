@@ -268,7 +268,7 @@ export class TobiishiGame extends ElementBase {
       glass: { board: "#162e35", hole: "#59686b", peg: "#a3d7e3", edge: "#5893a2", accent: "#ff8a6b" },
     };
     return {
-      language: language === "ja" ? "ja" : "en",
+      language: (["ja", "fr"] as const).find((code) => language?.toLowerCase().startsWith(code)) ?? "en",
       material: chosen,
       theme: dark ? { ...palette[chosen], ...this.#options.theme } : this.#options.theme,
       justBoard: this.hasAttribute("controls")
