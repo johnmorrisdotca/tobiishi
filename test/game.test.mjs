@@ -113,6 +113,31 @@ test("save rejects corrupt, illegal, oversized, and wrong version payloads", () 
   assert.equal(gameFromCode("bad"), null);
   assert.equal(gameFromCode("a".repeat(50001)), null);
 });
+
+test("untargeted saves replay without trusting invalid starts or move lists", () => {
+  const board = makeBoard("Three holes", [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 2, y: 0 },
+  ]);
+  const original = newGame(board, [true, true, false]);
+  const solved = jumpAt(original, 0, 2);
+  const save = gameCode(solved);
+  assert.deepEqual(gameFromCode(save), solved);
+  assert.equal(gameFromCode(save).target, null);
+
+  const data = JSON.parse(save);
+  for (const corrupt of [
+    { start: [false, false, false] },
+    { start: [1, 1, 0] },
+    { moves: { from: 0, to: 2 } },
+    { moves: [null] },
+    { moves: [[0.5, 2]] },
+    { moves: Array.from({ length: 128 }, () => [0, 2]) },
+  ]) {
+    assert.equal(gameFromCode(JSON.stringify({ ...data, ...corrupt })), null);
+  }
+});
 test("configurable cells copy inputs and validate holes", () => {
   const cells = [
     { x: 0, y: 0 },
@@ -130,6 +155,20 @@ test("configurable cells copy inputs and validate holes", () => {
   );
   assert.throws(() => makeBoard("bad", [{ x: NaN, y: 0 }]));
   assert.throws(() => generate(b, "x", 3));
+});
+
+test("generation keeps the requested goal when the board cannot support the requested length", () => {
+  const board = makeBoard("Three holes", [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 2, y: 0 },
+  ]);
+  const challenge = generate(board, "short", 2, 2);
+  assert.equal(challenge.game.target, 2);
+  assert.deepEqual(challenge.answer, [{ from: 0, over: 1, to: 2 }]);
+  assert.equal(isGameSolved(jumpAt(challenge.game, 0, 2)), true);
+  assert.throws(() => generate(board, "short", 1, 1), /Board has no challenge/);
+  assert.throws(() => generate(board, "short", 1, 3), /Invalid goal hole/);
 });
 test("draw is deterministic and escapes user theme and title", () => {
   const g = classicEnglish().game;
