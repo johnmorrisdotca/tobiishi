@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { boundsOf, draw, pointOf } from "../dist/draw-entry.js";
+import { test } from "vitest";
+import { boundsOf, draw, pointOf } from "../src/draw-entry.js";
 import {
   boardOf,
   classicEnglish,
@@ -23,7 +23,7 @@ import {
   solve,
   TRIANGLE_STEPS,
   undo,
-} from "../dist/index.js";
+} from "../src/index.js";
 
 test("board geometry and exact hole counts", () => {
   for (const [shape, n] of [

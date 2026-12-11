@@ -1,14 +1,14 @@
-// Vitest runs the family's shared tests (the family's files and its thumbnails) and the README's; the package's own tests use node:test and Playwright.
 import { defineConfig } from "vitest/config";
+
 export default defineConfig({
   test: {
-    include: [
-      "test/family.test.js",
-      "test/family-thumbnail.test.js",
-      "test/readme.test.js",
-      "src/docs-site.test.js",
-      "src/readme.test.js",
-      "src/embed-attributes.test.ts",
-    ],
+    include: ["src/**/*.test.{js,ts}", "test/**/*.test.{js,mjs,ts}"],
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.ts"],
+      exclude: ["src/**/*.test.ts", "src/**/*.d.ts"],
+      reporter: ["text", "html", "json-summary"],
+      thresholds: { lines: 38, branches: 48, functions: 51, statements: 41 },
+    },
   },
 });

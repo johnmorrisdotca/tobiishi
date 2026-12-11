@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
-import { test } from "node:test";
-import { TOBIISHI_CHALLENGE_PACKS } from "../dist/index.js";
-import { STRINGS } from "../dist/play-entry.js";
+import { test } from "vitest";
+import { TOBIISHI_CHALLENGE_PACKS } from "../src/index.js";
+import { STRINGS } from "../src/play-entry.js";
 
 const places = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

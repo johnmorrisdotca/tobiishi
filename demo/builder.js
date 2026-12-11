@@ -226,7 +226,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return {
+        destroy() {
+          // An invalid preview never mounts a player.
+        },
+      };
     }
     const game = globalThis.document.createElement("tobiishi-game");
     for (const [name, value] of attrs) game.setAttribute(name, value);

@@ -50,8 +50,9 @@
     "build": "tsc -p tsconfig.json",
     "lint": "biome check .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "pnpm build && node --test test/*.test.mjs && vitest run",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:presentation && pnpm check:size",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:coverage && node scripts/check-package.mjs && pnpm check:presentation && pnpm check:size",
     "test:browser": "pnpm site && node scripts/docs-site.mjs build && playwright test",
     "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",
     "demo": "pnpm build && node scripts/site.mjs && node scripts/docs-site.mjs build && node scripts/serve.mjs",
@@ -69,15 +70,19 @@
     "check:size": "node scripts/check-size.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
-    "@playwright/test": "^1.63.0",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "1.4.0",
+    "@playwright/test": "1.63.0",
+    "@vitest/coverage-v8": "5.0.3",
     "esbuild": "^0.28.0",
+    "happy-dom": "21.0.4",
     "marked": "^18.0.0",
     "pagefind": "^1.5.2",
     "typescript": "^5.9.0",
-    "vitest": "^5.0.0"
+    "vitest": "5.0.3"
   },
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@10.34.10",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/johnmorrisdotca/tobiishi.git"

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { generateTobiishiChallenge, isGameSolved, pegCount, TOBIISHI_CHALLENGE_PACKS } from "../dist/index.js";
+import { test } from "vitest";
+import { generateTobiishiChallenge, isGameSolved, pegCount, TOBIISHI_CHALLENGE_PACKS } from "../src/index.js";
 
 const expectedJumps = { easy: 3, medium: 6, hard: 9 };
 
