@@ -25,7 +25,7 @@ const head = familyHead({
   description:
     "Peg solitaire on nine boards, with configurable stones and seeded solvable challenges. Free and open source, in English and Japanese.",
 });
-const page = `<!doctype html><html lang="en"><head>${head}${thumbnailHead(JSON.parse(await readFile("package.json", "utf8")), { alt: ALT })}<link rel="icon" href="${icon}"><link rel="stylesheet" href="demo/family.css"><link rel="stylesheet" href="demo/tobiishi.css"></head><body><main>${familyHeader(
+const page = `<!doctype html><html lang="en"><head>${head}${thumbnailHead(JSON.parse(await readFile("package.json", "utf8")), { alt: ALT })}<link rel="icon" href="${icon}"><link rel="stylesheet" href="demo/family.css"><link rel="stylesheet" href="demo/contrast.css"><link rel="stylesheet" href="demo/tobiishi.css"></head><body><main>${familyHeader(
   {
     id,
     links: [
@@ -45,7 +45,11 @@ await writeFile("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 
-await cp("demo/family.css", "site/family.css");
+const [familyStyle, contrast] = await Promise.all([
+  readFile("demo/family.css", "utf8"),
+  readFile("demo/contrast.css", "utf8"),
+]);
+await writeFile("site/family.css", `${familyStyle}\n${contrast}`);
 await writeFile("site/api.css", API_CSS);
 await writeFile("site/api.html", apiPage({ id, name: "Tobiishi", icon }));
 

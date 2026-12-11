@@ -125,7 +125,7 @@ describe("the workflows", () => {
   });
 
   it("pages.yml is the same text in every package, named Pages, apart from the steps that build and check a documentation site", () => {
-    const pages = read(".github/workflows/pages.yml").replace("\n      - run: pnpm docs:site\n", "\n").replace("\n      - run: node scripts/docs-compat.mjs\n", "\n");
+    const pages = read(".github/workflows/pages.yml").replace("\n      - run: pnpm docs:site\n", "\n      - run: pnpm site\n").replace("\n      - run: node scripts/docs-compat.mjs\n", "\n");
     expect(pages).toMatch(/^name: Pages$/m);
     expect(createHash("sha256").update(pages).digest("hex")).toBe(PAGES_SHA256);
   });

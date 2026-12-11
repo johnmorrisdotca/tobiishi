@@ -1,0 +1,4 @@
+/* Keep secondary text readable on the light page and panels. */
+:root {
+  --muted: #5e625a;
+}

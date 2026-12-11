@@ -99,7 +99,7 @@ browser and device.
 ```sh
 pnpm check
 pnpm test:package
-pnpm test:demo      # build the demo and play it in a real browser
+TEST_PORT=8926 pnpm test:demo   # Playwright flows, screenshots and axe checks
 pnpm site
 ```
 

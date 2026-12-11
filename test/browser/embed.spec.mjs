@@ -135,13 +135,13 @@ test("copied iframe forwards JSON detail and fits later taller board choices", a
 });
 test("malformed query fields are ignored and labels are plain text", async ({ page }) => {
   await page.goto(
-    "/embed/?shape=bad&challenge-jumps=-1&language=bad&theme=bad&width=Infinity&label=%3Cimg%3E&controls=off",
+    "/embed/?shape=bad&challenge-jumps=-1&language=bad&theme=bad&width=Infinity&seed=bad%0Aseed&label=%3Cimg%3E&controls=off",
   );
   const game = page.locator("tobiishi-game");
   await expect(game.locator("svg")).toBeVisible();
   await expect(game).toHaveAttribute("aria-label", "<img>");
   expect(await game.locator("img").count()).toBe(0);
-  for (const name of ["shape", "challenge-jumps", "language", "theme", "width"])
+  for (const name of ["shape", "challenge-jumps", "language", "theme", "width", "seed"])
     await expect(game).not.toHaveAttribute(name, /.*/);
   await expect(game.locator("h2")).toHaveCount(0);
 });

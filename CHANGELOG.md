@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Use the published Kazoku UI Biome config and pnpm's dependency age and install-script policy. Run all unit tests with Vitest and enforce source coverage floors.
+- Check the demo, builder, embed and documentation with axe and committed Playwright screenshots. Improve secondary text contrast, give the iframe a main landmark and heading, and preserve keyboard focus after selecting a hole.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added

@@ -1,6 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve } from "node:path";
+import process from "node:process";
+
+const port = Number(process.env.PORT);
+if (!Number.isInteger(port) || port < 8925 || port > 8949) {
+  throw new Error("Set PORT to a free port in the range 8925 to 8949. Use 8925 for the main checkout.");
+}
 
 const root = resolve(".");
 createServer(async (req, res) => {
@@ -14,6 +20,7 @@ createServer(async (req, res) => {
           : path.startsWith("/embed/") || path.startsWith("/docs/") || ["/llms.txt", "/llms-full.txt"].includes(path)
             ? `/site${path.endsWith("/") ? `${path}index.html` : path}`
             : [
+                  "/family.css",
                   "/builder.html",
                   "/builder.js",
                   "/builder.css",
@@ -22,7 +29,7 @@ createServer(async (req, res) => {
                   "/api.css",
                 ].includes(path)
               ? `/site${path}`
-              : ["/family.css", "/tobiishi.css", "/demo.js"].includes(path)
+              : ["/tobiishi.css", "/demo.js"].includes(path)
                 ? `/demo${path}`
                 : path),
     );
@@ -37,6 +44,4 @@ createServer(async (req, res) => {
     res.statusCode = 404;
     res.end("Not found");
   }
-}).listen(Number(process.env.PORT ?? 8925), "127.0.0.1", () =>
-  console.log(`Tobiishi: http://127.0.0.1:${String(process.env.PORT ?? 8925)}`),
-);
+}).listen(port, "127.0.0.1", () => console.log(`Tobiishi: http://127.0.0.1:${port}`));

@@ -819,15 +819,26 @@ Tobiishi is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check            # lint, types, tests and the presentation checks
+pnpm check            # Biome, types, build, Vitest coverage, packed package and presentation
+pnpm test:coverage    # run Vitest and write the coverage report to coverage/
 pnpm test:package     # build, pack as npm does, install and import every entry
 pnpm test:readme      # run every example in this README against the built package
 pnpm docs:check       # typecheck and run public API and guide examples
 pnpm docs:site        # build the documentation and its local search
-pnpm test:demo        # build the demo and drive it in a real browser
+TEST_PORT=8926 pnpm test:demo   # Playwright flows, screenshots and axe checks
 pnpm screenshots:readme   # build the demo and retake the README's pictures in docs/images
-pnpm demo             # serve the demo on port 8925 (PORT overrides it)
+PORT=8925 pnpm demo   # build and serve the demo and docs
 ```
+
+Biome checks code style against the published Kazoku UI settings. The Vitest floors for lines,
+branches, functions and statements are in `vitest.config.js` and may only rise.
+Check that the requested port is free with `lsof -iTCP:<port> -sTCP:LISTEN` and use the assigned
+port in a worktree. The browser CI job uses the matching Playwright Linux image for desktop
+Chromium screenshot baselines. To refresh them there, pass `--update-snapshots=all --project chromium-desk`
+to the browser command.
+
+開発時は `pnpm check` で Biome、型、ビルド、Vitest のカバレッジ下限、配布用パッケージを確認できます。
+`TEST_PORT=8926 pnpm test:demo` で Playwright の動作確認、スクリーンショット比較、axe のアクセシビリティ検査を実行します。
 
 [Public demo](https://johnmorrisdotca.github.io/tobiishi/). The demo reuses the byte-identical `family.css` and
 `family-template.mjs` of the family: shared header, footer, language
