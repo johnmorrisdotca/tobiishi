@@ -37,6 +37,6 @@ createServer(async (req, res) => {
     res.statusCode = 404;
     res.end("Not found");
   }
-}).listen(Number(process.env.PORT ?? 6901), "127.0.0.1", () =>
-  console.log(`Tobiishi: http://127.0.0.1:${String(process.env.PORT ?? 6901)}`),
+}).listen(Number(process.env.PORT ?? 8925), "127.0.0.1", () =>
+  console.log(`Tobiishi: http://127.0.0.1:${String(process.env.PORT ?? 8925)}`),
 );

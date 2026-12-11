@@ -826,7 +826,7 @@ pnpm docs:check       # typecheck and run public API and guide examples
 pnpm docs:site        # build the documentation and its local search
 pnpm test:demo        # build the demo and drive it in a real browser
 pnpm screenshots:readme   # build the demo and retake the README's pictures in docs/images
-pnpm demo             # serve the demo on port 6901 (PORT overrides it)
+pnpm demo             # serve the demo on port 8925 (PORT overrides it)
 ```
 
 [Public demo](https://johnmorrisdotca.github.io/tobiishi/). The demo reuses the byte-identical `family.css` and
