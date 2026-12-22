@@ -19,4 +19,4 @@ console.log(svg.startsWith("<svg"),boundsOf(game),pointOf(game,0));
 
 ## ページ側の操作を分ける
 
-自分の操作画面がある場合は盤だけを表示でき、標準の設定と操作も使えます。素材や言語を変えても、ゲームの状態は保ちます。[READMEの配色の例](../../../README.md#a-look-of-your-own)と[盤だけの例](../../../README.md#only-the-board-for-a-page-of-your-own)には、元の詳しい設定を残しています。
+自分の操作画面がある場合は盤だけを表示でき、標準の設定と操作も使えます。素材や言語を変えても、ゲームの状態は保ちます。[READMEの配色の例](../../../README.md#a-look-of-your-own--見た目を変える)と[盤だけの例](../../../README.md#only-the-board-for-a-page-of-your-own--自分のページに盤だけを表示する)には、元の詳しい設定を残しています。
