@@ -29,6 +29,100 @@ console.log(gameFromCode(gameCode(played))?.history.length);   // 31: a save is 
 </script>
 ```
 
+## 3. A bundler, and a framework / 3. バンドラーとフレームワークで使う
+
+`import "@johnmorrisdotca/tobiishi/element/define"` once, in code that runs in the browser, and `<tobiishi-game>` is a tag like any other. It draws in the page's own DOM, so the page's CSS reaches it. Moves keep the `tobiishi-change` event and its game-shaped detail, now a JSON-safe snapshot that bubbles across shadow roots. `tobiishi-load` reports startup and `tobiishi-error` shows input errors. The define entry can also be imported safely on a server, where it registers nothing.
+
+ブラウザーで動くコードで `import "@johnmorrisdotca/tobiishi/element/define"` を一度実行すると、`<tobiishi-game>` をほかのタグと同じように使えます。ページ自体の DOM に描くので、そのページの CSS が効きます。石を動かすと従来どおり `tobiishi-change` イベントが発生し、ゲームの形をした `detail` が付きます。現在は JSON に変換できるスナップショットで、イベントはシャドウルートを越えて伝わります。`tobiishi-load` は起動を、`tobiishi-error` は入力エラーを知らせます。定義用のモジュールはサーバーでも安全に読み込めますが、そこでは何も登録しません。
+
+```jsx
+// React 19
+import { useEffect, useRef } from "react";
+import "@johnmorrisdotca/tobiishi/element/define";
+
+export function Board({ shape, onChange }) {
+  const board = useRef(null);
+  useEffect(() => {
+    const listen = (event) => onChange(event.detail);
+    board.current?.addEventListener("tobiishi-change", listen);
+    return () => board.current?.removeEventListener("tobiishi-change", listen);
+  }, [onChange]);
+  return <tobiishi-game ref={board} shape={shape} language="en" />;
+}
+```
+
+```vue
+<!-- Vue 3: tell the compiler the tag is not a Vue component -->
+<script setup>
+import "@johnmorrisdotca/tobiishi/element/define";
+defineProps({ shape: String });
+</script>
+<template>
+  <tobiishi-game :shape="shape" language="en" @tobiishi-change="(event) => console.log(event.detail.history.length)" />
+</template>
+<!-- in vite.config: vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("tobiishi-") } } }) -->
+```
+
+```svelte
+<!-- Svelte 5 -->
+<script>
+  import "@johnmorrisdotca/tobiishi/element/define";
+  let { shape = "english" } = $props();
+  let board;
+  $effect(() => {
+    const listen = (event) => console.log(event.detail.history.length);
+    board.addEventListener("tobiishi-change", listen);
+    return () => board.removeEventListener("tobiishi-change", listen);
+  });
+</script>
+<tobiishi-game bind:this={board} shape={shape} language="en"></tobiishi-game>
+```
+
+```ts no-check
+// Angular: a standalone component with CUSTOM_ELEMENTS_SCHEMA
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import "@johnmorrisdotca/tobiishi/element/define";
+
+@Component({
+  selector: "app-board",
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tobiishi-game shape="star" language="en" (tobiishi-change)="changed($event)"></tobiishi-game>`,
+})
+export class Board {
+  changed(event: Event) { console.log((event as CustomEvent).detail.history.length); }
+}
+```
+
+In Next.js or any server-rendering framework, import the define entry from a client component, so the tag is defined in the browser. Or skip the tag and call `mount(element, options)` from `@johnmorrisdotca/tobiishi/play` in an effect: the handle it returns has `destroy()`, which a framework's cleanup should call.
+
+サーバーで描画するフレームワークでは、クライアントコンポーネントから定義用のモジュールを読み込み、ブラウザー側でタグを定義します。タグを使わず、エフェクト内で `@johnmorrisdotca/tobiishi/play` の `mount(element, options)` を呼ぶこともできます。戻り値には `destroy()` があるので、フレームワークの後片付けで呼び出してください。
+
+```ts no-run
+import { mount } from '@johnmorrisdotca/tobiishi/play';
+const player = mount(document.querySelector('#game')!, {
+  shape: 'english', language: 'en', material: 'stone',
+  onChange(game, code) { localStorage.setItem('tobiishi', code); }
+});
+// player.getGame(), player.setGame(game), player.destroy()
+```
+
+A `game` overrides the initial position; a `challenge` supplies both game and
+proof for instant hints along its answer. Configure `shape`, `seed`, `language`,
+`material` (`stone`, `wood`, `glass`), partial `theme`, `challengeJumps`, or `justBoard`.
+New challenge grows a fresh proved position on the selected board, including the
+English and triangular shapes; its requested length defaults to twelve jumps. Just-board
+mode retains the board and live status; host controls can call `setGame` with
+`undo`, `restart`, or a new game. The engine has no automatic persistence or telemetry; the demo saves its selected pack and current game to local storage on this device.
+
+`game` は初期配置を上書きします。`challenge` にはゲームと解答の証明が入っているので、その解答に沿ったヒントをすぐに出せます。`shape`、`seed`、`language`、`material`（`stone`、`wood`、`glass`）、一部だけ指定した `theme`、`challengeJumps`、`justBoard` を設定できます。「新しい問題」は、イギリス盤や三角盤も含め、選んだ盤に解けることが確かめられた新しい問題を作ります。指定する手数は既定で 12 手です。盤だけを表示する場合も状態表示は残ります。組み込み先の操作ボタンから `undo` や `restart` の結果、または新しいゲームを `setGame` に渡せます。エンジンは自動保存や利用状況の送信を行いません。デモは選んだパックと現在のゲームをその端末のローカルストレージに保存します。
+
+React and other frameworks can use the vanilla API without an adapter dependency:
+mount into a ref from an effect and return `player.destroy` as cleanup. Keep
+state and language changes explicit through the host or recreate the mount.
+
+上のようなフレームワークでは、専用アダプターを追加せず、そのまま API を使えます。エフェクト内で参照先にマウントし、後片付けには `player.destroy` を返します。状態と言語は組み込み先から明示的に更新するか、マウントし直してください。
+
 ## Embed builder and reflected settings / 埋め込みビルダーと設定の反映
 
 [Build a peg-solitaire embed](https://johnmorrisdotca.github.io/tobiishi/builder.html), preview the board and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. It reads no storage. New `size` is small/medium/large (320/480/640px), with optional pixel `width`, auto/light/dark `theme`, spoken `label` and canonical `lang`. The existing `language` and `just-board` aliases remain; `controls="false"` prefers the board-only presentation, and all booleans accept off/false/no/0.

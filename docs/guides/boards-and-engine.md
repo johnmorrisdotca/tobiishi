@@ -131,6 +131,21 @@ the DOM, so server rendering and workers can import them safely.
 
 The `seed` is any text, and the same text gives the same challenge. It is read only for the boards that begin from a generated challenge: the English cross and the triangle begin from their classic positions whatever the seed. The package never reads the date, so a challenge of the day is `seed="2026-10-06"`, written by the page.
 
+## Limits / 制限
+
+- A rectangle has at least 3 holes per side, at most 32 per side and 128 holes overall.
+  長方形の盤は一辺につき 3 個以上 32 個以下、全体で 128 個以下の穴を持てます。
+- `solve` is synchronous and bounded: it answers `solved`, `impossible` or `limit`, and `limit` is not an assertion that a position is impossible. Solve large positions in a worker.
+  `solve` は上限付きで同期的に探索し、`solved`、`impossible`、`limit` のいずれかを返します。`limit` は解けないという意味ではありません。石が多い配置はワーカーで探索してください。
+- No optimality or unique-solution claim is made, and a saved game does not authenticate a score: it is not an anti-cheat protocol.
+  最適な解や解が一つだけであることは保証しません。保存データは得点の正しさを証明せず、不正を防ぐ仕組みでもありません。
+- Apart from the two classic starts (the English cross and the triangle), a game begins from a generated partial position grown backward from one peg, and a requested challenge length is a maximum: inspect `answer.length` for the actual length.
+  定番の二つの初期配置（イギリス盤と三角盤）を除き、石一つの配置から逆向きに作った、一部の穴だけに石がある状態から始めます。指定する問題の手数は上限です。実際の長さは `answer.length` で確認できます。
+- A board has at most 128 holes, and a name of at most 100 characters; a coordinate is an integer from -100 to 100.
+  盤には最大 128 個の穴があり、名前は 100 文字までです。座標は -100 から 100 までの整数です。
+- A saved game of more than 50,000 characters, or of more than 127 jumps, is refused.
+  50,000 文字を超える保存データや、128 手以上を含む保存データは受け付けません。
+
 ## Examples / 使用例
 
 ### See the jumps, take one, take it back / 打てる手を調べて打ち、戻す
