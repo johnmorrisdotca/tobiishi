@@ -9,8 +9,8 @@ import {
   generateTobiishiChallenge,
   SHAPES,
   TAGS,
-  type TobiishiTagId,
   TOBIISHI_CHALLENGE_PACKS,
+  type TobiishiTagId,
 } from "./index.js";
 import { TAG_DEFINITIONS, TAG_SEARCH_TERMS } from "./tags.data.js";
 
@@ -92,7 +92,10 @@ test("the planned searches distinguish outlines, centred goals and short answers
 test("every tag ID, name, reading and search term finds a record carrying that tag", () => {
   for (const [id, terms] of TAG_SEARCH_TERMS) {
     for (const text of terms) {
-      expect(findChallenges({ text }).some(({ tags }) => tags.includes(id)), `${id}: ${text}`).toBe(true);
+      expect(
+        findChallenges({ text }).some(({ tags }) => tags.includes(id)),
+        `${id}: ${text}`,
+      ).toBe(true);
     }
   }
   expect(findBoards({ text: "サンカクバン" })).toEqual(findBoards({ shape: "triangle" }));

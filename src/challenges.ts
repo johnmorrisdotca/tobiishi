@@ -1,5 +1,5 @@
-import { tagsForBoard } from "./board-tags.js";
 import { boardOf, type Shape } from "./board.js";
+import { tagsForBoard } from "./board-tags.js";
 import { DIFFICULTY_JUMPS, tagsForChallenge } from "./challenge-tags.js";
 import { type Challenge, challengeOf } from "./generate.js";
 import type { TobiishiTagId } from "./tags.data.js";

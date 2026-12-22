@@ -1,5 +1,5 @@
+import { type Board, SHAPES, type Shape } from "./board.js";
 import { latticeForShape } from "./board-tags.js";
-import { type Board, type Shape, SHAPES } from "./board.js";
 import { DIFFICULTY_JUMPS, tagsForChallenge } from "./challenge-tags.js";
 import { type ChallengeDifficulty, type GoalHole, TOBIISHI_CHALLENGE_PACKS } from "./challenges.js";
 import { type Language, STRINGS } from "./strings.js";

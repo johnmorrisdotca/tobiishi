@@ -174,10 +174,13 @@ export const TAGS: readonly TobiishiTag[] = Object.freeze(
   TAG_DEFINITIONS.map(({ search: _search, ...tag }) => Object.freeze(tag)),
 );
 
-export const TAG_SEARCH_TERMS = TAG_DEFINITIONS.map(({ id, en, ja, fr, reading, search }) => [
-  id,
-  [id, en, ja, fr, reading, ...search.en, ...search.ja, ...search.fr],
-] as readonly [TobiishiTagId, readonly string[]]);
+export const TAG_SEARCH_TERMS = TAG_DEFINITIONS.map(
+  ({ id, en, ja, fr, reading, search }) =>
+    [id, [id, en, ja, fr, reading, ...search.en, ...search.ja, ...search.fr]] as readonly [
+      TobiishiTagId,
+      readonly string[],
+    ],
+);
 
 const parents = new Map(TAGS.map(({ id, parent }) => [id, parent]));
 
