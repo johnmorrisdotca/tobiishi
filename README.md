@@ -11,7 +11,7 @@ Nine outlines, custom rectangles, seeded solvable challenges and accessible Engl
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/tobiishi/docs/api/main/index.html"><img alt="4.0 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-4.0%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/tobiishi/docs/api/main/index.html"><img alt="7.8 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-7.8%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tobiishi#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -572,6 +572,28 @@ const challenge = generateTobiishiChallenge('wide', 'north', 'medium');
 The pack definitions are in `src/challenges.ts`; tests replay every witness and
 check that its final peg occupies the selected hole.
 
+### Find boards and challenges by kind
+
+`findBoards` searches the nine built-in outlines. `findChallenges` searches the
+81 named goal challenges by pack title, goal name, difficulty and tag.
+Both accept tag IDs, names and search words in English, Japanese and French.
+Use `TAGS` to label the IDs in a result's `tags` list, including broader tags
+it inherits.
+
+```ts
+import { facets, findBoards, findChallenges } from "@johnmorrisdotca/tobiishi";
+
+console.log(findBoards({ text: "triangular board" }).map(({ shape }) => shape)); // [ 'triangle' ]
+const matches = findChallenges({ text: "centre finish", difficulty: "easy" });
+console.log(facets(matches).tags["centre-goal"]); // 8
+```
+
+A `tag` filter accepts one ID or a list that matches any of its IDs. It combines
+with the text and other filters. The short-solve tag marks the three-jump
+challenges. To play a match, pass its `pack`, `goal.id` and `difficulty` to
+`generateTobiishiChallenge`. Pass `findBoards()` or filtered results to `facets`
+to count their tags. With no argument it counts the named challenges.
+
 ### The engine
 
 ```ts
@@ -712,7 +734,7 @@ Any current browser with SVG, ES modules and custom elements: Chrome, Edge, Fire
 
 ## Languages
 
-The player's words are English and Japanese, chosen with the `language` option or attribute. The Japanese has not been reviewed by a native reader; corrections to it are welcome as issues. Every string is `STRINGS` in `src/strings.ts`, and the names of the boards are beside them in `src/mount.ts`.
+The player speaks English, Japanese and French, chosen with the `language` option or attribute. The review lists put the words and tag names beside their English equivalents. Corrections are welcome as issues. [Japanese strings](docs/strings-ja.md) · [French strings](docs/strings-fr.md).
 
 ## Roadmap
 
