@@ -88,7 +88,7 @@ const CHALLENGES = BOARDS.flatMap(({ record: board }) => {
   return pack.goals.flatMap((goal, goalIndex) =>
     difficulties.map((difficulty) => {
       const record = Object.freeze({
-        id: \`\${board.shape}:\${goal.id}:\${difficulty}\`,
+        id: `${board.shape}:${goal.id}:${difficulty}`,
         pack: board.shape,
         title: pack.title,
         goal,
@@ -144,10 +144,13 @@ function findRecords<T extends Tagged>(entries: readonly ReturnType<typeof index
  * console.log(findBoards({ text: "triangular board" }).map((board) => board.shape));
  * ```
  */
-export function findBoards(query: TagQuery & Readonly<{ shape?: Shape; lattice?: Board["lattice"] }> = {}): BoardListing[] {
+export function findBoards(
+  query: TagQuery & Readonly<{ shape?: Shape; lattice?: Board["lattice"] }> = {},
+): BoardListing[] {
   return findRecords(
     BOARDS.filter(
-      ({ record }) => (!query.shape || record.shape === query.shape) && (!query.lattice || record.lattice === query.lattice),
+      ({ record }) =>
+        (!query.shape || record.shape === query.shape) && (!query.lattice || record.lattice === query.lattice),
     ),
     query,
   );

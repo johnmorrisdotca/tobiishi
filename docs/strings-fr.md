@@ -1,6 +1,6 @@
 # Tobiishi's words, in English and French
 
-Made from `src/strings.ts` and the challenge packs in `src/challenges.ts`; a test fails if the two differ, so this list is never out of date.
+Made from `src/strings.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name.
@@ -80,3 +80,22 @@ open a *Fix a translation* issue with the string's name.
 | `tall.centre` | Centre | Centre |
 | `tall.north` | North lane | Allée nord |
 | `tall.west` | West lane | Allée ouest |
+
+## Catalogue tags
+
+| Tag | English | French | Search terms (French) |
+| --- | --- | --- | --- |
+| `peg-solitaire` | Peg solitaire | Solitaire à billes | jeu du solitaire |
+| `square-lattice` | Square lattice | Grille carrée | quadrillage carré |
+| `triangular-lattice` | Triangular lattice | Grille triangulaire | réseau triangulaire, six directions |
+| `shaped-board` | Shaped board | Plateau de forme découpée | plateau découpé |
+| `triangular-board` | Triangular board | Plateau triangulaire | plateau en triangle |
+| `cross-board` | Cross board | Plateau en croix | plateaux en croix |
+| `wide-board` | Wide board | Plateau large | rectangle horizontal |
+| `tall-board` | Tall board | Plateau haut | rectangle vertical |
+| `centre-goal` | Centre goal | Arrivée au centre | objectif central, finir au centre |
+| `off-centre-goal` | Off-centre goal | Arrivée décentrée | objectif décentré |
+| `short-solve` | Short solve | Solution courte | peu de sauts |
+| `easy` | Easy | Facile | 3 sauts, trois sauts |
+| `medium` | Medium | Intermédiaire | 6 sauts, six sauts |
+| `hard` | Hard | Difficile | 9 sauts, neuf sauts |

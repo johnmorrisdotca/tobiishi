@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Search the nine built-in boards and 81 named goal challenges by kind in English, Japanese and French, with tag filters and counts.
+
 ### Changed
 
 - Use the published Kazoku UI Biome config and pnpm's dependency age and install-script policy. Run all unit tests with Vitest and enforce source coverage floors.

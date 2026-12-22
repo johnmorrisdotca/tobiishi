@@ -32,9 +32,9 @@ export const TAG_DEFINITIONS = [
   {
     id: "shaped-board",
     en: "Shaped board",
-    ja: "形のある盤",
+    ja: "変わった形の盤",
     fr: "Plateau de forme découpée",
-    reading: "かたちのあるばん",
+    reading: "かわったかたちのばん",
     parent: "peg-solitaire",
     search: { en: ["shaped boards", "non-rectangular board"], ja: ["変形盤", "へんけいばん"], fr: ["plateau découpé"] },
   },
@@ -177,7 +177,7 @@ export const TAGS: readonly TobiishiTag[] = Object.freeze(
 export const TAG_SEARCH_TERMS = TAG_DEFINITIONS.map(({ id, en, ja, fr, reading, search }) => [
   id,
   [id, en, ja, fr, reading, ...search.en, ...search.ja, ...search.fr],
-] as const);
+] as readonly [TobiishiTagId, readonly string[]]);
 
 const parents = new Map(TAGS.map(({ id, parent }) => [id, parent]));
 

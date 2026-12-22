@@ -104,9 +104,8 @@ test("every tag ID, name, reading and search term finds a record carrying that t
 test("exact names and IDs rank first, and tag results start with distinct packs", () => {
   expect(findChallenges({ text: "wide:north:medium" })[0]?.id).toBe("wide:north:medium");
   expect(findChallenges({ text: "北の道" }).map(({ pack }) => pack)).toContain("hexagon");
-  const centre = findChallenges({ text: "Centre" });
-  expect(centre.slice(0, 21).every(({ goal }) => goal.names.en === "Centre")).toBe(true);
-  expect(centre.at(-1)?.goal.names.en).toBe("Heart centre");
+  expect(findChallenges({ text: "Centre" })).toEqual(findChallenges({ tag: "centre-goal" }));
+  expect(findBoards({ text: "cross" }).map(({ shape }) => shape)).toEqual(["english", "european"]);
   const short = findChallenges({ tag: "short-solve" });
   expect(new Set(short.slice(0, 9).map(({ pack }) => pack)).size).toBe(9);
 });

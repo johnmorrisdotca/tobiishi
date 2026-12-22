@@ -1,6 +1,6 @@
 # Tobiishi's words, in English and Japanese
 
-Made from `src/strings.ts` and the challenge packs in `src/challenges.ts`; a test fails if the two differ, so this list is never out of date.
+Made from `src/strings.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name.
@@ -80,3 +80,22 @@ open a *Fix a translation* issue with the string's name.
 | `tall.centre` | Centre | 中央 |
 | `tall.north` | North lane | 北の列 |
 | `tall.west` | West lane | 西の列 |
+
+## Catalogue tags
+
+| Tag | English | Japanese (reading) | Search terms (Japanese) |
+| --- | --- | --- | --- |
+| `peg-solitaire` | Peg solitaire | ペグ・ソリティア (ぺぐそりてぃあ) | ペグソリティア, pegu soritia |
+| `square-lattice` | Square lattice | 四角いマス目 (しかくいますめ) | 正方格子, せいほうこうし |
+| `triangular-lattice` | Triangular lattice | 三角のマス目 (さんかくのますめ) | 三角格子, さんかくこうし |
+| `shaped-board` | Shaped board | 変わった形の盤 (かわったかたちのばん) | 変形盤, へんけいばん |
+| `triangular-board` | Triangular board | 三角形の盤 (さんかくけいのばん) | 三角盤, さんかくばん, sankakuban |
+| `cross-board` | Cross board | 十字形の盤 (じゅうじがたのばん) | 十字盤, じゅうじばん |
+| `wide-board` | Wide board | 横長の盤 (よこながのばん) | 横長盤, よこながばん |
+| `tall-board` | Tall board | 縦長の盤 (たてながのばん) | 縦長盤, たてながばん |
+| `centre-goal` | Centre goal | 中央がゴール (ちゅうおうがごーる) | 中央ゴール, ちゅうおうごーる, chuuou gooru |
+| `off-centre-goal` | Off-centre goal | 中央以外がゴール (ちゅうおういがいがごーる) | 中央以外のゴール |
+| `short-solve` | Short solve | 少ない手数 (すくないてすう) | 短手数, たんてすう, tantesuu |
+| `easy` | Easy | やさしい (やさしい) | 3手, さんて |
+| `medium` | Medium | ふつう (ふつう) | 6手, ろくて |
+| `hard` | Hard | むずかしい (むずかしい) | 9手, きゅうて |
