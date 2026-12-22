@@ -1,8 +1,10 @@
 export * from "./board.js";
+export * from "./catalogue.js";
 export * from "./challenges.js";
 export * from "./game.js";
 export * from "./generate.js";
 export * from "./solve.js";
+export { TAGS, type TobiishiTag, type TobiishiTagId } from "./tags.data.js";
 /** Current package API version.
  *
  * @example
@@ -14,5 +16,3 @@ export * from "./solve.js";
  */
 
 export const VERSION = "0.4.0";
-
-export { TAGS, type TobiishiTag, type TobiishiTagId } from "./tags.data.js";

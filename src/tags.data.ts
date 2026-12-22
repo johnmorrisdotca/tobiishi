@@ -1,4 +1,4 @@
-const TAG_DEFINITIONS = [
+export const TAG_DEFINITIONS = [
   {
     id: "peg-solitaire",
     en: "Peg solitaire",

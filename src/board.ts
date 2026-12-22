@@ -1,3 +1,6 @@
+import { latticeForShape, tagsForBoard } from "./board-tags.js";
+import type { TobiishiTagId } from "./tags.data.js";
+
 /** A hole's stable coordinate within a board shape, independent of its drawing.
  *
  * @example
@@ -179,7 +182,7 @@ export function rectangleBoard(width: number, height: number): Board {
 /** A familiar lattice or a shaped outline. Shapes describe holes, never a different capture rule.
  *
  * @param shape - One of the built-in SHAPES.
- * @returns A familiar lattice or a shaped outline. Shapes describe holes, never a different capture rule.
+ * @returns The built-in board geometry and its tags.
  * @example
  * ```ts
  * import { boardOf } from "@johnmorrisdotca/tobiishi";
@@ -187,8 +190,12 @@ export function rectangleBoard(width: number, height: number): Board {
  * console.log(boardOf("triangle").cells.length);
  * ```
  */
-export function boardOf(shape: Shape = "english"): Board {
+export function boardOf(shape: Shape = "english"): Board & Readonly<{ tags: readonly TobiishiTagId[] }> {
   if (!SHAPES.includes(shape)) throw new RangeError("Unknown shape");
+  return Object.freeze({ ...buildBoard(shape), tags: tagsForBoard(shape) });
+}
+
+function buildBoard(shape: Shape): Board {
   if (shape === "wide" || shape === "tall") {
     const board = rectangleBoard(shape === "wide" ? 9 : 5, shape === "wide" ? 5 : 9);
     return makeBoard(shape, board.cells);
@@ -221,7 +228,7 @@ export function boardOf(shape: Shape = "english"): Board {
     for (let y = -3; y <= 3; y += 1)
       for (let x = -3; x <= 3; x += 1)
         if (Math.max(Math.abs(x), Math.abs(y), Math.abs(x - y)) <= 3) cells.push({ x: x + 3, y: y + 3 });
-    return makeBoard(shape, cells, "triangle");
+    return makeBoard(shape, cells, latticeForShape(shape));
   }
   for (let y = 0; y < (shape === "triangle" ? 5 : 7); y += 1)
     for (let x = 0; x < (shape === "triangle" ? 5 : 7); x += 1) {
@@ -234,5 +241,5 @@ export function boardOf(shape: Shape = "english"): Board {
       )
         cells.push({ x, y });
     }
-  return makeBoard(shape, cells, shape === "triangle" ? "triangle" : "square");
+  return makeBoard(shape, cells, latticeForShape(shape));
 }
