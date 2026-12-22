@@ -27,6 +27,8 @@ port in a worktree. The browser CI job uses the matching Playwright Linux image 
 Chromium screenshot baselines. To refresh them there, pass `--update-snapshots=all --project chromium-desk`
 to the browser command.
 
+公開されている Kazoku UI の設定でコードの書き方を確認します。行、分岐、関数、文のカバレッジの下限は `vitest.config.js` にあり、引き上げることだけができます。`lsof -iTCP:<port> -sTCP:LISTEN` で使うポートが空いていることを確かめ、ワークツリーでは割り当てられたポートを使ってください。ブラウザーを使う CI ジョブでは、パソコン版 Chromium のスクリーンショットの基準画像に対応する Linux イメージを使います。そこで基準画像を更新するときは、ブラウザーのコマンドに `--update-snapshots=all --project chromium-desk` を渡します。
+
 開発時は `pnpm check` で Biome、型、ビルド、Vitest のカバレッジ下限、配布用パッケージを確認できます。
 `TEST_PORT=8926 pnpm test:demo` で Playwright の動作確認、スクリーンショット比較、axe のアクセシビリティ検査を実行します。
 
@@ -37,4 +39,8 @@ Keyboard: Tab into the board, arrow keys move focus through holes in reading ord
 clears the selection. Empty destinations for the selected peg are outlined. Mouse
 and touch share the same controls; the interface has no drag requirement.
 
+[公開デモ](https://johnmorrisdotca.github.io/tobiishi/)では、関連パッケージで中身が 1 バイトも違わない `family.css` と `family-template.mjs` を再利用しています。ヘッダー、フッター、言語切り替えボタン、布地の色見本、ヘルプの切り替えは共通です。リポジトリ、npm パッケージ、ソースから作った API リファレンスにもリンクしています。キーボードでは Tab で盤に入り、矢印キーで読み順に穴へフォーカスを移します。Enter と Space で選択し、Escape で選択を解除します。選んだ石が移動できる空いた穴には輪郭が付きます。マウスとタッチは同じ操作部品を使い、ドラッグは不要です。
+
 The pictures in this README are in `docs/images`, taken from the built demo by `scripts/readme-pictures.mjs` on one machine, and retaken only when the look changes. They are shown by address, are not in the tarball, and `pnpm test:package` fails if one is.
+
+README の画像は `docs/images` にあります。一台の端末で、ビルド済みのデモを `scripts/readme-pictures.mjs` で撮影し、見た目が変わったときだけ撮り直します。画像は URL で表示し、配布用アーカイブには含めません。画像が含まれていると `pnpm test:package` は失敗します。

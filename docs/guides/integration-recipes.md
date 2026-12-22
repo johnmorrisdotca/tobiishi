@@ -9,6 +9,8 @@ description: Run the engine on a server, embed the player, or listen to board ev
 
 Every function takes a game and returns a new one; an illegal jump returns the game it was given. Nothing here touches a page, so a server or a worker can import it.
 
+どの関数もゲームを受け取り、新しいゲームを返します。ルールに合わない手なら、渡されたゲームをそのまま返します。ページには触れないので、サーバーやワーカーから読み込めます。
+
 ```ts
 import { classicEnglish, gameCode, gameFromCode, isGameSolved, jumpAt } from "@johnmorrisdotca/tobiishi";
 
@@ -19,7 +21,7 @@ console.log(isGameSolved(played));                        // true
 console.log(gameFromCode(gameCode(played))?.history.length);   // 31: a save is replayed, not trusted
 ```
 
-## 2. One tag, no bundler / 2. タグ一つで使う
+## 2. One tag, no bundler / 2. バンドラーなしでタグ一つで使う
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tobiishi@0/dist/element-define.js"></script>
@@ -127,7 +129,11 @@ state and language changes explicit through the host or recreate the mount.
 
 [Build a peg-solitaire embed](https://johnmorrisdotca.github.io/tobiishi/builder.html), preview the board and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. It reads no storage. New `size` is small/medium/large (320/480/640px), with optional pixel `width`, auto/light/dark `theme`, spoken `label` and canonical `lang`. The existing `language` and `just-board` aliases remain; `controls="false"` prefers the board-only presentation, and all booleans accept off/false/no/0.
 
+[ペグ・ソリティアの埋め込みを作る](https://johnmorrisdotca.github.io/tobiishi/builder.html)ページでは、盤をプレビューし、カスタム要素、iframe、モジュール、各フレームワーク、HTML、URL の形式でコードをコピーできます。保存領域を読み取りません。新しい `size` には small、medium、large（320、480、640 px）があり、ピクセル単位の `width`、auto、light、dark の `theme`、読み上げられる `label`、正式な指定名の `lang` も使えます。従来の別名 `language` と `just-board` は引き続き使えます。`controls="false"` は盤だけの表示を優先します。真偽値にはいずれも off、false、no、0 を指定できます。
+
 Every attribute reflects to a property (`justBoard`, `challengeJumps` for hyphenated names). `player`, `game`, `getGame()` and `setGame()` expose the native player; `options` accepts games, witnesses, custom palettes, an external settings host and the original callback. Language/material/theme changes preserve the player, selected puzzle and progress. The native `Player` also has `set({ language, material, theme, justBoard })` for presentation updates. An explicit `challenge-jumps` starts a seeded challenge (capped to the board); absent, classic English/triangle starts stay classic. See [the embed guide](../embeds.md), including the compatible `defineTobiishi` and custom-tag `defineGame` registration helpers.
+
+どの属性もプロパティに反映されます。ハイフン付きの名前に対応するのは `justBoard` や `challengeJumps` です。`player`、`game`、`getGame()`、`setGame()` から標準のプレイヤーを扱えます。`options` にはゲーム、解答、独自の配色、設定を置く外部の要素、元のコールバックを渡せます。言語、素材、テーマを変えても、プレイヤー、選んだ問題、途中経過は保たれます。標準の `Player` には表示を更新する `set({ language, material, theme, justBoard })` もあります。`challenge-jumps` を明示すると、盤に応じた上限でシードから問題を始めます。指定しなければ、イギリス盤と三角盤の定番の初期配置はそのままです。互換性を保つ `defineTobiishi` と、タグ名を指定して登録する `defineGame` についても、[埋め込みガイド](../embeds.md)をご覧ください。
 
 ## Listen to the board / 盤のイベントを受け取る
 

@@ -101,14 +101,14 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 
 ## Features / 特長
 
-- **Nine boards**, from the English cross and the triangle to a heart, a star and a hexagon, and any rectangle you ask for, each with its jumps, undo and a saved-game code. See [Boards](#boards).
-  **9 種類の盤**があります。イギリス盤や三角盤から、ハート盤、星形盤、六角盤まで揃い、好きな長方形の盤も作れます。どの盤でも石を動かしたり、手を戻したり、ゲームをコードで保存したりできます。[盤](#boards)をご覧ください。
-- **Seeded challenges that can be solved**, grown backward from one peg, each carrying an answer that is replayed; and nine named packs of short goal challenges, 81 in all. See [Short goal challenge packs](#short-goal-challenge-packs).
-  **シードから解ける問題を作れます。**石一つの配置から手を逆にたどって作り、それぞれに再生できる解答が付きます。名前付きの短い目標問題も 9 パック、全 81 問あります。[短い目標問題のパック](#short-goal-challenge-packs)をご覧ください。
-- **A bounded solver**, hints along a proved answer, and a `helped` mark so a host can score assisted play apart. See [The engine](#the-engine).
-  **上限付きの探索**で解答を探し、ゴールまでの道筋が分かっている手をヒントにします。`helped` で、組み込み先はヒントを使ったプレイの得点を分けて扱えます。[エンジン](#the-engine)をご覧ください。
-- **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English, Japanese and French. See [Draw and custom element](#draw-and-custom-element) and [Accessibility](#accessibility).
-  **SVG 描画**は 3 種類の素材（`stone`、`wood`、`glass`）に対応します。プレイヤーはタッチ、マウス、キーボードで操作でき、英語、日本語、フランス語に対応しています。[描画とカスタム要素](#draw-and-custom-element)と[アクセシビリティ](#accessibility)をご覧ください。
+- **Nine boards**, from the English cross and the triangle to a heart, a star and a hexagon, and any rectangle you ask for, each with its jumps, undo and a saved-game code. See [Boards](docs/guides/boards-and-engine.md#boards--盤).
+  **9 種類の盤**があります。イギリス盤や三角盤から、ハート盤、星形盤、六角盤まで揃い、好きな長方形の盤も作れます。どの盤でも石を動かしたり、手を戻したり、ゲームをコードで保存したりできます。[盤](docs/guides/boards-and-engine.md#boards--盤)をご覧ください。
+- **Seeded challenges that can be solved**, grown backward from one peg, each carrying an answer that is replayed; and nine named packs of short goal challenges, 81 in all. See [Short goal challenge packs](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック).
+  **シードから解ける問題を作れます。**石一つの配置から手を逆にたどって作り、それぞれに再生できる解答が付きます。名前付きの短い目標問題も 9 パック、全 81 問あります。[ゴール付きの短い問題のパック](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック)をご覧ください。
+- **A bounded solver**, hints along a proved answer, and a `helped` mark so a host can score assisted play apart. See [The engine](docs/guides/boards-and-engine.md#the-engine--エンジン).
+  **上限付きの探索**で解答を探し、ゴールまでの道筋が分かっている手をヒントにします。`helped` で、組み込み先はヒントを使ったプレイの得点を分けて扱えます。[エンジン](docs/guides/boards-and-engine.md#the-engine--エンジン)をご覧ください。
+- **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English, Japanese and French. See [Draw and custom element](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素) and [Accessibility](#accessibility--アクセシビリティ).
+  **SVG 描画**は 3 種類の素材（`stone`、`wood`、`glass`）に対応します。プレイヤーはタッチ、マウス、キーボードで操作でき、英語、日本語、フランス語に対応しています。[描画とカスタム要素](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素)と[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **A pure, immutable engine** and a custom element, with no DOM in the core, so servers and workers can import it.
   **状態を書き換えない純粋なエンジン**とカスタム要素があります。コアは DOM に触れないので、サーバーやワーカーから読み込めます。
 - **Zero runtime dependencies.**
@@ -245,9 +245,9 @@ The pieces come in three materials, and the player shows what you can do with a 
 
 ## Use it in your project / プロジェクトで使う
 
-Tobiishi is three things, each usable without the others: **the engine** (boards, jumps, saves, challenges and the solver, as pure functions with no DOM), **the drawing** (a board as SVG text) and **the player** (one function call or one tag). The table under [API](#entry-points) says which entry holds which.
+Tobiishi is three things, each usable without the others: **the engine** (boards, jumps, saves, challenges and the solver, as pure functions with no DOM), **the drawing** (a board as SVG text) and **the player** (one function call or one tag). The table under [API](#entry-points--読み込み口) says which entry holds which.
 
-Tobiishi には、それぞれ単独で使える三つの部分があります。**エンジン**は、盤、石の移動、保存、問題、探索を DOM に触れない純粋関数で扱います。**描画**は盤を SVG の文字列にし、**プレイヤー**は関数を一度呼ぶかタグを一つ置くだけで使えます。[API の表](#entry-points)で、それぞれの読み込み先を確認できます。
+Tobiishi には、それぞれ単独で使える三つの部分があります。**エンジン**は、盤、石の移動、保存、問題、探索を DOM に触れない純粋関数で扱います。**描画**は盤を SVG の文字列にし、**プレイヤー**は関数を一度呼ぶかタグを一つ置くだけで使えます。[API の表](#entry-points--読み込み口)で、それぞれの読み込み先を確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -496,9 +496,9 @@ tobiishi-game { --accent: #8a1c1c; --surface: #fffdf8; }
 
 ## Limits / 制限
 
-See [board sizes, search budgets and save limits](https://johnmorrisdotca.github.io/tobiishi/docs/guides/boards-and-engine.html#limits-制限).
+See [board sizes, search budgets and save limits](docs/guides/boards-and-engine.md#limits--制限).
 
-[盤の大きさ、探索回数の上限、保存の制限](https://johnmorrisdotca.github.io/tobiishi/docs/guides/boards-and-engine.html#limits-制限)をご覧ください。
+[盤の大きさ、探索回数の上限、保存の制限](docs/guides/boards-and-engine.md#limits--制限)をご覧ください。
 
 ## Accessibility / アクセシビリティ
 
@@ -529,6 +529,8 @@ The engine, the nine boards, the packs and the player are in. Nothing else is pr
 The immutable engine, generation, bounded search and player layers are explained in the [architecture guide](docs/guides/architecture.md), which preserves the complete source tree and original description.
 
 状態を書き換えないエンジン、問題の生成、上限付きの探索、プレイヤーの各層については、[仕組みのガイド](docs/guides/architecture.md)をご覧ください。元の説明とソースの構成をすべて残しています。
+
+<a name="the-name"></a>
 
 ## The name / 名前の由来
 
