@@ -6,13 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
 ### Added
 
-- Search the nine built-in boards and 81 named goal challenges by kind in English, Japanese and French, with tag filters and counts.
+- Search the nine built-in boards and 81 named goal challenges by kind in English, Japanese and French, with tag filters and counts. With the tags and their words, the main entry grows from 4.0 kB to 7.8 kB minified and gzipped.
 
 ### Changed
 
 - Use the published Kazoku UI Biome config and pnpm's dependency age and install-script policy. Run all unit tests with Vitest and enforce source coverage floors.
+- The README is in English and Japanese, the longer sections have moved to guides in both languages, and the package keywords are filled in.
 - Check the demo, builder, embed and documentation with axe and committed Playwright screenshots. Improve secondary text contrast, give the iframe a main landmark and heading, and preserve keyboard focus after selecting a hole.
 
 ## [0.4.0] - 2026-12-06

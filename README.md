@@ -659,9 +659,9 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes / 変更履歴
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.4.0, adds French to the player and the challenge packs.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.5.0, adds search by kind for boards and challenges.
 
-各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.4.0 では、プレイヤーと問題のパックにフランス語を追加しました。
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.5.0 では、盤と問題を種類で検索できるようになりました。
 
 ## Licence / ライセンス
 
