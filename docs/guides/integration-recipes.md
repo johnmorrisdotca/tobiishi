@@ -123,7 +123,7 @@ React and other frameworks can use the vanilla API without an adapter dependency
 mount into a ref from an effect and return `player.destroy` as cleanup. Keep
 state and language changes explicit through the host or recreate the mount.
 
-上のようなフレームワークでは、専用アダプターを追加せず、そのまま API を使えます。エフェクト内で参照先にマウントし、後片付けには `player.destroy` を返します。状態と言語は組み込み先から明示的に更新するか、マウントし直してください。
+React などのフレームワークでは、専用アダプターを追加せず、そのまま API を使えます。エフェクト内で参照先にマウントし、後片付けには `player.destroy` を返します。状態と言語は組み込み先から明示的に更新するか、マウントし直してください。
 
 ## Embed builder and reflected settings / 埋め込みビルダーと設定の反映
 

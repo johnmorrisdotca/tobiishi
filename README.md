@@ -79,7 +79,7 @@ Or in a page, with nothing else to set up:
 
 The player takes the board, the jumps, Undo, Restart, a new challenge and a hint, and speaks English, Japanese or French. The same game from a script, in a page you already have:
 
-プレイヤーは盤の表示と石の移動、「戻す」「やり直す」「新しい問題」「ヒント」を受け持ち、英語、日本語、フランス語に対応しています。すでにあるページにスクリプトから同じゲームを置くには、次のようにします。
+プレイヤー（ゲーム画面の部品）は盤の表示と石の移動、「戻す」「やり直す」「新しい問題」「ヒント」を受け持ち、英語、日本語、フランス語に対応しています。すでにあるページにスクリプトから同じゲームを置くには、次のようにします。
 
 ```ts no-run
 import { mount } from "@johnmorrisdotca/tobiishi/play";
@@ -91,27 +91,37 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 ## Who it is for / こんな方に
 
 - **Puzzle sites and apps** that need a playable board and an immutable rules engine: the position, the jump, Undo, a saved-game code and a check that a position is solved, as plain functions with no DOM.
+
   **パズルのサイトやアプリ**で、遊べる盤と状態を書き換えないルールエンジンが必要な方に向いています。石の配置、移動、取り消し、保存コード、クリア判定を DOM に触れない関数で扱えます。
 - **Teachers and learners** exploring jumps, board geometry and solvability: nine outlines on a square lattice and a triangular one, a bounded solver and challenges whose answers can be replayed.
+
   **教える方や学ぶ方**は、石の飛び方や盤の形、問題が解けるかどうかを調べられます。四角と三角のマス目に並ぶ 9 種類の盤、上限付きの探索、解答を再生できる問題があります。
 - **Players** who enjoy the classic cross, the triangle, hearts, stars and short goal challenges, in English, Japanese or French, by touch, mouse or keyboard.
+
   **遊ぶ方**は、定番の十字形や三角形、ハート形、星形の盤と短い目標問題を、英語、日本語、フランス語で楽しめます。タッチ、マウス、キーボードに対応しています。
 - **Anyone who needs a board of their own**: `makeBoard` takes any set of integer holes, and the player and the drawing follow its geometry.
+
   **自分の盤が必要な方**は、任意の整数座標の穴を `makeBoard` に渡せます。プレイヤーと描画はその盤の形に合わせます。
 
 ## Features / 特長
 
 - **Nine boards**, from the English cross and the triangle to a heart, a star and a hexagon, and any rectangle you ask for, each with its jumps, undo and a saved-game code. See [Boards](docs/guides/boards-and-engine.md#boards--盤).
+
   **9 種類の盤**があります。イギリス盤や三角盤から、ハート盤、星形盤、六角盤まで揃い、好きな長方形の盤も作れます。どの盤でも石を動かしたり、手を戻したり、ゲームをコードで保存したりできます。[盤](docs/guides/boards-and-engine.md#boards--盤)をご覧ください。
 - **Seeded challenges that can be solved**, grown backward from one peg, each carrying an answer that is replayed; and nine named packs of short goal challenges, 81 in all. See [Short goal challenge packs](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック).
-  **シードから解ける問題を作れます。**石一つの配置から手を逆にたどって作り、それぞれに再生できる解答が付きます。名前付きのゴール付きの短い問題も 9 パック、全 81 問あります。[ゴール付きの短い問題のパック](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック)をご覧ください。
+
+  **シードから解ける問題を作れます。** 石一つの配置から手を逆にたどって作り、それぞれに再生できる解答が付きます。名前付きのゴール付きの短い問題も 9 パック、全 81 問あります。[ゴール付きの短い問題のパック](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック)をご覧ください。
 - **A bounded solver**, hints along a proved answer, and a `helped` mark so a host can score assisted play apart. See [The engine](docs/guides/boards-and-engine.md#the-engine--エンジン).
+
   **上限付きの探索**で解答を探し、ゴールまでの道筋が分かっている手をヒントにします。`helped` で、組み込み先はヒントを使ったプレイの得点を分けて扱えます。[エンジン](docs/guides/boards-and-engine.md#the-engine--エンジン)をご覧ください。
 - **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English, Japanese and French. See [Draw and custom element](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素) and [Accessibility](#accessibility--アクセシビリティ).
+
   **SVG 描画**は 3 種類の素材（`stone`、`wood`、`glass`）に対応します。プレイヤーはタッチ、マウス、キーボードで操作でき、英語、日本語、フランス語に対応しています。[描画とカスタム要素](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素)と[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **A pure, immutable engine** and a custom element, with no DOM in the core, so servers and workers can import it.
+
   **状態を書き換えない純粋なエンジン**とカスタム要素があります。コアは DOM に触れないので、サーバーやワーカーから読み込めます。
 - **Zero runtime dependencies.**
+
   **実行時の依存関係はありません。**
 
 ### What's in it / 盤と遊び方
@@ -203,7 +213,7 @@ Each picture is a real board, drawn by the package, taken from [the demo](https:
 
 The pieces come in three materials, and the player shows what you can do with a peg and a challenge.
 
-石には 3 種類の素材があります。プレイヤーを見ると、石を選んだときや問題を遊ぶときに何ができるか分かります。
+石には 3 種類の素材があります。下の画像では、プレイヤーで石や問題を使ってできることが分かります。
 
 <table>
 <tr>
@@ -345,7 +355,7 @@ Save this as `board.html` and open it. One script, one tag, and a board to play,
 
 The English cross has a known answer in 31 jumps (Ernest Bergholt's 1912 solution, replayed here rather than trusted). Every jump is checked by the same `jumpAt` a player uses.
 
-イギリス盤には、1912 年に示された 31 手の解答があります。ここでは解答の正しさを前提にせず、実際に再生します。どの手も、プレイヤーが使うのと同じ `jumpAt` で確認します。
+イギリス盤には、31 手で解く解答が知られています（Ernest Bergholt が 1912 年に示した解法）。ここでは解答の正しさを前提にせず、実際に再生します。どの手も、プレイヤーが使うのと同じ `jumpAt` で確認します。
 
 ```ts
 import { classicEnglish, isGameSolved, jumpAt, pegCount } from "@johnmorrisdotca/tobiishi";
@@ -522,13 +532,13 @@ The player speaks English, Japanese and French, chosen with the `language` optio
 
 The engine, the nine boards, the packs and the player are in. Nothing else is promised for a date; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/tobiishi/issues). What is deliberately not planned: a score or a leaderboard (a host keeps its own, and a save is not an anti-cheat protocol), and a rule other than the single orthogonal or triangular jump over one peg.
 
-エンジン、9 種類の盤、問題のパック、プレイヤーは揃っています。今後の追加に日程の約束はありませんが、[issue](https://github.com/johnmorrisdotca/tobiishi/issues)でアイデアを歓迎します。得点やランキングは予定していません。得点は組み込み先が管理し、保存データは不正を防ぐ仕組みではありません。また、四角や三角のマス目で一度に石を一つ飛び越える以外のルールも予定していません。
+エンジン、9 種類の盤、問題のパック、プレイヤーは揃っています。このほかに時期を約束した予定はありませんが、[issue](https://github.com/johnmorrisdotca/tobiishi/issues)でアイデアを歓迎します。得点やランキングは予定していません。得点は組み込み先が管理し、保存データは不正を防ぐ仕組みではありません。また、四角や三角のマス目で一度に石を一つ飛び越える以外のルールも予定していません。
 
 ## Architecture / 仕組み
 
-The immutable engine, generation, bounded search and player layers are explained in the [architecture guide](docs/guides/architecture.md), which preserves the complete source tree and original description.
+The immutable engine, generation, bounded search and player layers are explained in the [architecture guide](docs/guides/architecture.md).
 
-状態を書き換えないエンジン、問題の生成、上限付きの探索、プレイヤーの各層については、[仕組みのガイド](docs/guides/architecture.md)をご覧ください。元の説明とソースの構成をすべて残しています。
+状態を書き換えないエンジン、問題の生成、上限付きの探索、プレイヤーの各層については、[仕組みのガイド](docs/guides/architecture.md)をご覧ください。
 
 <a name="the-name"></a>
 
@@ -539,7 +549,7 @@ cross by stepping from one to the next, read とびいし, said in four beats, *
 jump) and 石 (*ishi*, stone), which is what you do here, jumping from stone to stone over the one between.
 ([Wiktionary: 飛び石](https://en.wiktionary.org/wiki/飛び石).)
 
-*Tobiishi*（飛び石）は、庭の小道や小川を渡るため、一つずつ足を置けるように並べた石のことです。「とびいし」と読み、*to-bi-i-shi* の 4 拍です。「飛ぶ」（*tobu*）と「石」（*ishi*）を合わせた名前で、このゲームでも間の石を一つ飛び越えて次の穴へ進みます。（[Wiktionary の「飛び石」](https://en.wiktionary.org/wiki/飛び石)。）
+*Tobiishi*（飛び石）は、庭の小道や小川を渡るため、一つずつ足を置けるように並べた石のことです。「とびいし」と読み、*to-bi-i-shi* の 4 拍です。「飛ぶ」（*tobu*）と「石」（*ishi*）を合わせた名前で、このゲームでも間の石を一つ飛び越えて次の穴へ進みます。（参考：[Wiktionary の「飛び石」](https://en.wiktionary.org/wiki/飛び石)）
 
 ## Where it comes from, and where it is used / 出典と使用事例
 
@@ -557,7 +567,7 @@ solution, also described by [Bell](https://www.gibell.net/pegsolitaire/English/i
 It is checked by replay, not treated as trusted executable code. No implementation,
 artwork, or level collection from these projects has been copied.
 
-[Pegs](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/pegs.html)は、盤を変えられることや、問題が必ず解けることについて参考になります。[ペグ・ソリティアの研究](https://www.gibell.net/pegsolitaire/)と[三角盤の解説](https://www.gibell.net/pegsolitaire/tindex.html)では、盤の形、配置の分類、一回のジャンプと続けて飛ぶ一手の違いを説明しています。イギリス盤の解答は、[解説資料](https://www.gibell.net/pegsolitaire/English/index.html)にも載っている 1912 年の解法の手順です。信頼済みの実行コードとしては扱わず、手を再生して確かめます。これらのプロジェクトから実装、絵、問題集はコピーしていません。
+[Simon Tatham の Pegs](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/pegs.html)は、盤を自由に設定できることや、問題が必ず解けることの良い手本です。[George Bell の研究](https://www.gibell.net/pegsolitaire/)と[三角盤の解説](https://www.gibell.net/pegsolitaire/tindex.html)では、盤の形、配置の分類、一回のジャンプと続けて飛ぶ一手の違いを説明しています。イギリス盤の解答は、Ernest Bergholt が 1912 年に示した解法の手順で、[Bell の解説](https://www.gibell.net/pegsolitaire/English/index.html)にも載っています。正しいと決めつけず、手を再生して確かめます。これらのプロジェクトから実装、絵、問題集はコピーしていません。
 
 Tobiishi was made for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is Japanese for "five", after five in a row, the game the site began with.
 
@@ -657,4 +667,4 @@ Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest releas
 
 [MIT](LICENSE) · Copyright 2026 John Morris. The original board drawings and interface ship under the same licence.
 
-[MIT](LICENSE) ライセンスです。著作権表示は上のとおりです。オリジナルの盤の描画とユーザーインターフェースも、同じライセンスで配布します。
+[MIT](LICENSE) ライセンスです（Copyright 2026 John Morris）。オリジナルの盤の描画とユーザーインターフェースも、同じライセンスで配布します。

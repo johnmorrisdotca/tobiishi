@@ -8,23 +8,32 @@ description: Built-in boards, named goals, ways to search the catalogue, and eng
 ## Boards / 盤
 
 - **English cross:** the traditional 33-hole board, empty centre, finish at centre.
-  **イギリス盤。**定番の 33 穴の盤で、中央を空けて始め、中央で終えます。
+
+  **イギリス盤。** 定番の 33 穴の盤で、中央を空けて始め、中央で終えます。
 - **Triangle:** the classic 15-hole triangular lattice, empty apex; finish in any hole. Six jump directions.
-  **三角盤。**定番の三角のマス目に 15 個の穴があります。頂点を空けて始め、どの穴で終えてもかまいません。6 方向に飛べます。
+
+  **三角盤。** 定番の三角のマス目に 15 個の穴があります。頂点を空けて始め、どの穴で終えてもかまいません。6 方向に飛べます。
 - **European:** a 37-hole board; seeded challenges with a specified final hole.
-  **ヨーロッパ盤。**37 穴の盤です。シードから作った問題で、最後の穴が指定されています。
+
+  **ヨーロッパ盤。** 37 穴の盤です。シードから作った問題で、最後の穴が指定されています。
 - **Diamond:** a compact 25-hole board; seeded challenges.
-  **ひし形盤。**25 穴の小さな盤で、シードから作った問題を遊べます。
+
+  **ひし形盤。** 25 穴の小さな盤で、シードから作った問題を遊べます。
 - **Heart:** a 40-hole heart outline on a square lattice; generated partial challenges.
-  **ハート盤。**四角いマス目に 40 個の穴があります。石を一部だけ置いた問題を生成します。
+
+  **ハート盤。** 四角いマス目に 40 個の穴があります。石を一部だけ置いた問題を生成します。
 - **Star:** a 49-hole star outline on a square lattice; generated partial challenges.
-  **星形盤。**四角いマス目に 49 個の穴があります。石を一部だけ置いた問題を生成します。
+
+  **星形盤。** 四角いマス目に 49 個の穴があります。石を一部だけ置いた問題を生成します。
 - **Hexagon:** a 37-hole hexagonal outline on a triangular lattice; six jump directions and generated partial challenges.
-  **六角盤。**三角のマス目に 37 個の穴があり、6 方向に飛べます。石を一部だけ置いた問題を生成します。
+
+  **六角盤。** 三角のマス目に 37 個の穴があり、6 方向に飛べます。石を一部だけ置いた問題を生成します。
 - **Wide:** a 9 × 5 rectangle; generated partial challenges.
-  **横長盤。**9 × 5 の長方形です。石を一部だけ置いた問題を生成します。
+
+  **横長盤。** 9 × 5 の長方形です。石を一部だけ置いた問題を生成します。
 - **Tall:** a 5 × 9 rectangle; generated partial challenges.
-  **縦長盤。**5 × 9 の長方形です。石を一部だけ置いた問題を生成します。
+
+  **縦長盤。** 5 × 9 の長方形です。石を一部だけ置いた問題を生成します。
 
 `rectangleBoard(width, height)` supplies other square-lattice rectangles (at least
 3 holes per side, at most 32 per side and 128 holes overall). Pass its result to
@@ -165,16 +174,22 @@ The `seed` is any text, and the same text gives the same challenge. It is read o
 ## Limits / 制限
 
 - A rectangle has at least 3 holes per side, at most 32 per side and 128 holes overall.
+
   長方形の盤は一辺につき 3 個以上 32 個以下、全体で 128 個以下の穴を持てます。
 - `solve` is synchronous and bounded: it answers `solved`, `impossible` or `limit`, and `limit` is not an assertion that a position is impossible. Solve large positions in a worker.
+
   `solve` は上限付きで同期的に探索し、`solved`、`impossible`、`limit` のいずれかを返します。`limit` は解けないという意味ではありません。石が多い配置はワーカーで探索してください。
 - No optimality or unique-solution claim is made, and a saved game does not authenticate a score: it is not an anti-cheat protocol.
+
   最適な解や解が一つだけであることは保証しません。保存データは得点の正しさを証明せず、不正を防ぐ仕組みでもありません。
 - Apart from the two classic starts (the English cross and the triangle), a game begins from a generated partial position grown backward from one peg, and a requested challenge length is a maximum: inspect `answer.length` for the actual length.
+
   定番の二つの初期配置（イギリス盤と三角盤）を除き、石一つの配置から逆向きに作った、一部の穴だけに石がある状態から始めます。指定する問題の手数は上限です。実際の長さは `answer.length` で確認できます。
 - A board has at most 128 holes, and a name of at most 100 characters; a coordinate is an integer from -100 to 100.
+
   盤には最大 128 個の穴があり、名前は 100 文字までです。座標は -100 から 100 までの整数です。
 - A saved game of more than 50,000 characters, or of more than 127 jumps, is refused.
+
   50,000 文字を超える保存データや、128 手以上を含む保存データは受け付けません。
 
 ## Examples / 使用例
