@@ -19,4 +19,4 @@ Stone, wood and glass are native palettes. Partial theme fields replace their co
 
 ## Keep host controls separate
 
-The browser mount can render only the board for a host with its own controls, or supply the native settings and interactions. Material/language updates preserve the game. The existing [README look examples](../../README.md#a-look-of-your-own) retain the complete palette fields and [board-only recipe](../../README.md#only-the-board-for-a-page-of-your-own).
+The browser mount can render only the board for a host with its own controls, or supply the native settings and interactions. Material/language updates preserve the game. The existing [README look examples](../../README.md#a-look-of-your-own--見た目を変える) retain the complete palette fields and [board-only recipe](../../README.md#only-the-board-for-a-page-of-your-own--自分のページに盤だけを表示する).

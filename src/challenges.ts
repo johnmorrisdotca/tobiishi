@@ -1,5 +1,8 @@
 import { boardOf, type Shape } from "./board.js";
+import { tagsForBoard } from "./board-tags.js";
+import { DIFFICULTY_JUMPS, tagsForChallenge } from "./challenge-tags.js";
 import { type Challenge, challengeOf } from "./generate.js";
+import type { TobiishiTagId } from "./tags.data.js";
 
 /** Requested witness length category; this is not a measured human rating.
  *
@@ -44,6 +47,7 @@ export type ChallengePack = Readonly<{
   title: Readonly<Record<"en" | "ja" | "fr", string>>;
   shape: Shape;
   goals: readonly GoalHole[];
+  tags: readonly TobiishiTagId[];
 }>;
 /** Generated puzzle augmented with its pack, goal, and requested length category.
  *
@@ -62,6 +66,7 @@ export type GoalChallenge = Challenge &
     packTitle: string;
     difficulty: ChallengeDifficulty;
     goal: GoalHole;
+    tags: readonly TobiishiTagId[];
   }>;
 
 const goal = (id: string, en: string, ja: string, fr: string, x: number, y: number): GoalHole => ({
@@ -84,6 +89,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   english: {
     title: { en: "Crossroads", ja: "交差点", fr: "Carrefour" },
     shape: "english",
+    tags: tagsForBoard("english"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 3, 3),
       goal("north", "North crossing", "北の交差点", "Croisement nord", 3, 2),
@@ -93,6 +99,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   triangle: {
     title: { en: "Three Peaks", ja: "三つの峰", fr: "Trois sommets" },
     shape: "triangle",
+    tags: tagsForBoard("triangle"),
     goals: [
       goal("middle", "Middle row", "中央の段", "Rangée du milieu", 2, 2),
       goal("west", "West slope", "西の斜面", "Pente ouest", 1, 2),
@@ -102,6 +109,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   european: {
     title: { en: "European Crossings", ja: "ヨーロッパの交差点", fr: "Croisements européens" },
     shape: "european",
+    tags: tagsForBoard("european"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 3, 3),
       goal("north", "North crossing", "北の交差点", "Croisement nord", 3, 2),
@@ -111,6 +119,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   diamond: {
     title: { en: "Diamond Routes", ja: "ひし形の道", fr: "Routes du losange" },
     shape: "diamond",
+    tags: tagsForBoard("diamond"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 3, 3),
       goal("north", "North path", "北の道", "Chemin nord", 3, 2),
@@ -120,6 +129,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   heart: {
     title: { en: "Heart Steps", ja: "ハートの道", fr: "Sentiers du cœur" },
     shape: "heart",
+    tags: tagsForBoard("heart"),
     goals: [
       goal("centre", "Heart centre", "ハートの中央", "Centre du cœur", 4, 3),
       goal("north", "North lobe", "北のふくらみ", "Lobe nord", 4, 2),
@@ -129,6 +139,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   star: {
     title: { en: "Star Points", ja: "星の先", fr: "Pointes de l'étoile" },
     shape: "star",
+    tags: tagsForBoard("star"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 5, 4),
       goal("north", "North arm", "北の腕", "Bras nord", 5, 5),
@@ -138,6 +149,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   hexagon: {
     title: { en: "Hexagon Paths", ja: "六角形の道", fr: "Chemins hexagonaux" },
     shape: "hexagon",
+    tags: tagsForBoard("hexagon"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 3, 3),
       goal("north", "North path", "北の道", "Chemin nord", 3, 2),
@@ -147,6 +159,7 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   wide: {
     title: { en: "Long Table", ja: "長いテーブル", fr: "Longue table" },
     shape: "wide",
+    tags: tagsForBoard("wide"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 4, 2),
       goal("north", "North lane", "北の列", "Allée nord", 4, 1),
@@ -156,18 +169,13 @@ export const TOBIISHI_CHALLENGE_PACKS: Readonly<Record<Shape, ChallengePack>> = 
   tall: {
     title: { en: "Narrow Garden", ja: "細長い庭", fr: "Jardin étroit" },
     shape: "tall",
+    tags: tagsForBoard("tall"),
     goals: [
       goal("centre", "Centre", "中央", "Centre", 2, 4),
       goal("north", "North lane", "北の列", "Allée nord", 2, 3),
       goal("west", "West lane", "西の列", "Allée ouest", 1, 4),
     ],
   },
-};
-
-const DIFFICULTY_JUMPS: Readonly<Record<ChallengeDifficulty, number>> = {
-  easy: 3,
-  medium: 6,
-  hard: 9,
 };
 
 /** Creates one fixed-goal puzzle with a complete, replayable legal answer.
@@ -209,5 +217,6 @@ export function generateTobiishiChallenge(
     packTitle: pack.title.en,
     difficulty,
     goal: goalHole,
+    tags: tagsForChallenge(pack, goalHole, difficulty),
   });
 }

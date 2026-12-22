@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { test } from "vitest";
 import { TOBIISHI_CHALLENGE_PACKS } from "../src/index.js";
 import { STRINGS } from "../src/play-entry.js";
+import { TAG_DEFINITIONS } from "../src/tags.data.js";
 
 const places = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
@@ -30,7 +31,7 @@ for (const [code, name] of [
     const lines = [
       `# Tobiishi's words, in English and ${name}`,
       "",
-      "Made from `src/strings.ts` and the challenge packs in `src/challenges.ts`; a test fails if the two differ, so this list is never out of date.",
+      "Made from `src/strings.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.",
       "",
       `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
       "open a *Fix a translation* issue with the string's name.",
@@ -50,6 +51,14 @@ for (const [code, name] of [
       lines.push(`| \`${key}\` | ${cell(pack.title.en)} | ${cell(pack.title[code])} |`);
       for (const goal of pack.goals)
         lines.push(`| \`${key}.${goal.id}\` | ${cell(goal.names.en)} | ${cell(goal.names[code])} |`);
+    }
+    lines.push("", "## Catalogue tags", "");
+    const readingHeading = code === "ja" ? " (reading)" : "";
+    lines.push(`| Tag | English | ${name}${readingHeading} | Search terms (${name}) |`, "| --- | --- | --- | --- |");
+    for (const tag of TAG_DEFINITIONS) {
+      const reading = code === "ja" ? ` (${tag.reading})` : "";
+      const terms = tag.search[code].map(cell).join(", ");
+      lines.push(`| \`${tag.id}\` | ${cell(tag.en)} | ${cell(tag[code])}${reading} | ${terms} |`);
     }
     const made = `${lines.join("\n")}\n`;
     const file = new URL(`../docs/strings-${code}.md`, import.meta.url);
