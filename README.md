@@ -104,7 +104,7 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 - **Nine boards**, from the English cross and the triangle to a heart, a star and a hexagon, and any rectangle you ask for, each with its jumps, undo and a saved-game code. See [Boards](docs/guides/boards-and-engine.md#boards--盤).
   **9 種類の盤**があります。イギリス盤や三角盤から、ハート盤、星形盤、六角盤まで揃い、好きな長方形の盤も作れます。どの盤でも石を動かしたり、手を戻したり、ゲームをコードで保存したりできます。[盤](docs/guides/boards-and-engine.md#boards--盤)をご覧ください。
 - **Seeded challenges that can be solved**, grown backward from one peg, each carrying an answer that is replayed; and nine named packs of short goal challenges, 81 in all. See [Short goal challenge packs](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック).
-  **シードから解ける問題を作れます。**石一つの配置から手を逆にたどって作り、それぞれに再生できる解答が付きます。名前付きの短い目標問題も 9 パック、全 81 問あります。[ゴール付きの短い問題のパック](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック)をご覧ください。
+  **シードから解ける問題を作れます。**石一つの配置から手を逆にたどって作り、それぞれに再生できる解答が付きます。名前付きのゴール付きの短い問題も 9 パック、全 81 問あります。[ゴール付きの短い問題のパック](docs/guides/boards-and-engine.md#short-goal-challenge-packs--ゴール付きの短い問題のパック)をご覧ください。
 - **A bounded solver**, hints along a proved answer, and a `helped` mark so a host can score assisted play apart. See [The engine](docs/guides/boards-and-engine.md#the-engine--エンジン).
   **上限付きの探索**で解答を探し、ゴールまでの道筋が分かっている手をヒントにします。`helped` で、組み込み先はヒントを使ったプレイの得点を分けて扱えます。[エンジン](docs/guides/boards-and-engine.md#the-engine--エンジン)をご覧ください。
 - **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English, Japanese and French. See [Draw and custom element](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素) and [Accessibility](#accessibility--アクセシビリティ).
@@ -272,7 +272,7 @@ It is ES modules only, with its types included, and needs Node 22 or later outsi
 
 型定義を同梱しており、ES モジュールとしてのみ使えます。ブラウザー以外では Node 22 以降が必要です。バンドラーを使わないページでも CDN から同じファイルを読み込めます。`https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tobiishi@0/dist/element-define.js` は `<tobiishi-game>` タグを定義します。
 
-### 3. A bundler, and a framework / 3. バンドラーとフレームワークで使う
+### Framework examples / フレームワークの使用例
 
 See the [integration guide](docs/guides/integration-recipes.md) for registration, framework setup and player options.
 
