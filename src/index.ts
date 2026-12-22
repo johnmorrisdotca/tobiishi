@@ -14,3 +14,5 @@ export * from "./solve.js";
  */
 
 export const VERSION = "0.4.0";
+
+export { TAGS, type TobiishiTag, type TobiishiTagId } from "./tags.data.js";
