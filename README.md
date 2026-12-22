@@ -44,7 +44,7 @@ Zero runtime dependencies. Node 22+ for development; modern browsers for play.
 The Japanese name means stepping stones; it is a project name rather than a
 claim about the game's historical Japanese name.
 
-## In 30 seconds
+## In 30 seconds / 30 秒で始める
 
 ```sh
 npm install @johnmorrisdotca/tobiishi
@@ -76,14 +76,14 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 // player.getGame(), player.setGame(game), player.destroy()
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Puzzle sites and apps** that need a playable board and an immutable rules engine: the position, the jump, Undo, a saved-game code and a check that a position is solved, as plain functions with no DOM.
 - **Teachers and learners** exploring jumps, board geometry and solvability: nine outlines on a square lattice and a triangular one, a bounded solver and challenges whose answers can be replayed.
 - **Players** who enjoy the classic cross, the triangle, hearts, stars and short goal challenges, in English, Japanese or French, by touch, mouse or keyboard.
 - **Anyone who needs a board of their own**: `makeBoard` takes any set of integer holes, and the player and the drawing follow its geometry.
 
-## Features
+## Features / 特長
 
 - **Nine boards**, from the English cross and the triangle to a heart, a star and a hexagon, and any rectangle you ask for, each with its jumps, undo and a saved-game code. See [Boards](#boards).
 - **Seeded challenges that can be solved**, grown backward from one peg, each carrying an answer that is replayed; and nine named packs of short goal challenges, 81 in all. See [Short goal challenge packs](#short-goal-challenge-packs).
@@ -92,7 +92,7 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 - **A pure, immutable engine** and a custom element, with no DOM in the core, so servers and workers can import it.
 - **Zero runtime dependencies.**
 
-### What's in it
+### What's in it / 盤と遊び方
 
 Each picture is a real board, drawn by the package, taken from [the demo](https://johnmorrisdotca.github.io/tobiishi/) with `pnpm screenshots:readme`, in light and dark. A dotted ring is the goal hole; a solid ring is the peg you have chosen.
 
@@ -204,11 +204,11 @@ The pieces come in three materials, and the player shows what you can do with a 
 <br><em>A short goal challenge: pack, difficulty and target hole chosen, then played.</em>
 </p>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
 Tobiishi is three things, each usable without the others: **the engine** (boards, jumps, saves, challenges and the solver, as pure functions with no DOM), **the drawing** (a board as SVG text) and **the player** (one function call or one tag). The table under [API](#entry-points) says which entry holds which.
 
-### Install under another name
+### Install under another name / 別の名前でインストール
 
 ```sh
 npm install peg-solitaire@npm:@johnmorrisdotca/tobiishi
@@ -219,7 +219,7 @@ import { classicTriangle, pegCount } from "peg-solitaire";
 console.log(pegCount(classicTriangle().game));
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/tobiishi
@@ -229,31 +229,7 @@ npm install @johnmorrisdotca/tobiishi
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. For a page with no bundler, the same files are on a CDN: `https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tobiishi@0/dist/element-define.js` defines the `<tobiishi-game>` tag.
 
-### 1. The engine on a server
-
-Every function takes a game and returns a new one; an illegal jump returns the game it was given. Nothing here touches a page, so a server or a worker can import it.
-
-```ts
-import { classicEnglish, gameCode, gameFromCode, isGameSolved, jumpAt } from "@johnmorrisdotca/tobiishi";
-
-const { game, answer } = classicEnglish();    // the position, and a complete answer in 31 jumps
-let played = game;
-for (const jump of answer) played = jumpAt(played, jump.from, jump.to);
-console.log(isGameSolved(played));                        // true
-console.log(gameFromCode(gameCode(played))?.history.length);   // 31: a save is replayed, not trusted
-```
-
-### 2. One tag, no bundler
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tobiishi@0/dist/element-define.js"></script>
-<tobiishi-game shape="hexagon" seed="2026-10-06" language="ja" material="glass"></tobiishi-game>
-<script>
-  document.querySelector("tobiishi-game").addEventListener("tobiishi-change", (event) => console.log(event.detail.history.length));
-</script>
-```
-
-### 3. A bundler, and a framework
+### 3. A bundler, and a framework / 3. バンドラーとフレームワークで使う
 
 `import "@johnmorrisdotca/tobiishi/element/define"` once, in code that runs in the browser, and `<tobiishi-game>` is a tag like any other. It draws in the page's own DOM, so the page's CSS reaches it. Moves keep the `tobiishi-change` event and its game-shaped detail, now a JSON-safe snapshot that bubbles across shadow roots. `tobiishi-load` reports startup and `tobiishi-error` shows input errors. The define entry can also be imported safely on a server, where it registers nothing.
 
@@ -339,17 +315,11 @@ React and other frameworks can use the vanilla API without an adapter dependency
 mount into a ref from an effect and return `player.destroy` as cleanup. Keep
 state and language changes explicit through the host or recreate the mount.
 
-#### Embed builder and reflected settings
-
-[Build a peg-solitaire embed](https://johnmorrisdotca.github.io/tobiishi/builder.html), preview the board and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. It reads no storage. New `size` is small/medium/large (320/480/640px), with optional pixel `width`, auto/light/dark `theme`, spoken `label` and canonical `lang`. The existing `language` and `just-board` aliases remain; `controls="false"` prefers the board-only presentation, and all booleans accept off/false/no/0.
-
-Every attribute reflects to a property (`justBoard`, `challengeJumps` for hyphenated names). `player`, `game`, `getGame()` and `setGame()` expose the native player; `options` accepts games, witnesses, custom palettes, an external settings host and the original callback. Language/material/theme changes preserve the player, selected puzzle and progress. The native `Player` also has `set({ language, material, theme, justBoard })` for presentation updates. An explicit `challenge-jumps` starts a seeded challenge (capped to the board); absent, classic English/triangle starts stay classic. See [the embed guide](docs/embeds.md), including the compatible `defineTobiishi` and custom-tag `defineGame` registration helpers.
-
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it, and it works. The ones that need no page are run against the built package (`pnpm test:readme`), so none is a guess, and their output is shown in a comment.
 
-### A page with nothing else
+### A page with nothing else / 盤だけのページ
 
 Save this as `board.html` and open it. One script, one tag, and a board to play, with the buttons, the words and a line under the board that says how many pegs are left.
 
@@ -361,7 +331,7 @@ Save this as `board.html` and open it. One script, one tag, and a board to play,
 <tobiishi-game shape="heart" seed="garden" language="en" material="wood"></tobiishi-game>
 ```
 
-### Play the classic game through
+### Play the classic game through / 定番の盤を最後まで解く
 
 The English cross has a known answer in 31 jumps (Ernest Bergholt's 1912 solution, replayed here rather than trusted). Every jump is checked by the same `jumpAt` a player uses.
 
@@ -375,51 +345,7 @@ console.log(answer.length, pegCount(state), isGameSolved(state)); // 31 1 true
 console.log(state.history.length, state.target === state.pegs.findIndex(Boolean)); // 31 true: the last peg is in the centre
 ```
 
-### See the jumps, take one, take it back
-
-`legalJumps` lists every jump as indexes into the board's holes: the peg it starts from, the peg it crosses and the hole it lands in. An illegal jump returns the very same game.
-
-```ts
-import { classicEnglish, jumpAt, legalJumps, restart, undo } from "@johnmorrisdotca/tobiishi";
-
-const { game } = classicEnglish();
-console.log(legalJumps(game));        // [ { from: 4, over: 9, to: 16 }, { from: 14, over: 15, to: 16 }, … ]: four ways into the centre
-const after = jumpAt(game, 4, 16);
-console.log(after.history.length, after.pegs[16], after.pegs[9]); // 1 true false
-console.log(jumpAt(after, 4, 16) === after);   // true: that jump is no longer legal, so nothing changes
-console.log(undo(after).history.length, restart(after).history.length); // 0 0
-```
-
-### Keep a game, and come back to it
-
-A saved game is a short string, versioned, and it is rebuilt by replaying the jumps: a string that claims a position the rules cannot reach is refused with `null`, so a score is never read from a save.
-
-```ts
-import { classicEnglish, gameCode, gameFromCode, jumpAt } from "@johnmorrisdotca/tobiishi";
-
-let { game } = classicEnglish();
-game = jumpAt(game, 4, 16);
-const code = gameCode(game);
-console.log(code.length, code.slice(0, 40)); // 745 {"v":1,"board":{"name":"english","cells":
-const back = gameFromCode(code);
-console.log(back?.history.length, back?.pegs.filter(Boolean).length); // 1 31
-console.log(gameFromCode('{"v":1,"moves":[[0,1]]}')); // null
-```
-
-### Ask the solver, within a budget
-
-`solve` is a bounded depth-first search. `limit` means "did not finish", never "impossible"; give a larger budget, or run it in a worker.
-
-```ts
-import { classicTriangle, solve } from "@johnmorrisdotca/tobiishi";
-
-const { game } = classicTriangle();
-const found = solve(game, 100000);
-console.log(found.status, found.jumps.length, found.visited); // solved 13 115
-console.log(solve(game, 5).status);   // limit: five nodes were not enough to say
-```
-
-### A seeded challenge that can be solved
+### A seeded challenge that can be solved / 解ける問題をシードから作る
 
 `challengeOf` grows a position backward from one peg, so the jumps it returns are a proof that it can be solved. The same seed gives the same challenge on every machine. The package never reads the date: for a challenge of the day, pass the date as the seed.
 
@@ -433,34 +359,7 @@ for (const jump of today.answer) state = jumpAt(state, jump.from, jump.to);
 console.log(isGameSolved(state));   // true: the answer reaches one peg in the goal hole
 ```
 
-### A named goal challenge
-
-The nine packs have three goals each and three lengths (3, 6 or 9 jumps), 81 challenges, each with a complete answer.
-
-```ts
-import { TOBIISHI_CHALLENGE_PACKS, generateTobiishiChallenge } from "@johnmorrisdotca/tobiishi";
-
-console.log(Object.keys(TOBIISHI_CHALLENGE_PACKS).length);   // 9
-const challenge = generateTobiishiChallenge("wide", "north", "medium");
-console.log(challenge.packTitle, challenge.goal.names.ja, challenge.answer.length); // Long Table 北の列 6
-console.log(challenge.game.board.cells[challenge.game.target!]);   // { x: 4, y: 1 }: the North lane
-```
-
-### A board of your own
-
-`rectangleBoard` makes any square-lattice rectangle from 3 to 32 holes a side (128 holes at most); `makeBoard` takes any set of integer holes, with `"square"` or `"triangle"` jumps.
-
-```ts
-import { legalJumps, makeBoard, newGame, rectangleBoard, solve } from "@johnmorrisdotca/tobiishi";
-
-console.log(rectangleBoard(4, 4).cells.length, rectangleBoard(4, 4).jumps.length); // 16 32
-const row = makeBoard("row", [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 0 }]);
-const game = newGame(row, [true, true, false, false], 3);   // two pegs; the last must end in hole 3
-console.log(legalJumps(game));   // [ { from: 0, over: 1, to: 2 } ]
-console.log(solve(game).status); // impossible: one jump leaves a peg in hole 2, not 3
-```
-
-### Draw a board as SVG text
+### Draw a board as SVG text / 盤を SVG の文字列で描く
 
 `draw` returns a string with no page and no random ids, so a server can render a picture of any position, and the same position always gives the same text.
 
@@ -473,7 +372,7 @@ const svg = draw(jumpAt(game, 4, 16), { material: "wood", selected: 16, title: "
 console.log(svg.length, svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450"')); // 8058 true
 ```
 
-### A look of your own
+### A look of your own / 見た目を変える
 
 Pick a material and override any of its five colours (`board`, `hole`, `peg`, `edge`, `accent`).
 
@@ -487,33 +386,7 @@ const svg = draw(game, { material: "stone", theme: { peg: "#2f5d4a", accent: "#8
 console.log(svg.includes("#2f5d4a"), svg.includes("#8a1c1c"));   // true true
 ```
 
-### Mark an assisted run
-
-The built-in hint marks the game `helped`, and the mark survives moves, Undo, saves and restores, and clears on Restart or a new challenge. A host can set it for hints of its own.
-
-```ts
-import { classicEnglish, gameCode, gameFromCode, markHelped, restart } from "@johnmorrisdotca/tobiishi";
-
-const helped = markHelped(classicEnglish().game);
-console.log(helped.helped, gameFromCode(gameCode(helped))?.helped, restart(helped).helped); // true true false
-```
-
-### Listen to the board
-
-```ts no-run
-import "@johnmorrisdotca/tobiishi/element/define";
-
-const board = document.createElement("tobiishi-game");
-board.setAttribute("shape", "star");
-board.setAttribute("seed", "2026-10-06");
-board.addEventListener("tobiishi-change", (event) => {
-  const game = (event as CustomEvent).detail;   // the new immutable game
-  console.log(game.history.length, game.pegs.filter(Boolean).length);
-});
-document.body.append(board);
-```
-
-### Only the board, for a page of your own
+### Only the board, for a page of your own / 自分のページに盤だけを表示する
 
 `justBoard` keeps the board and its status line and leaves the controls to the host, which drives the player with `setGame`.
 
@@ -527,139 +400,13 @@ document.querySelector("#undo")!.addEventListener("click", () => player.setGame(
 document.querySelector("#again")!.addEventListener("click", () => player.setGame(restart(player.getGame())));
 ```
 
-## Boards
-
-- **English cross:** the traditional 33-hole board, empty centre, finish at centre.
-- **Triangle:** the classic 15-hole triangular lattice, empty apex; finish in any hole. Six jump directions.
-- **European:** a 37-hole board; seeded challenges with a specified final hole.
-- **Diamond:** a compact 25-hole board; seeded challenges.
-- **Heart:** a 40-hole heart outline on a square lattice; generated partial challenges.
-- **Star:** a 49-hole star outline on a square lattice; generated partial challenges.
-- **Hexagon:** a 37-hole hexagonal outline on a triangular lattice; six jump directions and generated partial challenges.
-- **Wide:** a 9 × 5 rectangle; generated partial challenges.
-- **Tall:** a 5 × 9 rectangle; generated partial challenges.
-
-`rectangleBoard(width, height)` supplies other square-lattice rectangles (at least
-3 holes per side, at most 32 per side and 128 holes overall). Pass its result to
-`generate` and supply the returned challenge to the player. `makeBoard` also
-supports custom integer-coordinate outlines; the SVG bounds follow their geometry.
-
-All modes other than the two classic starts begin with a partial board, generated backward from
-one peg. Each includes an independently replayable answer. They do **not** claim
-to reproduce every traditional single-vacancy start. In particular, the European
-centre-vacancy/centre-finish problem is impossible under ordinary orthogonal rules.
-A requested challenge length is a maximum; if backward growth stalls, the best
-of 160 deterministic attempts is returned. Inspect `answer.length` for actual length.
-
-### Short goal challenge packs
-
-The demo also has nine named board packs, one for each built-in shape. Each pack
-offers three distinct target holes and three short levels: 3, 6, or 9 jumps.
-Choose the board pack, difficulty, and target hole before starting. Every one of
-the 81 combinations has a deterministic original starting layout and a complete
-legal witness sequence; the built-in Hint follows that witness. Difficulty here
-means the length of the witness, not a claim about solving skill. Challenge saves
-keep the selected pack, goal, difficulty, current game and assisted flag on the
-device. Sharing the challenge URL restores the named starting challenge.
-
-```ts
-import { generateTobiishiChallenge } from '@johnmorrisdotca/tobiishi';
-
-const challenge = generateTobiishiChallenge('wide', 'north', 'medium');
-// challenge.game.target names the North lane; challenge.answer has six legal jumps.
-```
-
-The pack definitions are in `src/challenges.ts`; tests replay every witness and
-check that its final peg occupies the selected hole.
-
-### Find boards and challenges by kind
-
-`findBoards` searches the nine built-in outlines. `findChallenges` searches the
-81 named goal challenges by pack title, goal name, difficulty and tag.
-Both accept tag IDs, names and search words in English, Japanese and French.
-Use `TAGS` to label the IDs in a result's `tags` list, including broader tags
-it inherits.
-
-```ts
-import { facets, findBoards, findChallenges } from "@johnmorrisdotca/tobiishi";
-
-console.log(findBoards({ text: "triangular board" }).map(({ shape }) => shape)); // [ 'triangle' ]
-const matches = findChallenges({ text: "centre finish", difficulty: "easy" });
-console.log(facets(matches).tags["centre-goal"]); // 8
-```
-
-A `tag` filter accepts one ID or a list that matches any of its IDs. It combines
-with the text and other filters. The short-solve tag marks the three-jump
-challenges. To play a match, pass its `pack`, `goal.id` and `difficulty` to
-`generateTobiishiChallenge`. Pass `findBoards()` or filtered results to `facets`
-to count their tags. With no argument it counts the named challenges.
-
-### The engine
-
-```ts
-import { classicEnglish, jumpAt, legalJumps, undo,
-  gameCode, gameFromCode, isGameSolved, solve,
-  makeBoard, newGame, generate } from '@johnmorrisdotca/tobiishi';
-let game = classicEnglish().game;
-const jump = legalJumps(game)[0]!;
-game = jumpAt(game, jump.from, jump.to);
-game = undo(game);
-const restored = gameFromCode(gameCode(game));
-const result = solve(game, 100000); // solved | impossible | limit
-```
-
-Cells are integer `(x,y)` coordinates. Square boards use horizontal/vertical
-jumps. Triangular boards also permit `(1,1)` and `(-1,-1)`; drawing maps these
-to an equilateral lattice. A jump crosses exactly one existing hole.
-`makeBoard(name, cells, lattice)` creates validated frozen geometry;
-`newGame(board, booleanPegs, target)` copies and freezes pieces. Null target
-accepts any last hole. Every successful move produces a new game; illegal moves
-return the original reference. Save format version 1 rebuilds the board and
-replays legal moves, rejecting an invalid history. Saves do not authenticate
-scores and are not an anti-cheat protocol. `game.helped` becomes true only when
-the built-in player shows a proved hint, survives moves, undo and saved-game
-restoration, and resets on restart or a new challenge. The hint emits `onChange`
-so a host can persist this field and apply its assisted-scoring policy. Legacy
-version-1 saves without `helped` restore as false. Hosts supplying their own
-proved hints can call `markHelped(game)` and `player.setGame` explicitly.
-
-`solve` is synchronous and bounded. Large positions can reach the limit and
-should be solved in a worker for generous budgets. `limit` is not an assertion
-that a position is impossible. No optimality or unique-solution claim is made.
-
-### Draw and custom element
-
-```ts
-import { classicEnglish } from '@johnmorrisdotca/tobiishi';
-import { draw } from '@johnmorrisdotca/tobiishi/draw';
-const game = classicEnglish().game;
-const svg = draw(game, { material: 'wood', title: 'My board' });
-```
-
-```html
-<script type="module">
-  import '@johnmorrisdotca/tobiishi/element/define';
-</script>
-<tobiishi-game shape="triangle" seed="2026-10-06" language="ja"></tobiishi-game>
-```
-
-Or import `defineTobiishi` from `/element` and register an explicit tag.
-The element dispatches `tobiishi-change` with the immutable game in `detail`.
-Changing its attributes starts a new player. Each vanilla mount owns its DOM
-and can be cleaned up independently. The core and draw entries do not access
-the DOM, so server rendering and workers can import them safely.
-
-`mount(host, { settingsHost })` optionally places the board and piece settings in a separate host, as the demo does beside its felt panel; the action controls remain with the board.
-
-The `seed` is any text, and the same text gives the same challenge. It is read only for the boards that begin from a generated challenge: the English cross and the triangle begin from their classic positions whatever the seed. The package never reads the date, so a challenge of the day is `seed="2026-10-06"`, written by the page.
-
-## API
+## API / API の概要
 
 The [documentation](https://johnmorrisdotca.github.io/tobiishi/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/tobiishi/api.html) retains export anchors.
 
 Every export of every entry point is in the [complete API reference](https://johnmorrisdotca.github.io/tobiishi/api.html), built from the source signatures. The [API guide](docs/API.md) explains the engine, drawing, player and browser tag.
 
-### Entry points
+### Entry points / 読み込み口
 
 | Entry | Purpose |
 | --- | --- |
@@ -669,7 +416,7 @@ Every export of every entry point is in the [complete API reference](https://joh
 | `@johnmorrisdotca/tobiishi/element` | Custom element class and registration function |
 | `@johnmorrisdotca/tobiishi/element/define` | Browser-only automatic element registration |
 
-### The calls to learn first
+### The calls to learn first / 最初に覚える関数
 
 | Export | What it does |
 | --- | --- |
@@ -686,7 +433,20 @@ Every export of every entry point is in the [complete API reference](https://joh
 | `draw(game, options)` | The board as SVG text |
 | `mount(host, options)` | The player, in one call |
 
-## Theming
+## Guides / ガイド
+
+| Guide / ガイド | Covers / 内容 |
+| --- | --- |
+| [Getting started / はじめに](docs/guides/getting-started.md) | Install and play a first game.<br>インストールして最初のゲームを遊びます。 |
+| [Boards and engine / 盤とエンジン](docs/guides/boards-and-engine.md) | Boards, challenge packs, catalogue search and engine examples.<br>盤、問題のパック、カタログ検索、エンジンの使用例です。 |
+| [Integration recipes / 組み込みの使用例](docs/guides/integration-recipes.md) | Server use, single-tag embeds, settings and events.<br>サーバーでの使い方、タグ一つでの埋め込み、設定、イベントを説明します。 |
+| [Player accessibility / プレイヤーのアクセシビリティ](docs/guides/player-accessibility.md) | Keyboard, touch and screen reader use, contrast and languages.<br>キーボード、タッチ、スクリーンリーダーでの操作、コントラスト、対応言語を説明します。 |
+| [Drawing and materials / 描画と素材](docs/guides/drawing-and-materials.md) | SVG output, materials and player styling.<br>SVG の出力、石の素材、プレイヤーの見た目を説明します。 |
+| [Architecture / 仕組み](docs/guides/architecture.md) | How the engine, drawing and player fit together.<br>エンジン、描画、プレイヤーのつながりを説明します。 |
+| [Development workflow / 開発の手順](docs/guides/development-workflow.md) | Local commands, browser checks and README screenshots.<br>ローカルのコマンド、ブラウザーでの確認、README のスクリーンショットを扱います。 |
+| [All guides / ガイド一覧](https://johnmorrisdotca.github.io/tobiishi/docs/) | Moves, saves and replay, challenge generation, search, embeds, troubleshooting and upgrading.<br>石の動かし方、保存と再生、問題の生成と探索、埋め込み、困ったときの対処、更新方法を扱います。 |
+
+## Theming / 見た目の設定
 
 `material` is `stone`, `wood` or `glass`, and a partial `theme` (`board`, `hole`, `peg`, `edge`, `accent`) overrides any of its colours. The player's own controls read the page's custom properties `--ink`, `--surface`, `--rule`, `--accent` and `--font`, with the family's colours as the fallback, so one line of CSS on a parent restyles them. The stone board uses the family's ivory, ink and accent palette and a brass frame; wood and glass keep their own piece materials.
 
@@ -708,7 +468,7 @@ Every export of every entry point is in the [complete API reference](https://joh
 tobiishi-game { --accent: #8a1c1c; --surface: #fffdf8; }
 ```
 
-## Limits
+## Limits / 制限
 
 - A rectangle has at least 3 holes per side, at most 32 per side and 128 holes overall.
 - `solve` is synchronous and bounded: it answers `solved`, `impossible` or `limit`, and `limit` is not an assertion that a position is impossible. Solve large positions in a worker.
@@ -717,41 +477,36 @@ tobiishi-game { --accent: #8a1c1c; --surface: #fffdf8; }
 - A board has at most 128 holes, and a name of at most 100 characters; a coordinate is an integer from -100 to 100.
 - A saved game of more than 50,000 characters, or of more than 127 jumps, is refused.
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
-- **Every hole is a button.** Each hole is a real `button` with a label that says what is in it and where: "Peg 3, 4", "Empty hole 3, 4", and ", goal" on the goal hole, in the player's language. The chosen peg is `aria-pressed`. The drawing itself is hidden from a screen reader, so the buttons are what it hears.
-- **The keyboard.** Tab goes into the board once, to one hole; the arrow keys then move through the holes in reading order (right and down go to the next, left and up to the previous, wrapping round at the ends); Enter or Space chooses a peg and then the hole it jumps to; Escape clears the choice. There is no drag.
-- **The state is spoken.** The line under the board is a `role="status"` live region (`aria-live="polite"`): it says how many pegs are left, "Jump made.", when the game is solved and when no jump remains, so each change is heard without moving focus. The hint's answer is spoken there too.
-- **Colour is not the only cue.** The goal is a dotted ring and the chosen peg a solid one, and a hole's label says what is in it. The holes a chosen peg can reach are outlined, but a screen reader is not told which they are: it can try a hole, and a jump that is not legal does nothing.
-- **Contrast.** On the `stone` board a peg is 13.9:1 against the board and the accent ring 4.8:1. The `wood` and `glass` pegs are 2.5:1 and 2.9:1 against their boards, under the 3:1 that WCAG 2.2 asks of a graphic, so `stone` is the default and the material to use where that matters.
-- **Touch targets.** Buttons and menus are at least 44 px high. A hole is a button about 10% of the board's width: 64 px on the English cross at the player's full width of 600 px, but about 28 px on a phone on a board nine holes across (the heart, the wide board), which is under the 44 px that is the usual minimum. The buttons of two neighbouring holes do not overlap, but the gap between them is only a fifth of a hole's width, so on a phone a tap can land on the wrong hole. It is a known shortfall.
-- **Reduced motion.** Nothing in the drawing or the player moves, so `prefers-reduced-motion` has nothing to change.
-- **Language.** The player's words are English, Japanese and French, chosen by `language` (or the element's or page's `lang`, any `ja-*` or `fr-*` tag); set the host page's `lang` to match. The challenge packs' titles and goal names are in all three. Every word is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), made and held by `test/strings.test.mjs`; **the Japanese and French are not yet reviewed by a native reader.** The demo page switches between English and Japanese; its builder and embed page also offer French.
+See the [accessibility guide](docs/guides/player-accessibility.md) for keyboard and screen reader controls, contrast, touch targets, motion and language support.
 
-## Browser support
+キーボードやスクリーンリーダーでの操作、コントラスト、タップできる範囲、動き、対応言語については、[アクセシビリティガイド](docs/guides/player-accessibility.md)をご覧ください。
+
+## Browser support / 対応ブラウザー
 
 Any current browser with SVG, ES modules and custom elements: Chrome, Edge, Firefox and Safari, on a phone or a desk. The demo's browser tests run in Chromium. The core and draw entries need no DOM, and development needs Node 22 or later.
 
-## Languages
+## Languages / 対応言語
 
 The player speaks English, Japanese and French, chosen with the `language` option or attribute. The review lists put the words and tag names beside their English equivalents. Corrections are welcome as issues. [Japanese strings](docs/strings-ja.md) · [French strings](docs/strings-fr.md).
 
-## Roadmap
+## Roadmap / 今後の予定
 
 The engine, the nine boards, the packs and the player are in. Nothing else is promised for a date; ideas are welcome in the [issues](https://github.com/johnmorrisdotca/tobiishi/issues). What is deliberately not planned: a score or a leaderboard (a host keeps its own, and a save is not an anti-cheat protocol), and a rule other than the single orthogonal or triangular jump over one peg.
 
-## Architecture
+## Architecture / 仕組み
 
 The immutable engine, generation, bounded search and player layers are explained in the [architecture guide](docs/guides/architecture.md), which preserves the complete source tree and original description.
 
-## The name
+## The name / 名前の由来
 
 *Tobiishi* (飛び石) is Japanese for stepping stones: the stones set across a garden path or a stream so that you
 cross by stepping from one to the next, read とびいし, said in four beats, *to-bi-i-shi*. It is 飛ぶ (*tobu*, to
 jump) and 石 (*ishi*, stone), which is what you do here, jumping from stone to stone over the one between.
 ([Wiktionary: 飛び石](https://en.wiktionary.org/wiki/飛び石).)
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 出典と使用事例
 
 Peg solitaire is an old game whose rules are common property, and every board, drawing, challenge and word here is the package's own.
 
@@ -767,11 +522,11 @@ artwork, or level collection from these projects has been copied.
 
 Tobiishi was made for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is Japanese for "five", after five in a row, the game the site began with.
 
-### Used by
+### Used by / 使用事例
 
 Nothing is listed yet. Using Tobiishi in something? Open an *Add my project* issue and we will add you.
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Tobiishi is one of thirty-two packages, each made for the same site, each at
@@ -837,48 +592,20 @@ Tobiishi is one of thirty-two packages, each made for the same site, each at
 **This package is Tobiishi.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
-```sh
-pnpm install --frozen-lockfile
-pnpm check            # Biome, types, build, Vitest coverage, packed package and presentation
-pnpm test:coverage    # run Vitest and write the coverage report to coverage/
-pnpm test:package     # build, pack as npm does, install and import every entry
-pnpm test:readme      # run every example in this README against the built package
-pnpm docs:check       # typecheck and run public API and guide examples
-pnpm docs:site        # build the documentation and its local search
-TEST_PORT=8926 pnpm test:demo   # Playwright flows, screenshots and axe checks
-pnpm screenshots:readme   # build the demo and retake the README's pictures in docs/images
-PORT=8925 pnpm demo   # build and serve the demo and docs
-```
+See the [development guide](docs/guides/development-workflow.md) for local commands, port assignments, browser checks and screenshots.
 
-Biome checks code style against the published Kazoku UI settings. The Vitest floors for lines,
-branches, functions and statements are in `vitest.config.js` and may only rise.
-Check that the requested port is free with `lsof -iTCP:<port> -sTCP:LISTEN` and use the assigned
-port in a worktree. The browser CI job uses the matching Playwright Linux image for desktop
-Chromium screenshot baselines. To refresh them there, pass `--update-snapshots=all --project chromium-desk`
-to the browser command.
+ローカルで実行するコマンド、ポートの割り当て、ブラウザーでの確認、スクリーンショットについては、[開発ガイド](docs/guides/development-workflow.md)をご覧ください。
 
-開発時は `pnpm check` で Biome、型、ビルド、Vitest のカバレッジ下限、配布用パッケージを確認できます。
-`TEST_PORT=8926 pnpm test:demo` で Playwright の動作確認、スクリーンショット比較、axe のアクセシビリティ検査を実行します。
-
-[Public demo](https://johnmorrisdotca.github.io/tobiishi/). The demo reuses the byte-identical `family.css` and
-`family-template.mjs` of the family: shared header, footer, language
-pills, cloth swatches and Help switch, and it links the repository, the npm package and the source-derived API reference.
-Keyboard: Tab into the board, arrow keys move focus through holes in reading order, Enter and Space select, Escape
-clears the selection. Empty destinations for the selected peg are outlined. Mouse
-and touch share the same controls; the interface has no drag requirement.
-
-The pictures in this README are in `docs/images`, taken from the built demo by `scripts/readme-pictures.mjs` on one machine, and retaken only when the look changes. They are shown by address, are not in the tarball, and `pnpm test:package` fails if one is.
-
-## Contributing
+## Contributing / 貢献するには
 
 Bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/tobiishi/issues). See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Security policy](SECURITY.md).
 
-## Changes
+## Changes / 変更履歴
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.4.0, adds French to the player and the challenge packs.
 
-## Licence
+## Licence / ライセンス
 
 [MIT](LICENSE) · Copyright 2026 John Morris. The original board drawings and interface ship under the same licence.
