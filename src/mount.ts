@@ -97,6 +97,7 @@ const SHAPE_NOTES: Record<Shape, [string, string]> = {
 const PLAYER_STYLE = [
   ".tobiishi{font:16px/1.5 var(--font,system-ui,sans-serif);color:inherit;max-width:600px;margin:auto}",
   ".tobiishi *{box-sizing:border-box}",
+  ":where(.tobiishi) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}",
   ".tobiishi button,.tobiishi select{font:inherit;border:1px solid var(--rule,#ddd6c6);border-radius:12px;background:var(--surface,#fbf8f1);color:var(--ink,#1f2320);padding:8px 12px;min-height:44px}",
   ".tobiishi button:focus-visible,.tobiishi select:focus-visible{outline:3px solid var(--accent,#b5452c);outline-offset:3px}",
   ".tobiishi .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}",
