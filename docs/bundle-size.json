@@ -10,16 +10,16 @@
       "gzip": 1050
     },
     "./play": {
-      "minified": 26637,
-      "gzip": 9364
+      "minified": 26845,
+      "gzip": 9455
     },
     "./element": {
-      "minified": 35036,
-      "gzip": 11939
+      "minified": 35244,
+      "gzip": 12032
     },
     "./element/define": {
-      "minified": 35041,
-      "gzip": 11943
+      "minified": 35249,
+      "gzip": 12036
     }
   }
 }
