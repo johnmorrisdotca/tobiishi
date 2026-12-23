@@ -659,9 +659,9 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes / 変更履歴
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.5.0, adds search by kind for boards and challenges.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.5.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
 
-各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.5.0 では、盤と問題を種類で検索できるようになりました。
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.5.1 では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
 
 ## Licence / ライセンス
 

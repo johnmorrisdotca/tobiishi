@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+### Fixed
+
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
+
 ## [0.5.0] - 2026-12-22
 
 ### Added
