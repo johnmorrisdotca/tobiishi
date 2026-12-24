@@ -10,37 +10,37 @@
       "gzip": 1050
     },
     "./3d": {
-      "minified": 12574,
-      "gzip": 5621
+      "minified": 12554,
+      "gzip": 5622
     },
     "./play": {
       "minified": 26648,
-      "gzip": 9952,
+      "gzip": 9951,
       "chunks": {
         "count": 2,
-        "minified": 25510,
-        "gzip": 10568,
-        "largestGzip": 6723
+        "minified": 25490,
+        "gzip": 10566,
+        "largestGzip": 6721
       }
     },
     "./element": {
       "minified": 34708,
-      "gzip": 12386,
+      "gzip": 12385,
       "chunks": {
         "count": 2,
-        "minified": 26098,
-        "gzip": 10846,
-        "largestGzip": 6724
+        "minified": 26078,
+        "gzip": 10843,
+        "largestGzip": 6721
       }
     },
     "./element/define": {
       "minified": 34713,
-      "gzip": 12395,
+      "gzip": 12393,
       "chunks": {
         "count": 2,
-        "minified": 26098,
-        "gzip": 10856,
-        "largestGzip": 6723
+        "minified": 26078,
+        "gzip": 10853,
+        "largestGzip": 6720
       }
     }
   }

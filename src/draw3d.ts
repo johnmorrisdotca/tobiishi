@@ -55,7 +55,7 @@ export type Spot3d = Readonly<{ x: number; y: number; depth: number; size: numbe
 const RIM = "#a98954";
 const HOLE = 22;
 const LIFT_SELECTED = 9;
-const JUMP_HEIGHT = 58;
+const JUMP_HEIGHT = 72;
 
 const n = (value: number) => Math.round(value * 100) / 100;
 
@@ -111,10 +111,10 @@ function defs(id: string, peg: string): string {
     "tint",
     "",
     stop(0, peg, 0.6) + stop(0.6, peg, 0.28) + stop(1, peg, 0),
-  )}${radial("glow", "", stop(0, "#ffd36b", 0.95) + stop(0.55, "#ffd36b", 0.55) + stop(1, "#ffd36b", 0))}${linear(
+  )}${radial("glow", "", stop(0, "#ffd36b", 0.95) + stop(0.55, "#ffd36b", 0.55) + stop(1, "#ffd36b", 0))}${radial(
     "dimple",
-    `x1="0" y1="0" x2="0" y2="1"`,
-    stop(0, "#000", 0.5) + stop(0.55, "#000", 0.12) + stop(1, "#fff", 0.35),
+    `cx=".54" cy=".74" r=".74" fx=".56" fy=".86"`,
+    stop(0, "#fff", 0.52) + stop(0.45, "#fff", 0.08) + stop(0.7, "#000", 0.2) + stop(1, "#000", 0.52),
   )}${linear(
     "side",
     `x1="0" y1="0" x2="1" y2="0"`,
@@ -193,7 +193,6 @@ function holeSvg(camera: Camera, at: Point2, id: string, material: Material, the
   return (
     disc(camera, at, HOLE, `fill="${colour}" opacity="${material === "glass" ? 0.55 : 0.36}"`) +
     disc(camera, at, HOLE, `fill="url(#${id}-dimple)"`) +
-    disc(camera, { x: at.x, y: at.y }, HOLE * 0.52, `fill="${colour}" opacity=".22"`) +
     `<path d="M${n(p.x - rx)} ${n(p.y)}A${n(rx)} ${n(ry)} 0 0 0 ${n(p.x + rx)} ${n(p.y)}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="${n(1.6 * p.scale)}"/>`
   );
 }
