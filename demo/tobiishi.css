@@ -104,9 +104,52 @@ aside {
   background: var(--surface);
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
+/* The header keeps the same rows and height in both languages. */
+header .intro {
+  flex: 1 1 0;
+}
+header .name a {
+  white-space: nowrap;
+}
+@media (max-width: 1099px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 480px) {
+  header nav a {
+    padding: 0 2px;
+  }
+}
+@media (max-width: 599px) {
+  kazoku-page-header {
+    display: block;
+    min-height: 5.75rem;
+  }
+}
+
+.embed-own {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+.embed-own > * {
+  min-width: 0;
+}
+.embed-own h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.embed-own p {
+  margin: 0;
+}
+.embed-options {
+  display: grid;
+  gap: 8px;
+}
+.embed-options .fam-seg {
+  flex-wrap: wrap;
+}
+.embed-options .fam-seg button {
+  min-width: 44px;
 }

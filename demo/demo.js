@@ -1,5 +1,6 @@
 import { gameCode, gameFromCode, generateTobiishiChallenge, restart, TOBIISHI_CHALLENGE_PACKS } from "../dist/index.js";
 import { mount } from "../dist/play-entry.js";
+import { mountPanel } from "./embed-panel.js";
 
 const WORDS = {
   en: {
@@ -25,10 +26,30 @@ const WORDS = {
     challengeStarted: "{pack} · {goal} · {difficulty}. A complete answer is built into the hint.",
     challengeSaved: "Challenge progress is saved on this device.",
     freePlay: "Free play. Choose a board below or start a goal challenge.",
+    embedTitle: "Put it in your page",
+    embedText: "Choose a board and a look, then copy the code for your page.",
+    boardShape: "Board shape",
+    material: "Material",
+    displaySize: "Size",
+    shape_english: "English cross",
+    shape_triangle: "Triangle",
+    shape_european: "European board",
+    shape_diamond: "Diamond",
+    shape_heart: "Heart",
+    shape_star: "Star",
+    shape_hexagon: "Hexagon",
+    shape_wide: "Wide",
+    shape_tall: "Tall",
+    material_stone: "Stone",
+    material_wood: "Wood",
+    material_glass: "Glass",
+    size_small: "Small",
+    size_medium: "Medium",
+    size_large: "Large",
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "APIリファレンス",
+    pageApi: "API",
     settings: "盤を選ぶ",
     gameTitle: "ペグ・ソリティア",
     instructions: "隣の石を飛び越え、空いた穴へ。目印の穴に石を1つ残します。",
@@ -49,6 +70,26 @@ const WORDS = {
     challengeStarted: "{pack} · {goal} · {difficulty}。ヒントには完成までの手順が入っています。",
     challengeSaved: "問題の進行をこの端末に保存しました。",
     freePlay: "自由に遊ぶモードです。下から盤を選ぶか、ゴール付きの問題を始めます。",
+    embedTitle: "自分のページに入れる",
+    embedText: "盤と見た目を選んで、ページ用のコードをコピーできます。",
+    boardShape: "盤の形",
+    material: "素材",
+    displaySize: "表示の大きさ",
+    shape_english: "イギリス盤",
+    shape_triangle: "三角盤",
+    shape_european: "ヨーロッパ盤",
+    shape_diamond: "ひし形盤",
+    shape_heart: "ハート形盤",
+    shape_star: "星形盤",
+    shape_hexagon: "六角盤",
+    shape_wide: "横長盤",
+    shape_tall: "縦長盤",
+    material_stone: "石",
+    material_wood: "木",
+    material_glass: "ガラス",
+    size_small: "小",
+    size_medium: "中",
+    size_large: "大",
   },
 };
 const SAVE_KEY = "tobiishi-progress-v1";
@@ -223,6 +264,7 @@ populateGoals(languageState.lang);
 if (params.has("goal")) goalSelector.value = params.get("goal");
 if (params.has("difficulty")) difficultySelector.value = params.get("difficulty");
 restore(languageState.lang);
+mountPanel();
 window.tobiishi = { getGame: () => player.getGame() };
 
 function docsLink(language) {
