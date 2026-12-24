@@ -23,8 +23,8 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch: "ペグ・ソリティアの盤、シード、見た目を選び、プレビューを確認して、ページに埋め込むコードをコピーできます。",
+    pageApi: "API",
+    pitch: "盤、シード、見た目を選んで、埋め込みコードをコピーできます。",
     name: "「飛び石」は、間を空けて並べた石のことです。",
     nameLink: "名前について",
     foot: "設定はリンクに入ります。プレイや個人情報は保存しません。",
@@ -82,7 +82,7 @@ const shapeNames = {
     triangle: "三角盤",
     european: "ヨーロッパ盤",
     diamond: "ひし形盤",
-    heart: "ハート形盤",
+    heart: "ハート盤",
     star: "星形盤",
     hexagon: "六角盤",
     wide: "横長盤",
@@ -126,6 +126,7 @@ const options = [
   row("size", "choice", ["Display size", "Small, medium or large."], ["表示の大きさ", "小・中・大を選びます。"], {
     default: "medium",
     choices: ["small", "medium", "large"],
+    choiceLabels: { ja: { small: "小", medium: "中", large: "大" } },
   }),
   row(
     "width",
@@ -139,14 +140,18 @@ const options = [
     "choice",
     ["Theme", "Light, dark or the device's preference."],
     ["配色", "明るい配色・暗い配色、または端末の設定に合わせます。"],
-    { default: "auto", choices: ["auto", "light", "dark"] },
+    {
+      default: "auto",
+      choices: ["auto", "light", "dark"],
+      choiceLabels: { ja: { auto: "自動", light: "明るい", dark: "暗い" } },
+    },
   ),
   row(
     "lang",
     "choice",
     ["Language", "Controls and spoken holes."],
     ["読み上げる言語", "操作ボタンと穴の読み上げに使います。"],
-    { choices: ["en", "ja", "fr"] },
+    { choices: ["en", "ja", "fr"], choiceLabels: { ja: { en: "英語", ja: "日本語", fr: "フランス語" } } },
   ),
   row(
     "label",

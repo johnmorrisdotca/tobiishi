@@ -25,9 +25,11 @@ for (const path of ["/", "/builder.html"]) {
     const docs = page.locator('[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
-    await page.locator('button[data-lang="en"]').click();
+    await page.locator("kazoku-language-picker .opener").click();
+    await page.locator('kazoku-language-picker [data-v="en"]').click();
     await expect(docs).toHaveAttribute("href", "docs/index.html");
-    await page.locator('button[data-lang="ja"]').click();
+    await page.locator("kazoku-language-picker .opener").click();
+    await page.locator('kazoku-language-picker [data-v="ja"]').click();
     await docs.click();
     await expect(page).toHaveURL("http://tobiishi.test/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
@@ -42,6 +44,7 @@ test("API anchors lead through a reference and back to the native table", async 
   await page.locator("#main-legalJumps h3 a").click();
   await expect(page.locator("h1")).toContainText("legalJumps");
   await expect(page.locator("main")).toContainText("game");
+  await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await page.getByRole("link", { name: "デモ", exact: true }).click();

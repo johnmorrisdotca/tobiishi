@@ -34,7 +34,9 @@ await takePictures({
       ready: `${BOARD} svg`,
       async prepare(page, { view }) {
         if (view === "phone") {
-          await page.getByRole("button", { name: "日本語", exact: true }).click();
+          await page.locator("header kazoku-language-picker button.opener").click();
+          await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+          await page.keyboard.press("Escape");
           await choose("heart")(page);
           await page
             .locator(".game-screen")

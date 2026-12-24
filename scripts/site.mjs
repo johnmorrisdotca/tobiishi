@@ -1,8 +1,9 @@
-// Builds the demo for GitHub Pages into ./site: the page, written here from the family's shared head, header and
-// footer, with the family's stylesheet, Tobiishi's own, the page's script and the compiled library beside it.
-// The same page is written to demo/index.html (not tracked) for `pnpm demo`, which serves the repository root.
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
-import { API_CSS, apiPage } from "./api.mjs";
+// Builds the demo for GitHub Pages into ./site: the pages of demo/ with the family's header and footer and the page
+// frame, the family's stylesheet, Tobiishi's own, the page's script and the compiled library beside it.
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import process from "node:process";
+
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -11,56 +12,99 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tobiishi";
 const ALT =
   "Tobiishi: three peg solitaire boards drawn as SVG, the English cross in stone, a hexagon in wood and a heart in glass.";
-const icon =
+const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='68' font-size='34' text-anchor='middle' fill='%23f3efe4'%3E飛び石%3C/text%3E%3C/svg%3E";
-const head = familyHead({
-  id,
-  title: "Tobiishi 飛び石 — Peg solitaire",
-  description:
-    "Peg solitaire on nine boards, with configurable stones and seeded solvable challenges. Free and open source, in English and Japanese.",
-});
-const page = `<!doctype html><html lang="en"><head>${head}${thumbnailHead(JSON.parse(await readFile("package.json", "utf8")), { alt: ALT })}<link rel="icon" href="${icon}"><link rel="stylesheet" href="demo/family.css"><link rel="stylesheet" href="demo/contrast.css"><link rel="stylesheet" href="demo/tobiishi.css"></head><body><main>${familyHeader(
-  {
+
+const HEADER = {
+  en: {
+    name: "Tobiishi 飛び石",
+    what: "Peg solitaire",
+    description: "Jump a stone over its neighbour, on nine boards.",
+  },
+  ja: {
+    name: "飛び石 Tobiishi",
+    what: "ペグ・ソリティア",
+    description: "隣の石を飛び越えて遊ぶパズルです。盤は9種類あります。",
+  },
+};
+const BUILDER_HEADER = {
+  en: {
+    name: "Tobiishi 飛び石",
+    what: "Embed builder",
+    description: "Choose a board and copy the code for your page.",
+  },
+  ja: {
+    name: "飛び石 Tobiishi",
+    what: "埋め込みコードの作成",
+    description: "盤を選んで、ページに入れるコードをコピーできます。",
+  },
+};
+const credits = () =>
+  pageCreditsHtml(
+    {
+      en: ["Tobiishi draws its own boards and stones (MIT)."],
+      ja: ["盤と石は Tobiishi 独自の絵です（MIT）。"],
+    },
+    { href: "https://github.com/johnmorrisdotca/tobiishi/blob/main/LICENSE" },
+  );
+const filled = (html, frame) => html.replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
+
+rmSync("site", { recursive: true, force: true });
+mkdirSync("site", { recursive: true });
+cpSync("demo", "site/demo", { recursive: true });
+cpSync("dist", "site/dist", { recursive: true });
+cpSync("README.md", "site/README.md");
+cpSync("LICENSE", "site/LICENSE");
+cpSync(familyCssPath(), "site/family.css");
+
+const parts = {
+  "<!--family:head-->": familyHead({
+    id,
+    title: "Tobiishi 飛び石 — Peg solitaire",
+    description:
+      "Peg solitaire on nine boards, with configurable stones and seeded solvable challenges. Free and open source, in English and Japanese.",
+  }),
+  "<!-- family:thumbnail -->": thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
+  "<!-- family:header -->": familyHeader({
     id,
     links: [
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
-  },
-)}<div class="layout"><aside><h2 data-say="settings"></h2><section class="challenge-pack fam-row" data-help-en="Pick a board pack, how hard it is and the hole the last peg must end in, then play that challenge." data-help-ja="盤のパック、むずかしさ、最後の石を残す穴を選んで、その問題を始めます。"><h3 data-say="challengePacks"></h3><label><span data-say="boardPack"></span><select id="challenge-pack"></select></label><label><span data-say="difficulty"></span><select id="challenge-difficulty"><option value="easy" data-say="easy"></option><option value="medium" data-say="medium"></option><option value="hard" data-say="hard"></option></select></label><label><span data-say="goalHole"></span><select id="goal-hole"></select></label><button class="fam-button" id="play-goal" type="button" data-say="playGoal"></button><p id="challenge-status" aria-live="polite"></p></section><div id="settings"></div><p data-say="instructions"></p></aside><section class="fam-felt game-screen" aria-label="Peg solitaire"><div class="panel-head"><h2 data-say="gameTitle"></h2></div><div id="game"></div></section></div>${familyUnreviewed({ id })}${familyFooter({ id })}</main><script>${FAMILY_SCRIPT}</script><script type="module" src="demo/demo.js"></script></body></html>`;
-await writeFile("demo/index.html", page);
-
-await mkdir("site", { recursive: true });
-await cp("demo", "site/demo", { recursive: true });
-await cp("dist", "site/dist", { recursive: true });
-await cp("README.md", "site/README.md");
-await cp("LICENSE", "site/LICENSE");
-await writeFile("site/index.html", page);
+  }),
+  "<!-- family:unreviewed -->": familyUnreviewed({ id }),
+  "<!-- family:footer -->": familyFooter({ id }),
+  "<!-- family:script -->": `<script>${FAMILY_SCRIPT}</script>`,
+};
+let page = readFileSync("demo/index.html", "utf8");
+for (const [mark, part] of Object.entries(parts)) {
+  if (!page.includes(mark)) throw new Error(`demo/index.html has no ${mark}`);
+  page = page.replace(mark, () => part);
+}
+writeFileSync("site/index.html", filled(page, { header: pageHeaderHtml(HEADER), credits: credits() }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
+writeFileSync("site/api.css", API_CSS);
+writeFileSync("site/api.html", apiPage({ id, name: "Tobiishi", icon: ICON }));
 
-const [familyStyle, contrast] = await Promise.all([
-  readFile("demo/family.css", "utf8"),
-  readFile("demo/contrast.css", "utf8"),
-]);
-await writeFile("site/family.css", `${familyStyle}\n${contrast}`);
-await writeFile("site/api.css", API_CSS);
-await writeFile("site/api.html", apiPage({ id, name: "Tobiishi", icon }));
-
-await writeFile(
+writeFileSync(
   "site/family-embed-builder.js",
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
-  builderHead: familyHead({
+  head: familyHead({
     id,
-    title: "Tobiishi 飛び石 — Peg solitaire",
+    title: "Tobiishi 飛び石 — Peg solitaire · Embed builder",
     description: "Choose a peg-solitaire board, seed and look, preview it and copy the embed code.",
   }),
   builderHeader: familyHeader({
@@ -73,14 +117,38 @@ const builderParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
-  script: `<script>${FAMILY_SCRIPT}</script>`,
+  script: `<script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>`,
 };
-await writeFile(
+writeFileSync(
   "site/builder.html",
-  (await readFile("demo/builder.html", "utf8")).replace(
-    /<!-- family:([A-Za-z]+) -->/g,
-    (_match, key) => builderParts[key],
+  filled(
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
+    { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() },
   ),
 );
-await cp("demo/embed", "site/embed", { recursive: true });
-for (const file of ["builder.js", "builder.css"]) await cp(`demo/${file}`, `site/${file}`);
+for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
+
+// The embed page carries the small credit line.
+cpSync("demo/embed", "site/embed", { recursive: true });
+writeFileSync(
+  "site/embed/index.html",
+  filled(readFileSync("demo/embed/index.html", "utf8"), {
+    credits: pageCreditsHtml(
+      { en: ["Boards from the Tobiishi package (MIT)."], ja: ["Tobiishi パッケージの盤です（MIT）。"] },
+      { href: "https://johnmorrisdotca.github.io/tobiishi/", embed: true },
+    ),
+  }),
+);
+
+const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/page-frame.js",
+});
+// "Put it in your page": Kazoku UI's embed panel, filled with this package's choices and code.
+await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/demo/embed-panel.js", allowOverwrite: true });

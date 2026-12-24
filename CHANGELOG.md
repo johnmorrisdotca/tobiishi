@@ -6,6 +6,20 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The demo has "Put it in your page": choose a board, a material and a size, see the result and copy the code for HTML, an ES module, React, Vue or an iframe.
+- A tested guide to using the package in your own project, and Japanese versions of every guide.
+
+### Changed
+
+- The demo, the builder and the embed page carry the family's page header and credit line, from Kazoku UI.
+
+### Fixed
+
+- The line under the board is a whole sentence in Japanese (「32 個の石が残っています。」), with a Japanese full stop. `STRINGS` now holds the sentence's full stop in every language.
+- The builder's preview shows the game's buttons in readable colours.
+
 ## [0.5.1] - 2026-12-23
 
 ### Fixed

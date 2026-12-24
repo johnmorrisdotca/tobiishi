@@ -13,7 +13,7 @@ open a *Fix a translation* issue with the string's name.
 | `undo` | Undo | 戻す |
 | `restart` | Restart | やり直す |
 | `hint` | Hint | ヒント |
-| `remaining` | pegs left | 個の石 |
+| `remaining` | pegs left. | 個の石が残っています。 |
 | `won` | Solved — one peg remains! | 完成！石が1つ残りました。 |
 | `stuck` | No jumps remain. Undo a move to try another path. | 動かせる石がありません。戻して別の道を試しましょう。 |
 | `selected` | Selected | 選択中 |

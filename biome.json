@@ -8,20 +8,19 @@
       "!**/*.yml",
       "!**/*.yaml",
       "!docs",
+      "!examples",
       "!**/tsconfig*.json",
-      "!demo/family.css",
       "!e2e/docs-site.demo.mjs",
       "!scripts/api.mjs",
       "!scripts/biome-family.json",
       "!scripts/check-readme-examples.mjs",
-      "!scripts/docs-site.mjs",
-      "!scripts/family-readme.mjs",
-      "!scripts/family-template.mjs",
+      "!scripts/check-standard.mjs",
       "!scripts/readme-lint.mjs",
       "!scripts/readme-pictures-lib.mjs",
       "!scripts/release-notes.mjs",
       "!src/docs-site.test.js",
       "!src/readme.test.js",
+      "!src/standard.test.js",
       "!test/family.test.js",
       "!test/readme.test.js"
     ]
@@ -52,6 +51,19 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["demo/index.html", "demo/builder.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off",
+            "noNoninteractiveTabindex": "off",
+            "useHeadingContent": "off",
+            "useSemanticElements": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["demo/demo.js", "demo/builder.js"],
       "javascript": { "globals": ["familyHelp", "familyLanguage"] }
