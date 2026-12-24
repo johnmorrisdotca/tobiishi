@@ -34,7 +34,7 @@ const HEADER = {
   ja: {
     name: "飛び石 Tobiishi",
     what: "ペグ・ソリティア",
-    description: "石で隣の石を飛び越えて、9種類の盤で遊べます。",
+    description: "隣の石を飛び越えて遊ぶパズルです。盤は9種類あります。",
   },
 };
 const BUILDER_HEADER = {

@@ -261,7 +261,7 @@ Tobiishi には、それぞれ単独で使える三つの部分があります�
 
 Script tag, iframe, Vite, React, Vue, TypeScript and Node each have a tested example to copy in [Use it in your project](docs/guides/use-in-your-project.md).
 
-script タグ、iframe、Vite、React、Vue、TypeScript、Node の使い方は、テスト済みの例を[自分のプロジェクトで使う](docs/guides/ja/use-in-your-project.md)にまとめています。
+script タグ、iframe、Vite、React、Vue、TypeScript、Node の使い方は、テスト済みの例と一緒に[自分のプロジェクトで使う](docs/guides/ja/use-in-your-project.md)にまとめています。
 
 ### Install under another name / 別の名前でインストール
 
