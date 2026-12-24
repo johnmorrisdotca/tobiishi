@@ -124,6 +124,11 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
   status.className = "status";
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "false");
+  const told = document.createElement("span");
+  const more = document.createElement("span");
+  more.className = "unseen";
+  status.append(told, more);
   const tray = part("tray");
   root.append(style, head, board, status, tray);
   host.append(root);
@@ -274,22 +279,23 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
       } else head.append(controls);
     }
     drawBoard();
-    status.textContent = isGameSolved(game)
-      ? text.won
-      : isGameStuck(game)
-        ? text.stuck
-        : `${pegCount(game)} ${text.remaining} ${message}`;
+    say(
+      told,
+      isGameSolved(game) ? text.won : isGameStuck(game) ? text.stuck : `${pegCount(game)} ${text.remaining} ${message}`,
+    );
     status.toggleAttribute("data-won", isGameSolved(game));
+    let under = "";
     if (current.justBoard) tray.remove();
     else {
       status.after(tray);
-      fillTray(tray, game, lang, playout, {
+      under = fillTray(tray, game, lang, playout, {
         fresh: freshChallenge,
         undo: () => act(() => undo(game)),
         restart: () => act(() => restart(game)),
         hint: giveHint,
       });
     }
+    say(more, under && ` ${under}`);
     if (hadFocus) {
       const node = focusedAction
         ? (current.settingsHost?.querySelector<HTMLElement>(`[data-action="${focusedAction}"]`) ??
@@ -298,6 +304,10 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
         : board.querySelector<HTMLButtonElement>(`button[data-cell="${focusCell}"]`);
       node?.focus();
     }
+  }
+  /** Only a change is written, so that a screen reader hears each message once. */
+  function say(line: HTMLElement, words: string): void {
+    if (line.textContent !== words) line.textContent = words;
   }
   function act(next: () => Game): void {
     takeBack();

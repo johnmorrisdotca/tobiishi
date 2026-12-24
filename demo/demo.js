@@ -339,8 +339,18 @@ if (params.has("goal")) goalSelector.value = params.get("goal");
 if (params.has("difficulty")) difficultySelector.value = params.get("difficulty");
 restore(languageState.lang);
 showView();
+/** With reduced motion the board is not offered to turn by itself. */
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function followMotion() {
+  const own = '[data-g="axes"], [data-g="pacing"], [data-b="play"], [data-b="pace-now"]';
+  for (const part of turn.shadowRoot?.querySelectorAll(own) ?? [])
+    part.style.display = lessMotion.matches ? "none" : "";
+  if (lessMotion.matches) turn.pause?.();
+}
+lessMotion.addEventListener("change", followMotion);
 customElements.whenDefined("kazoku-view-controls").then(() => {
   turn.view = turnFrame;
+  followMotion();
   // The board never rolls, so the controls do not offer it.
   turn.shadowRoot?.querySelector('[data-b="axis-roll"]')?.style.setProperty("display", "none");
   frameBoard();

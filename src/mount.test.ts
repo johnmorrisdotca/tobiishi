@@ -38,7 +38,7 @@ test("a hint, jump and undo each publish a replayable game", () => {
   expect(player.getGame().helped).toBe(true);
   expect(cell(0).getAttribute("aria-pressed")).toBe("true");
   cell(2).click();
-  expect(host.querySelector('[role="status"]')?.textContent).toBe("Solved — one peg remains!");
+  expect(host.querySelector('[role="status"]')?.firstElementChild?.textContent).toBe("Solved — one peg remains!");
   // The result stands where the hint and the rest were.
   expect(action("hint")).toBeNull();
   expect(host.querySelectorAll('[data-action="new"]')).toHaveLength(1);

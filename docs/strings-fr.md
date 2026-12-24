@@ -48,7 +48,7 @@ open a *Fix a translation* issue with the string's name.
 | `speed` | Speed | Vitesse |
 | `searching` | Looking for a way to finish… | Recherche d'une solution… |
 | `cancelSearch` | Stop searching | Arrêter la recherche |
-| `cannot` | The goal cannot be reached from here. | Impossible d'atteindre le but à partir d'ici. |
+| `cannot` | The goal cannot be reached from here. | Impossible d'atteindre le trou d'arrivée à partir d'ici. |
 | `goBack` | Go back to where it can still be won | Revenir là où on peut encore gagner |
 | `ranOut` | The search ran out before it found a way. There may still be one. | La recherche s'est arrêtée avant de trouver une solution. Il en existe peut-être une. |
 | `noWayBack` | No earlier position can be won. | Aucune position précédente ne permet de gagner. |
@@ -57,8 +57,8 @@ open a *Fix a translation* issue with the string's name.
 | `withHelp` | with help | avec aide |
 | `withoutHelp` | without help | sans aide |
 | `playAgain` | Play again | Rejouer |
-| `oneLeft` | {n} peg left, and no jump remains. | Il reste {n} bille et aucun saut n'est possible. |
-| `left` | {n} pegs left, and no jump remains. | Il reste {n} billes et aucun saut n'est possible. |
+| `oneLeft` | {n} peg left. | Il reste {n} bille. |
+| `left` | {n} pegs left. | Il reste {n} billes. |
 
 ## Challenge packs and their goals
 

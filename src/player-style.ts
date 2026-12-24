@@ -52,6 +52,7 @@ export const PLAYER_STYLE = [
   ".tobiishi h2{font-weight:500;margin:0}",
   ".tobiishi .status{min-height:48px;margin:4px 0}",
   ".tobiishi .status[data-won]{font-size:1.25em}",
+  ".tobiishi .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
   ".tobiishi [disabled]{opacity:.45}",
   ".tobiishi .board[data-view='3d']{touch-action:pan-y;cursor:grab}",
   ".tobiishi .board[data-view='3d'][data-zoomed]{overflow:hidden}",

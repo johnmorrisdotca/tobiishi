@@ -49,16 +49,16 @@ open a *Fix a translation* issue with the string's name.
 | `searching` | Looking for a way to finish… | 最後までの手順を探しています… |
 | `cancelSearch` | Stop searching | 探すのをやめる |
 | `cannot` | The goal cannot be reached from here. | ここからはゴールできません。 |
-| `goBack` | Go back to where it can still be won | まだ解ける所まで戻る |
-| `ranOut` | The search ran out before it found a way. There may still be one. | 最後まで探しきれませんでした。まだ方法があるかもしれません。 |
+| `goBack` | Go back to where it can still be won | まだ解けるところまで戻る |
+| `ranOut` | The search ran out before it found a way. There may still be one. | 手順を探しきれませんでした。まだ解けるかもしれません。 |
 | `noWayBack` | No earlier position can be won. | どこまで戻っても解けません。 |
 | `oneJump` | 1 jump | 1手 |
 | `jumps` | {n} jumps | {n}手 |
 | `withHelp` | with help | 手助けあり |
 | `withoutHelp` | without help | 手助けなし |
 | `playAgain` | Play again | もう一度 |
-| `oneLeft` | {n} peg left, and no jump remains. | 石が{n}個残りました。もう飛べません。 |
-| `left` | {n} pegs left, and no jump remains. | 石が{n}個残りました。もう飛べません。 |
+| `oneLeft` | {n} peg left. | 石が{n}個残りました。 |
+| `left` | {n} pegs left. | 石が{n}個残りました。 |
 
 ## Challenge packs and their goals
 

@@ -150,3 +150,40 @@ test("the element takes view=3d and goes back to flat", async () => {
   element.view = "flat";
   expect(element.querySelector("svg[data-view='3d']")).toBeNull();
 });
+
+test("the messages under the buttons are said once, by the status line alone", () => {
+  const stuck = makeBoard("Four", [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 2, y: 0 },
+    { x: 3, y: 0 },
+  ]);
+  const { host, player, find } = open({ game: newGame(stuck, [true, false, false, true]) });
+  const live = host.querySelectorAll("[role='status'], [aria-live]");
+  expect(live).toHaveLength(1);
+  const status = live[0]!;
+  expect(status.getAttribute("aria-live")).toBe("polite");
+  expect(status.textContent!.split("2 pegs left.")).toHaveLength(2);
+  expect(find(".tray p").getAttribute("aria-hidden")).toBe("true");
+  const nodes = [...status.querySelectorAll("span")].map((span) => span.firstChild);
+  player.set({ material: "wood" });
+  expect([...status.querySelectorAll("span")].map((span) => span.firstChild)).toEqual(nodes);
+});
+
+test("searching and an unreachable goal are both said by the status line", () => {
+  vi.useFakeTimers();
+  const { player, action, find } = open({ game: newGame(board, [true, true, false], 0), language: "fr" });
+  action("playout").click();
+  expect(find(".status").textContent).toContain("Recherche d'une solution");
+  vi.runAllTimers();
+  expect(find(".status").textContent).toContain("Impossible d'atteindre le trou d'arrivée");
+  expect(player.getGame().history).toHaveLength(0);
+});
+
+test("the French speed buttons use a comma", () => {
+  vi.useFakeTimers();
+  const { action } = open({ language: "fr" });
+  action("playout").click();
+  vi.advanceTimersByTime(0);
+  expect(action("speed-0.5").textContent).toBe("0,5×");
+});

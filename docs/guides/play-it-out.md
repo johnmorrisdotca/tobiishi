@@ -9,7 +9,7 @@ description: What the player shows when a game ends, and how Play it out finds a
 
 A game is solved when one peg is left, in the goal hole if the challenge names one. The last stone lifts and glows, and the result says how many jumps were made and whether help was used. The buttons become Play again, New challenge and Undo, so no button appears twice.
 
-If no jump remains and the game is not solved, the player says how many pegs are left and offers Undo and Restart. The message is announced to a screen reader, and with reduced motion on nothing moves.
+If no jump remains and the game is not solved, the player says how many pegs are left and offers Undo and Restart. The result, the search and messages such as an unreachable goal are each announced once to a screen reader, and with reduced motion on the stones do not jump and the glow does not move.
 
 ## Play it out
 

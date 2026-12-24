@@ -14,8 +14,8 @@
       "gzip": 5781
     },
     "./play": {
-      "minified": 26398,
-      "gzip": 9880,
+      "minified": 26616,
+      "gzip": 9979,
       "chunks": {
         "count": 2,
         "minified": 26723,
@@ -24,8 +24,8 @@
       }
     },
     "./element": {
-      "minified": 34451,
-      "gzip": 12297,
+      "minified": 34667,
+      "gzip": 12392,
       "chunks": {
         "count": 2,
         "minified": 27311,
@@ -34,8 +34,8 @@
       }
     },
     "./element/define": {
-      "minified": 34456,
-      "gzip": 12304,
+      "minified": 34672,
+      "gzip": 12396,
       "chunks": {
         "count": 2,
         "minified": 27311,

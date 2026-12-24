@@ -12,7 +12,7 @@ export function fillTray(
   language: Language,
   playout: Playout,
   actions: TrayActions,
-): void {
+): string {
   const text = { ...STRINGS[language], ...PLAY_WORDS[language] };
   tray.replaceChildren();
   // The words go under the buttons, so that the buttons stand in one place whatever is said.
@@ -70,7 +70,7 @@ export function fillTray(
     controls.append(speeds);
     into = speeds;
     for (const speed of SPEEDS) {
-      const b = button(`speed-${speed}`, `${speed}×`, () => playout.setSpeed(speed));
+      const b = button(`speed-${speed}`, `${speed.toLocaleString(language)}×`, () => playout.setSpeed(speed));
       b.setAttribute("aria-pressed", String(playout.speed() === speed));
     }
     into = controls;
@@ -106,6 +106,9 @@ export function fillTray(
   if (said) {
     const p = document.createElement("p");
     p.textContent = said;
+    // The status line says these words to a screen reader, so they are not there twice.
+    p.setAttribute("aria-hidden", "true");
     tray.append(p);
   }
+  return said;
 }

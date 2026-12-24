@@ -488,7 +488,7 @@ Every export of every entry point is in the [complete API reference](https://joh
 | `@johnmorrisdotca/tobiishi` | Boards, immutable play, challenges, solving and progress codes<br>盤、元の状態を書き換えない操作、問題、探索、保存コード |
 | `@johnmorrisdotca/tobiishi/draw` | SVG drawing and board geometry<br>SVG 描画と盤の形 |
 | `@johnmorrisdotca/tobiishi/play` | Touch, mouse and keyboard player<br>タッチ、マウス、キーボードで遊べるプレイヤー |
-| `@johnmorrisdotca/tobiishi/3d` | The 3D board as SVG text<br>立体の盤を SVG の文字列にする |
+| `@johnmorrisdotca/tobiishi/3d` | The 3D board as SVG text<br>立体の盤の SVG 文字列 |
 | `@johnmorrisdotca/tobiishi/element` | Custom element class and registration function<br>カスタム要素のクラスと登録関数 |
 | `@johnmorrisdotca/tobiishi/element/define` | Browser-only automatic element registration<br>ブラウザーだけで要素を自動登録 |
 

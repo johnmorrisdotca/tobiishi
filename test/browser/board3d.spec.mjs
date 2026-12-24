@@ -107,3 +107,12 @@ test("the board and its buttons are on the first screen, and stay put between fl
   await expect(page.locator('#game [data-action="pause"]')).toBeVisible();
   expect((await boxes()).top).toBe(flat.top);
 });
+
+test("with reduced motion the board is not offered to turn by itself", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?view=3d");
+  await expect(page.locator('#turn [data-b="fit"]')).toBeVisible();
+  await expect(page.locator('#turn [data-b="play"]')).toBeHidden();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator('#turn [data-b="play"]')).toBeVisible();
+});
