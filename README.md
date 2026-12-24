@@ -117,6 +117,12 @@ const player = mount(document.querySelector("#game")!, { shape: "english", langu
 - **SVG drawing** in three materials (`stone`, `wood`, `glass`), and a player for touch, mouse and keyboard, in English, Japanese and French. See [Draw and custom element](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素) and [Accessibility](#accessibility--アクセシビリティ).
 
   **SVG 描画**は 3 種類の素材（`stone`、`wood`、`glass`）に対応します。プレイヤーはタッチ、マウス、キーボードで操作でき、英語、日本語、フランス語に対応しています。[描画とカスタム要素](docs/guides/boards-and-engine.md#draw-and-custom-element--描画とカスタム要素)と[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
+- **A 3D board you can turn** (`view: "3d"`, or `view="3d"` on the element): a solid board, round stones that jump, and a drag to turn and tilt it. The flat drawing stays the default. See [Play on a 3D board](docs/guides/board-3d.md).
+
+  **回せる立体の盤**です（`view: "3d"`、要素では `view="3d"`）。厚みのある盤の上で丸い石が石を飛び越え、ドラッグで向きと傾きを変えられます。何も指定しなければ平面の表示です。[立体の盤で遊ぶ](docs/guides/ja/board-3d.md)をご覧ください。
+- **A real finish, and Play it out**: a result when the game is won or stuck, and a button that finds a way to finish and plays it, with pause, steps and speed. See [Finish a game](docs/guides/play-it-out.md).
+
+  **終わりの表示と自動再生**があります。解けたときや手がなくなったときは結果を表示します。「自動で最後まで」ボタンを押すと、解き方を探して再生します。再生中は一時停止でき、1手ずつ進めたり戻したり、速さを変えたりもできます。[ゲームの終わりと「自動で最後まで」](docs/guides/ja/play-it-out.md)をご覧ください。
 - **A pure, immutable engine** and a custom element, with no DOM in the core, so servers and workers can import it.
 
   **状態を書き換えない純粋なエンジン**とカスタム要素があります。コアは DOM に触れないので、サーバーやワーカーから読み込めます。
@@ -252,6 +258,37 @@ The pieces come in three materials, and the player shows what you can do with a 
 <br><em>A short goal challenge: pack, difficulty and target hole chosen, then played.</em>
 <br><em>短い目標問題です。パック、むずかしさ、最後の石を残す穴を選んでから遊びます。</em>
 </p>
+
+#### In 3D / 立体の盤
+
+<table>
+<tr>
+<td align="center" valign="top" width="33%">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tobiishi/main/docs/images/solid-stone-desk-dark.webp">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/tobiishi/main/docs/images/solid-stone-desk-light.webp" alt="The English cross as a solid board seen from above and in front, with round dark stones in hollows and one jump made" width="250">
+</picture>
+<br><em><strong>Stone.</strong> A solid board with round stones; drag to turn it.</em>
+<br><em><strong>石。</strong>厚みのある盤に丸い石を置きます。ドラッグで回せます。</em>
+</td>
+<td align="center" valign="top" width="33%">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tobiishi/main/docs/images/solid-wood-desk-dark.webp">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/tobiishi/main/docs/images/solid-wood-desk-light.webp" alt="The same solid cross with warm wooden balls" width="250">
+</picture>
+<br><em><strong>Wood.</strong> Warm wooden balls.</em>
+<br><em><strong>木。</strong>あたたかい色の木の玉です。</em>
+</td>
+<td align="center" valign="top" width="33%">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tobiishi/main/docs/images/solid-glass-desk-dark.webp">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/tobiishi/main/docs/images/solid-glass-desk-light.webp" alt="The same solid cross with glass marbles, the hollows visible through them" width="250">
+</picture>
+<br><em><strong>Glass.</strong> Marbles you can see the hollows through.</em>
+<br><em><strong>ガラス。</strong>下の穴が透けて見える玉です。</em>
+</td>
+</tr>
+</table>
 
 ## Use it in your project / プロジェクトで使う
 
@@ -451,6 +488,7 @@ Every export of every entry point is in the [complete API reference](https://joh
 | `@johnmorrisdotca/tobiishi` | Boards, immutable play, challenges, solving and progress codes<br>盤、元の状態を書き換えない操作、問題、探索、保存コード |
 | `@johnmorrisdotca/tobiishi/draw` | SVG drawing and board geometry<br>SVG 描画と盤の形 |
 | `@johnmorrisdotca/tobiishi/play` | Touch, mouse and keyboard player<br>タッチ、マウス、キーボードで遊べるプレイヤー |
+| `@johnmorrisdotca/tobiishi/3d` | The 3D board as SVG text<br>立体の盤を SVG の文字列にする |
 | `@johnmorrisdotca/tobiishi/element` | Custom element class and registration function<br>カスタム要素のクラスと登録関数 |
 | `@johnmorrisdotca/tobiishi/element/define` | Browser-only automatic element registration<br>ブラウザーだけで要素を自動登録 |
 
@@ -470,6 +508,7 @@ Every export of every entry point is in the [complete API reference](https://joh
 | `markHelped(game)` | Mark a run as assisted<br>プレイ中にヒントを使ったことを記録します。 |
 | `draw(game, options)` | The board as SVG text<br>盤を SVG の文字列にします。 |
 | `mount(host, options)` | The player, in one call<br>一度の呼び出しでプレイヤーを設置します。 |
+| `draw3d(game, options)` | The 3D board as SVG text, from any angle<br>好きな向きから見た立体の盤を SVG の文字列にします。 |
 
 ## Guides / ガイド
 
@@ -480,6 +519,8 @@ Every export of every entry point is in the [complete API reference](https://joh
 | [Integration recipes / 組み込みの使用例](docs/guides/integration-recipes.md) | Server use, single-tag embeds, settings and events.<br>サーバーでの使い方、タグ一つでの埋め込み、設定、イベントを説明します。 |
 | [Player accessibility / プレイヤーのアクセシビリティ](docs/guides/player-accessibility.md) | Keyboard, touch and screen reader use, contrast and languages.<br>キーボード、タッチ、スクリーンリーダーでの操作、コントラスト、対応言語を説明します。 |
 | [Drawing and materials / 描画と素材](docs/guides/drawing-and-materials.md) | SVG output, materials and player styling.<br>SVG の出力、石の素材、プレイヤーの見た目を説明します。 |
+| [3D board / 立体の盤](docs/guides/board-3d.md) | The view, turning it, and drawing it yourself.<br>立体表示、盤の回し方、自分で描く方法を説明します。 |
+| [Finishing and play-out / 終わりと自動再生](docs/guides/play-it-out.md) | The result, Play it out and what its search can answer.<br>結果の表示と、「自動で最後まで」の動きや探索結果を説明します。 |
 | [Architecture / 仕組み](docs/guides/architecture.md) | How the engine, drawing and player fit together.<br>エンジン、描画、プレイヤーのつながりを説明します。 |
 | [Development workflow / 開発の手順](docs/guides/development-workflow.md) | Local commands, browser checks and README screenshots.<br>ローカルのコマンド、ブラウザーでの確認、README のスクリーンショットを扱います。 |
 | [All guides / ガイド一覧](https://johnmorrisdotca.github.io/tobiishi/docs/) | Moves, saves and replay, challenge generation, search, embeds, troubleshooting and upgrading.<br>石の動かし方、保存と再生、問題の生成と探索、埋め込み、困ったときの対処、更新方法を扱います。 |
@@ -742,9 +783,9 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes / 変更履歴
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.5.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.0, adds a 3D board you can turn, a result when a game ends, and Play it out.
 
-各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.5.1 では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.0 では、回せる立体の盤、ゲームの結果の表示、「自動で最後まで」を追加しました。
 
 ## Licence / ライセンス
 

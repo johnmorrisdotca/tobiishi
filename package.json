@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/tobiishi",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Tobiishi 飛び石 — Peg solitaire: nine classic, shaped, wide and tall boards, immutable rules, seeded solvable challenges, SVG drawing and accessible English/Japanese play. Zero runtime dependencies.",
   "type": "module",
   "author": "John Morris",
@@ -108,6 +108,9 @@
     "access": "public"
   },
   "keywords": [
+    "3d",
+    "3d-board",
+    "autoplay",
     "accessible",
     "angular",
     "board-game",

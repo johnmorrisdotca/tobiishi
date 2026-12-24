@@ -22,6 +22,10 @@
       "en": "Native peg-solitaire player",
       "ja": "標準のペグ・ソリティア"
     },
+    "./3d": {
+      "en": "The solid board as SVG",
+      "ja": "立体の盤のSVG"
+    },
     "./element": {
       "en": "Peg-solitaire element",
       "ja": "ペグ・ソリティアの要素"

@@ -1,0 +1,81 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const status = (page) => page.locator("#game").getByRole("status");
+
+async function shortChallenge(page) {
+  await page.goto("/?view=3d");
+  await expect(page.locator('#game svg[data-view="3d"]')).toBeVisible();
+  await page.locator("#challenge-pack").selectOption("wide");
+  await page.locator("#challenge-difficulty").selectOption("easy");
+  await page.locator("#goal-hole").selectOption("north");
+  await page.getByRole("button", { name: "Play this challenge", exact: true }).click();
+  return page.evaluate(async () => {
+    const api = await import("/dist/index.js");
+    return api.generateTobiishiChallenge("wide", "north", "easy").answer;
+  });
+}
+
+test("a short challenge is played to the end on the 3D board", async ({ page, hasTouch }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const answer = await shortChallenge(page);
+  const press = (cell) => {
+    const hole = page.locator(`#game .cell[data-cell="${cell}"]`);
+    return hasTouch ? hole.tap() : hole.click();
+  };
+  for (const jump of answer) {
+    await press(jump.from);
+    await press(jump.to);
+  }
+  await expect(status(page)).toContainText("Solved");
+  await expect(page.locator("#game .tray")).toContainText(`${answer.length} jumps · without help`);
+  for (const name of ["Play again", "New challenge", "Undo"])
+    await expect(page.locator("#game").getByRole("button", { name, exact: true })).toHaveCount(1);
+  await page.locator("#game").getByRole("button", { name: "Play again", exact: true }).click();
+  await expect(status(page)).not.toContainText("Solved");
+  expect(errors).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("the board turns while the game plays itself out", async ({ page }) => {
+  await page.goto("/?view=3d");
+  const board = page.locator("#game .board");
+  await expect(board.locator('svg[data-view="3d"]')).toBeVisible();
+  const hole = page.locator('#game .cell[data-cell="0"]');
+  const before = await hole.getAttribute("style");
+  await page.locator('#game [data-action="playout"]').click();
+  await page.locator('#game [data-action="speed-2"]').click();
+  await board.scrollIntoViewIfNeeded();
+  const box = await board.boundingBox();
+  await page.mouse.move(box.x + 12, box.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 132, box.y + 12, { steps: 6 });
+  await page.mouse.up();
+  await expect(hole).not.toHaveAttribute("style", before);
+  await expect(page.locator('#game [data-action="pause"]')).toBeVisible();
+  await expect(status(page)).toContainText("Solved", { timeout: 40000 });
+  await expect(page.locator("#game .tray")).toContainText("with help");
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`the 3D board passes automated accessibility checks in ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    await page.goto("/?view=3d");
+    await expect(page.locator('#game svg[data-view="3d"]')).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).options({ iframes: false }).analyze();
+    expect(violations.map(({ id, nodes }) => ({ id, elements: nodes.map(({ target }) => target) }))).toEqual([]);
+  });
+}
+
+test("with reduced motion a jump is drawn in place at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const [jump] = await shortChallenge(page);
+  await page.locator(`#game .cell[data-cell="${jump.from}"]`).click();
+  await page.locator(`#game .cell[data-cell="${jump.to}"]`).click();
+  const stones = await page.evaluate(
+    ({ from, over, to }) => [from, over, to].map((cell) => !!document.querySelector(`#game [data-stone="${cell}"]`)),
+    jump,
+  );
+  expect(stones).toEqual([false, false, true]);
+});
