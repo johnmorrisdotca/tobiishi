@@ -22,8 +22,8 @@ for (const { name, path, ready } of views) {
 
   test(`${name} matches its screenshot`, async ({ page }, info) => {
     test.skip(
-      process.platform !== "linux" || info.project.name !== "chromium-desk",
-      "Screenshot baselines use desktop Chromium on Linux.",
+      process.platform !== "linux" || process.arch !== "x64" || info.project.name !== "chromium-desk",
+      "Screenshot baselines use desktop Chromium on x64 Linux.",
     );
     await page.setViewportSize({ width: 1280, height: 1000 });
     await page.goto(path);
