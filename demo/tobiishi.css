@@ -1,7 +1,7 @@
 /* Tobiishi's own layout, after the unchanged family.css. */
 :root {
   --intro-room: 8rem;
-  --intro-room-wide: 5rem;
+  --intro-room-wide: 5.25rem;
 }
 .layout {
   display: grid;
@@ -118,6 +118,7 @@ header .name a {
 }
 @media (max-width: 480px) {
   header nav a {
+    min-width: 24px;
     padding: 0 2px;
   }
 }

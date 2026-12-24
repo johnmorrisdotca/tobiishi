@@ -35,7 +35,7 @@ export function mountPanel() {
     frame.src = embedAddress(now(), "");
     frame.title = "Tobiishi";
     frame.width = String(WIDTHS[choices.size]);
-    frame.height = String(HEIGHTS[choices.size]);
+    frame.height = String(HEIGHTS[choices.shape][choices.size]);
     frame.dataset.testid = "embed-preview";
     return frame;
   };

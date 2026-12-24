@@ -21,13 +21,13 @@ CDN のモジュールを一つ読み込むと、どのページでもタグが�
 
 ## iframe
 
-スクリプトを使えないページ向けです。枠の中では何も保存しません。高さには、いちばん縦長の盤、操作ボタン、クレジットの行が入る余裕があります。
+スクリプトを使えないページ向けです。枠の中では何も保存しません。高さは、この盤と操作ボタン、クレジットの行が入る大きさです。縦長の盤には、もっと高い枠が必要です。
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
 <title>Tobiishi in a frame</title>
-<iframe src="https://johnmorrisdotca.github.io/tobiishi/embed/?shape=english&amp;material=stone&amp;size=medium" title="Tobiishi peg solitaire" width="480" height="1100" style="border:0;max-width:100%" loading="lazy"></iframe>
+<iframe src="https://johnmorrisdotca.github.io/tobiishi/embed/?shape=english&amp;material=stone&amp;size=medium" title="Tobiishi peg solitaire" width="480" height="860" style="border:0;max-width:100%" loading="lazy"></iframe>
 ```
 
 ## Vite

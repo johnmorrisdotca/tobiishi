@@ -21,13 +21,13 @@ One module from a CDN adds the tag to any page. The `@0` is the major version.
 
 ## iframe
 
-For a page that allows no scripts. The frame stores nothing. Its height leaves room for the tallest board, the buttons and the credit line.
+For a page that allows no scripts. The frame stores nothing. Its height fits this board, the buttons and the credit line; a taller board needs a taller frame.
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
 <title>Tobiishi in a frame</title>
-<iframe src="https://johnmorrisdotca.github.io/tobiishi/embed/?shape=english&amp;material=stone&amp;size=medium" title="Tobiishi peg solitaire" width="480" height="1100" style="border:0;max-width:100%" loading="lazy"></iframe>
+<iframe src="https://johnmorrisdotca.github.io/tobiishi/embed/?shape=english&amp;material=stone&amp;size=medium" title="Tobiishi peg solitaire" width="480" height="860" style="border:0;max-width:100%" loading="lazy"></iframe>
 ```
 
 ## Vite

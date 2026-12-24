@@ -5,9 +5,19 @@ const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tobiishi@0/dist/eleme
 const DEFINE = "@johnmorrisdotca/tobiishi/element/define";
 const TITLES = { en: "Tobiishi peg solitaire", ja: "飛び石のペグ・ソリティア" };
 
-/** The frame's width and height at each size, in pixels: room for the tallest board and the buttons under it. */
+/** The frame's width at each size, in pixels, and its height for each board: room for the buttons and the credit line. */
 export const WIDTHS = { small: 320, medium: 480, large: 640 };
-export const HEIGHTS = { small: 900, medium: 1100, large: 1400 };
+export const HEIGHTS = {
+  english: { small: 840, medium: 860, large: 1000 },
+  triangle: { small: 810, medium: 810, large: 930 },
+  european: { small: 840, medium: 860, large: 1000 },
+  diamond: { small: 840, medium: 860, large: 1000 },
+  heart: { small: 780, medium: 760, large: 860 },
+  star: { small: 880, medium: 900, large: 1060 },
+  hexagon: { small: 810, medium: 810, large: 930 },
+  wide: { small: 720, medium: 660, large: 730 },
+  tall: { small: 1060, medium: 1190, large: 1440 },
+};
 
 export const USUAL = { shape: "english", material: "stone", size: "medium", lang: "en" };
 
@@ -62,7 +72,7 @@ ${object(choices, "    ")}
 }).mount("#board");`;
 
 const iframe = (choices, base) =>
-  `<iframe src="${escaped(embedAddress(choices, base))}" title="${TITLES[choices.lang]}" width="${WIDTHS[choices.size]}" height="${HEIGHTS[choices.size]}" style="border:0;max-width:100%" loading="lazy"></iframe>`;
+  `<iframe src="${escaped(embedAddress(choices, base))}" title="${TITLES[choices.lang]}" width="${WIDTHS[choices.size]}" height="${HEIGHTS[choices.shape][choices.size]}" style="border:0;max-width:100%" loading="lazy"></iframe>`;
 
 const KINDS = { html, module, react, vue, iframe };
 
