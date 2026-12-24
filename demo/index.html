@@ -12,7 +12,7 @@
     <main>
       <!-- family:header -->
       <!--frame:header-->
-      <div class="layout"><aside><h2 data-say="settings"></h2><section class="challenge-pack fam-row" data-help-en="Pick a board pack, how hard it is and the hole the last peg must end in, then play that challenge." data-help-ja="盤のパック、むずかしさ、最後の石を残す穴を選んで、その問題を始めます。"><h3 data-say="challengePacks"></h3><label><span data-say="boardPack"></span><select id="challenge-pack"></select></label><label><span data-say="difficulty"></span><select id="challenge-difficulty"><option value="easy" data-say="easy"></option><option value="medium" data-say="medium"></option><option value="hard" data-say="hard"></option></select></label><label><span data-say="goalHole"></span><select id="goal-hole"></select></label><button class="fam-button" id="play-goal" type="button" data-say="playGoal"></button><p id="challenge-status" aria-live="polite"></p></section><div id="settings"></div><p data-say="instructions"></p></aside><section class="fam-felt game-screen" aria-label="Peg solitaire"><div class="panel-head"><h2 data-say="gameTitle"></h2></div><div id="game"></div></section></div>
+      <div class="layout"><aside><h2 data-say="settings"></h2><section class="challenge-pack fam-row" data-help-en="Pick a board pack, how hard it is and the hole the last peg must end in, then play that challenge." data-help-ja="盤のパック、むずかしさ、最後の石を残す穴を選んで、その問題を始めます。"><h3 data-say="challengePacks"></h3><label><span data-say="boardPack"></span><select id="challenge-pack"></select></label><label><span data-say="difficulty"></span><select id="challenge-difficulty"><option value="easy" data-say="easy"></option><option value="medium" data-say="medium"></option><option value="hard" data-say="hard"></option></select></label><label><span data-say="goalHole"></span><select id="goal-hole"></select></label><button class="fam-button" id="play-goal" type="button" data-say="playGoal"></button><p id="challenge-status" aria-live="polite"></p></section><div id="settings"></div><p data-say="instructions"></p></aside><section class="fam-felt game-screen" aria-label="Peg solitaire"><div class="panel-head"><h2 data-say="gameTitle"></h2><div class="fam-row view-row" data-help-en="The flat drawing, or a solid board you can turn." data-help-ja="平らな盤か、回して見られる立体の盤を選びます。"><div class="fam-seg" id="view-choice" role="group" aria-labelledby="view-label"><span class="visually-hidden" id="view-label" data-say="boardView"></span><button type="button" data-value="flat" data-say="viewFlat"></button><button type="button" data-value="3d" data-say="viewSolid"></button></div></div></div><div id="game"></div><div id="turn-row"><kazoku-view-controls id="turn" controls="basic" tilt-max="25" roll-max="0" zoom-min="0.6" zoom-max="2" double-press="off"></kazoku-view-controls></div><div id="turn-frame" aria-hidden="true"></div></section></div>
       <!-- family:unreviewed -->
       <section class="fam-panel embed-own" aria-labelledby="embed-title" id="embed">
         <h2 id="embed-title" data-say="embedTitle"></h2>
@@ -39,6 +39,13 @@
                 <button type="button" data-value="stone" data-say="material_stone"></button>
                 <button type="button" data-value="wood" data-say="material_wood"></button>
                 <button type="button" data-value="glass" data-say="material_glass"></button>
+              </div>
+            </div>
+            <div class="fam-row" data-help-en="The flat drawing, or a solid board you can turn." data-help-ja="平らな盤か、回して見られる立体の盤を選びます。">
+              <span class="fam-label" id="embed-view-label" data-say="boardView"></span>
+              <div class="fam-seg" id="embed-view" role="group" aria-labelledby="embed-view-label" data-testid="embed-view">
+                <button type="button" data-value="flat" data-say="viewFlat"></button>
+                <button type="button" data-value="3d" data-say="viewSolid"></button>
               </div>
             </div>
             <div class="fam-row" data-help-en="How wide the game is drawn. The preview and the code change with it." data-help-ja="ゲームの表示の幅です。プレビューとコードがそれに合わせて変わります。">

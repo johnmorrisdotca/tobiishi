@@ -19,11 +19,11 @@ export const HEIGHTS = {
   tall: { small: 1060, medium: 1190, large: 1440 },
 };
 
-export const USUAL = { shape: "english", material: "stone", size: "medium", lang: "en" };
+export const USUAL = { shape: "english", material: "stone", view: "flat", size: "medium", lang: "en" };
 
-/** The game's attributes for these choices: the language is written only when it is not English. */
-export function gameAttributes({ shape, material, size, lang }) {
-  return { shape, material, size, ...(lang === "ja" ? { lang } : {}) };
+/** The game's attributes for these choices: the view and the language are written only when they are not the usual ones. */
+export function gameAttributes({ shape, material, view, size, lang }) {
+  return { shape, material, ...(view === "3d" ? { view } : {}), size, ...(lang === "ja" ? { lang } : {}) };
 }
 
 /** The embed page's address for these choices: `base` is "" for this site's own copy. */

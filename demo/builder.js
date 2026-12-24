@@ -46,6 +46,7 @@ const row = (id, kind, en, ja, extra = {}) => ({
       shape: "shape",
       seed: "seed",
       material: "material",
+      view: "view",
       lang: "language",
       controls: "justBoard",
       "challenge-jumps": "challengeJumps",
@@ -55,6 +56,7 @@ const row = (id, kind, en, ja, extra = {}) => ({
             shape: "shape",
             seed: "seed",
             material: "material",
+            view: "view",
             lang: "language",
             controls: "justBoard",
             "challenge-jumps": "challengeJumps",
@@ -117,6 +119,17 @@ const options = [
     choiceLabels: { ja: { stone: "石", wood: "木", glass: "ガラス" } },
   }),
   row(
+    "view",
+    "choice",
+    ["Board view", "Flat, or a solid board you can turn."],
+    ["盤の見え方", "平らな盤か、回して見られる立体の盤を選びます。"],
+    {
+      default: "flat",
+      choices: ["flat", "3d"],
+      choiceLabels: { en: { flat: "Flat", "3d": "3D" }, ja: { flat: "平面", "3d": "立体" } },
+    },
+  ),
+  row(
     "controls",
     "boolean",
     ["Controls", "Show the game's settings and action buttons."],
@@ -168,6 +181,8 @@ const leftOut = {
   "mount.theme": "Custom palette values belong to options; the theme attribute selects auto/light/dark.",
   "mount.settingsHost": "An external settings element belongs to host options.",
   "mount.onChange": "The original persistence callback belongs to options; native events carry the game.",
+  "mount.camera": "Where the 3D view looks from at the start belongs to host options; dragging changes it.",
+  "mount.onView": "A callback for the view, for host options.",
 };
 let mounted;
 const page = globalThis.familyLanguage({
