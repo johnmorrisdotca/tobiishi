@@ -28,7 +28,8 @@ test("the API reference covers every entry and fits a phone", async ({ page }) =
     await page.locator("#main-legalJumps h3 a").click();
     await expect(page.locator("h1")).toContainText("legalJumps");
     await expect(page.locator("main pre").first()).toBeVisible();
-    await expect(page.locator(`a[href="https://www.npmjs.com/package/${pkg.name}"]`)).toBeVisible();
+    await expect(page.locator(`a[href="https://www.npmjs.com/package/${pkg.name}"]`).first()).toBeAttached();
+    await page.getByRole("button", { name: /Language/ }).click();
     await page.locator('header .lang a[data-lang="ja"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   }

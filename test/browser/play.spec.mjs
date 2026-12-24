@@ -4,7 +4,7 @@ test("classic play, undo, keyboard, persistence callback and reset", async ({ pa
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page.getByRole("status")).toContainText("32 pegs");
+  await expect(page.locator("#game").getByRole("status")).toContainText("32 pegs");
   const first = await page.evaluate(async () => {
     const m = await import("/dist/index.js");
     return m.legalJumps(window.tobiishi.getGame())[0];
@@ -12,9 +12,9 @@ test("classic play, undo, keyboard, persistence callback and reset", async ({ pa
   await page.locator(`.cell[data-cell="${first.from}"]`).click();
   const dest = await page.locator(".cell.legal").first().getAttribute("data-cell");
   await page.locator(`.cell[data-cell="${dest}"]`).click();
-  await expect(page.getByRole("status")).toContainText("31 pegs");
+  await expect(page.locator("#game").getByRole("status")).toContainText("31 pegs");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("32 pegs");
+  await expect(page.locator("#game").getByRole("status")).toContainText("32 pegs");
   await page.locator('.cell[data-cell="0"]').focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('.cell[data-cell="1"]')).toBeFocused();
@@ -22,7 +22,7 @@ test("classic play, undo, keyboard, persistence callback and reset", async ({ pa
   await expect(page.locator('.cell[aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator("#game")).toHaveAttribute("data-helped", "true");
   await page.getByRole("button", { name: "Restart", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("32 pegs");
+  await expect(page.locator("#game").getByRole("status")).toContainText("32 pegs");
   expect(errors).toEqual([]);
 });
 test("all boards, Japanese, materials and mobile fit", async ({ page }) => {
@@ -43,7 +43,9 @@ test("all boards, Japanese, materials and mobile fit", async ({ page }) => {
     await expect(page.locator(".cell")).toHaveCount(n);
   }
   await page.getByLabel("Pieces", { exact: true }).selectOption("glass");
-  await page.getByRole("button", { name: "日本語", exact: true }).click();
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.getByLabel("盤", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
@@ -54,13 +56,13 @@ test("engine replay completes classic through UI", async ({ page }) => {
     await page.locator(`.cell[data-cell="${j.from}"]`).click();
     await page.locator(`.cell[data-cell="${j.to}"]`).click();
   }
-  await expect(page.getByRole("status")).toContainText("Solved");
+  await expect(page.locator("#game").getByRole("status")).toContainText("Solved");
 });
 
 test("new challenges and keyboard selection work", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New challenge", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("13 pegs");
+  await expect(page.locator("#game").getByRole("status")).toContainText("13 pegs");
   await page.getByRole("button", { name: "Hint", exact: true }).click();
   const from = await page.locator('.cell[aria-pressed="true"]').getAttribute("data-cell");
   await page.locator(`.cell[data-cell="${from}"]`).press("Escape");

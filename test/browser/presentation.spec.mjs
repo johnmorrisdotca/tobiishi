@@ -15,7 +15,8 @@ for (const { name, path, ready } of views) {
   test(`${name} meets automated accessibility checks`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator(ready)).toBeVisible();
-    const { violations } = await new AxeBuilder({ page }).analyze();
+    // The demo's preview frame is the embed page, checked on its own below: inside the demo its landmarks count twice.
+    const { violations } = await new AxeBuilder({ page }).options({ iframes: false }).analyze();
     expect(violations.map(({ id, nodes }) => ({ id, elements: nodes.map(({ target }) => target) }))).toEqual([]);
   });
 
