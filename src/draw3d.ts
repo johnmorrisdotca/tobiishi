@@ -126,12 +126,9 @@ function defs(id: string, peg: string): string {
 const PROFILE: readonly (readonly [number, number, number])[] = [
   [-34, 9, 0.5],
   [-32.5, 5, 0.46],
-  [-30, 2, 0.42],
-  [-26, 0, 0.36],
+  [-29, 1, 0.4],
   [-22, 0, 0.35],
-  [-18, 0, 0.34],
   [-14, 0, 0.3],
-  [-10, 0, 0.26],
   [-7, 0, 0.2],
   [-4.5, 1, 0.1],
   [-2.5, 2.5, 0],
@@ -160,9 +157,13 @@ function boardSvg(game: Game, camera: Camera, id: string, material: Material, th
       )
       .join("");
   let svg = `<path d="${path(rimOf(shape, -5), -THICK - 2, 7, 9)}" fill="#000" opacity=".16"/><path d="${path(rimOf(shape, 0), -THICK - 1, 3, 4)}" fill="#000" opacity=".2"/>`;
+  // A glass set stands on pale glass the colour of its top; the others on a board with a wooden edge.
+  const glass = material === "glass";
+  const body = glass ? escapeXml(theme.board) : RIM;
   for (const [z, inset, shade] of PROFILE) {
     const d = path(rimOf(shape, inset), z);
-    svg += `<path d="${d}" fill="${RIM}"/><path d="${d}" fill="${shade < 0 ? "#fff" : "#000"}" opacity="${Math.abs(shade)}"/><path d="${d}" fill="url(#${id}-side)" opacity=".7"/>`;
+    const over = shade < 0 ? "#fff" : glass ? "#3d7f8d" : "#000";
+    svg += `<path d="${d}" fill="${body}"/><path d="${d}" fill="${over}" opacity="${n(Math.abs(shade) * (glass && shade > 0 ? 0.7 : 1))}"/><path d="${d}" fill="url(#${id}-side)" opacity="${glass ? 0.35 : 0.7}"/>`;
   }
   const top = path(rimOf(shape, 9), 0);
   svg += `<path d="${top}" fill="${escapeXml(theme.board)}"/>`;
@@ -220,12 +221,12 @@ function marks(camera: Camera, cell: number, cx: number, cy: number, r: number, 
   }
   let rings = "";
   const lean = 0.35 * Math.sin(cell * 2.1);
-  for (const [k, offset] of [-0.66, -0.34, -0.02, 0.3, 0.62].entries()) {
+  for (const [k, offset] of [-0.6, -0.2, 0.2, 0.6].entries()) {
     const size = Math.sqrt(1 - offset * offset);
     let open = false;
     let d = "";
-    for (let i = 0; i <= 36; i += 1) {
-      const a = (i * Math.PI) / 18;
+    for (let i = 0; i <= 24; i += 1) {
+      const a = (i * Math.PI) / 12;
       const wob = offset + 0.04 * Math.sin(3 * a + cell + k);
       const p = onBall(camera, size * Math.cos(a), wob + lean * size * Math.sin(a), size * Math.sin(a));
       const inside = p.front && Math.hypot(p.x, p.y) < 0.97;
@@ -278,7 +279,68 @@ function ballSvg(
         circle(`url(#${id}-ball)`) +
         shine(-0.34, -0.42, 0.24, 0.14, material === "wood" ? 0.5 : 0.34) +
         circle("none", ` stroke="#000" stroke-opacity=".28" stroke-width="${n(r * 0.05)}"`);
-  return `<g data-stone="${cell}"${opacity < 1 ? ` opacity="${n(opacity)}"` : ""}>${body}</g>`;
+  return `<g data-stone="${cell}" data-depth="${n(p.depth)}"${opacity < 1 ? ` opacity="${n(opacity)}"` : ""}>${body}</g>`;
+}
+
+/** One stone and its shadow, ready to be put in a drawing: `depth` is larger nearer the eye. */
+export type Piece = { cell: number; depth: number; shadow: string; stone: string };
+
+const shadowGroup = (piece: Piece) => `<g data-shadow="${piece.cell}">${piece.shadow}</g>`;
+
+/** The stones of a position in hole order, or only those in `only`. */
+function piecesOf(
+  game: Game,
+  camera: Camera,
+  id: string,
+  material: Material,
+  theme: Theme,
+  { motion, glow, selected }: Draw3dOptions,
+  only?: readonly number[],
+): Piece[] {
+  const cells = shapeOf(game).cells;
+  const rest = BALL - SINK;
+  const along = motion ? Math.min(1, Math.max(0, motion.at)) : 0;
+  return cells.flatMap((home, cell) => {
+    if (!game.pegs[cell] || (only && !only.includes(cell))) return [];
+    let at = home;
+    let z = rest;
+    let opacity = 1;
+    if (motion && cell === motion.from) {
+      const to = cells[motion.to]!;
+      at = { x: home.x + (to.x - home.x) * along, y: home.y + (to.y - home.y) * along };
+      z = rest + JUMP_HEIGHT * 4 * along * (1 - along);
+    } else if (motion && cell === motion.over) {
+      const gone = Math.max(0, (along - 0.5) / 0.5);
+      opacity = 1 - gone;
+      z = rest + 12 * gone;
+    } else if (cell === selected) z = rest + LIFT_SELECTED;
+    if (glow && cell === glow.cell) z = rest + glow.lift;
+    if (opacity <= 0) return [];
+    return [
+      {
+        cell,
+        depth: camera.see(at.x, at.y, z).depth,
+        shadow: shadowSvg(camera, at, z, opacity, id, material),
+        stone: ballSvg(camera, cell, at, z, opacity, id, material, theme),
+      },
+    ];
+  });
+}
+
+/** Everything `draw3d` works out before drawing. */
+function sceneOf(game: Game, options: Draw3dOptions) {
+  const material = options.material ?? "stone";
+  const theme = { ...THEMES[material], ...options.theme };
+  const { width, height } = boundsOf(game);
+  const camera = cameraOf(game, options.view ?? {}, width, height);
+  const id = escapeXml(options.idPrefix ?? `tb3${hash(material + theme.peg)}`);
+  return { material, theme, width, height, camera, id };
+}
+
+/** Only the two stones a jump touches, so a player can leave the rest of the drawing as it is while one is in the air. */
+export function movingPieces(game: Game, options: Draw3dOptions & { motion: Motion3d }): Piece[] {
+  const { camera, id, material, theme } = sceneOf(game, options);
+  return piecesOf(game, camera, id, material, theme, options, [options.motion.from, options.motion.over]);
 }
 
 /** A solid board with round stones, seen from the given view; no browser globals.
@@ -295,13 +357,9 @@ function ballSvg(
  * ```
  */
 export function draw3d(game: Game, options: Draw3dOptions = {}): string {
-  const material = options.material ?? "stone";
-  const theme = { ...THEMES[material], ...options.theme };
-  const { width, height } = boundsOf(game);
-  const camera = cameraOf(game, options.view ?? {}, width, height);
+  const { material, theme, width, height, camera, id } = sceneOf(game, options);
   const cells = shapeOf(game).cells;
-  const id = escapeXml(options.idPrefix ?? `tb3${hash(material + theme.peg)}`);
-  const { motion, glow } = options;
+  const { glow } = options;
   const accent = escapeXml(theme.accent);
   const ring = (at: Point2, radius: number, wide: number, extra = "") =>
     disc(
@@ -326,30 +384,11 @@ export function draw3d(game: Game, options: Draw3dOptions = {}): string {
     plane +=
       disc(camera, cells[glow.cell]!, 52, `fill="url(#${id}-glow)" data-glow=""`) + ring(cells[glow.cell]!, 31, 2.5);
 
-  type Stone = { cell: number; at: Point2; z: number; opacity: number };
-  const stones: Stone[] = [];
-  const rest = BALL - SINK;
-  const along = motion ? Math.min(1, Math.max(0, motion.at)) : 0;
-  cells.forEach((at, cell) => {
-    if (!game.pegs[cell]) return;
-    const stone = { cell, at, z: rest, opacity: 1 };
-    if (motion && cell === motion.from) {
-      const to = cells[motion.to]!;
-      stone.at = { x: at.x + (to.x - at.x) * along, y: at.y + (to.y - at.y) * along };
-      stone.z = rest + JUMP_HEIGHT * 4 * along * (1 - along);
-    } else if (motion && cell === motion.over) {
-      const gone = Math.max(0, (along - 0.5) / 0.5);
-      stone.opacity = 1 - gone;
-      stone.z = rest + 12 * gone;
-    } else if (cell === options.selected) stone.z = rest + LIFT_SELECTED;
-    if (glow && cell === glow.cell) stone.z = rest + glow.lift;
-    if (stone.opacity > 0) stones.push(stone);
-  });
-  const shadows = stones.map((s) => shadowSvg(camera, s.at, s.z, s.opacity, id, material)).join("");
-  const balls = stones
-    .map((s) => ({ ...s, depth: camera.see(s.at.x, s.at.y, s.z).depth }))
+  const stones = piecesOf(game, camera, id, material, theme, options);
+  const shadows = stones.map((s) => shadowGroup(s)).join("");
+  const balls = [...stones]
     .sort((a, b) => a.depth - b.depth)
-    .map((s) => ballSvg(camera, s.cell, s.at, s.z, s.opacity, id, material, theme))
+    .map((s) => s.stone)
     .join("");
   const title = escapeXml(options.title ?? "Peg solitaire");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}" overflow="visible" data-view="3d">${defs(id, escapeXml(theme.peg))}${boardSvg(game, camera, id, material, theme)}${plane}${shadows}${balls}</svg>`;

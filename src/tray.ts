@@ -3,9 +3,9 @@ import { PLAY_WORDS } from "./play-words.js";
 import { type Playout, SPEEDS } from "./playout.js";
 import { type Language, STRINGS } from "./strings.js";
 
-export type TrayActions = { again: () => void; fresh: () => void; undo: () => void; restart: () => void };
+export type TrayActions = { fresh: () => void; undo: () => void; restart: () => void; hint: () => void };
 
-/** Fill the space under the board: the play-out button, its bar, or how the game ended. */
+/** Fill the one space under the status line with the buttons for where the game is, so that no button is there twice. */
 export function fillTray(
   tray: HTMLElement,
   game: Game,
@@ -15,14 +15,18 @@ export function fillTray(
 ): void {
   const text = { ...STRINGS[language], ...PLAY_WORDS[language] };
   tray.replaceChildren();
-  const line = (words: string, kind = "tray-line") => {
+  const line = (words: string) => {
     const p = document.createElement("p");
-    p.className = kind;
     p.textContent = words;
     tray.append(p);
   };
-  const row = document.createElement("div");
-  row.className = "tray-row";
+  const row = () => {
+    const div = document.createElement("div");
+    div.className = "tray-row controls fam-row";
+    tray.append(div);
+    return div;
+  };
+  let into: HTMLElement;
   const button = (name: string, label: string, action: () => void, disabled = false) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -31,55 +35,72 @@ export function fillTray(
     b.textContent = label;
     b.disabled = disabled;
     b.addEventListener("click", action);
-    row.append(b);
+    into.append(b);
     return b;
   };
+  const undo = () => button("undo", text.undo, actions.undo, !game.history.length);
+  const restart = () => button("restart", text.restart, actions.restart);
+  const fresh = () => button("new", text.newChallenge, actions.fresh, !game.board.jumps.length);
   const state = playout.state();
-  const solved = isGameSolved(game);
-  const playing = state === "playing" || state === "paused";
-  if (solved) {
+  if (isGameSolved(game)) {
     const jumps = game.history.length;
-    line(text.solvedTitle, "tray-title");
     line(
       `${jumps === 1 ? text.oneJump : text.jumps.replace("{n}", String(jumps))} · ${game.helped ? text.withHelp : text.withoutHelp}`,
     );
-    button("again", text.playAgain, actions.again);
-    button("result-new", text.newChallenge, actions.fresh);
+    into = row();
+    button("again", text.playAgain, actions.restart);
+    fresh();
+    undo();
   } else if (state === "searching") {
     line(text.searching);
+    into = row();
     button("cancel", text.cancelSearch, () => playout.stop());
-  } else if (playing) {
+    undo();
+  } else if (state === "playing" || state === "paused") {
+    into = row();
     button("step-back", text.stepBack, () => playout.back(), !game.history.length);
     if (state === "playing") button("pause", text.pause, () => playout.pause());
     else button("resume", text.resume, () => playout.resume());
     button("step", text.stepForward, () => playout.forward());
-    const second = document.createElement("div");
-    second.className = "tray-row";
+    const second = row();
     const speeds = document.createElement("div");
-    speeds.className = "tray-row speeds";
+    speeds.className = "tray-row";
     speeds.setAttribute("role", "group");
     speeds.setAttribute("aria-label", text.speed);
+    second.append(speeds);
+    into = speeds;
     for (const speed of SPEEDS) {
       const b = button(`speed-${speed}`, `${speed}×`, () => playout.setSpeed(speed));
       b.setAttribute("aria-pressed", String(playout.speed() === speed));
-      speeds.append(b);
     }
-    second.append(
-      speeds,
-      button("stop", text.stop, () => playout.stop()),
-    );
-    tray.append(row, second);
-    return;
+    into = second;
+    button("stop", text.stop, () => playout.stop());
+    undo();
   } else if (state === "cannot" || state === "ran-out" || state === "no-way-back") {
     line(state === "cannot" ? text.cannot : state === "ran-out" ? text.ranOut : text.noWayBack);
+    into = row();
     if (state === "cannot" && game.history.length) button("go-back", text.goBack, () => playout.goBack());
-    else if (game.history.length) button("result-undo", text.undo, actions.undo);
-    button("result-restart", text.restart, actions.restart);
+    undo();
+    restart();
+    fresh();
   } else if (isGameStuck(game)) {
     const left = pegCount(game);
     line((left === 1 ? text.oneLeft : text.left).replace("{n}", String(left)));
-    button("result-undo", text.undo, actions.undo, !game.history.length);
-    button("result-restart", text.restart, actions.restart);
-  } else button("playout", text.playOut, () => playout.start());
-  tray.append(row);
+    into = row();
+    undo();
+    restart();
+    fresh();
+  } else {
+    const rest = row();
+    rest.dataset.helpEn =
+      "Undo a jump, restart, grow a new solvable challenge, ask for a proved hint, or watch the game play out. Hints and watching mark the run as helped.";
+    rest.dataset.helpJa =
+      "戻す、やり直す、新しい問題、ヒント、「自動で最後まで」を選べます。ヒントや自動再生を使うと、手助けありになります。";
+    into = rest;
+    button("playout", text.playOut, () => playout.start());
+    undo();
+    restart();
+    fresh();
+    button("hint", text.hint, actions.hint);
+  }
 }

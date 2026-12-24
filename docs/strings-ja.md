@@ -52,7 +52,6 @@ open a *Fix a translation* issue with the string's name.
 | `goBack` | Go back to where it can still be won | まだ解ける所まで戻る |
 | `ranOut` | The search ran out before it found a way. There may still be one. | 最後まで探しきれませんでした。まだ方法があるかもしれません。 |
 | `noWayBack` | No earlier position can be won. | どこまで戻っても解けません。 |
-| `solvedTitle` | Solved! | 完成！ |
 | `oneJump` | 1 jump | 1手 |
 | `jumps` | {n} jumps | {n}手 |
 | `withHelp` | with help | 手助けあり |

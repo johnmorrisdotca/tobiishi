@@ -41,7 +41,7 @@ test("winning shows the result beside its buttons, and playing again starts over
   expect(host.querySelector(".finish-ring")).toBeNull();
   cell(0).click();
   cell(2).click();
-  action("result-new").click();
+  action("new").click();
   expect(action("playout")).not.toBeNull();
 });
 
@@ -55,11 +55,11 @@ test("a stuck game counts the pegs left and offers undo and restart", () => {
   const { player, find, action, cell } = open({ game: newGame(stuck, [true, true, false, false]), language: "ja" });
   cell(0).click();
   cell(2).click();
-  expect(find(".tray").textContent).toContain("完成");
+  expect(find(".tray").textContent).toContain("手助けなし");
   player.setGame(newGame(stuck, [true, false, false, true]));
   expect(find(".tray").textContent).toContain("石が2個残りました");
-  expect(action("result-undo").disabled).toBe(true);
-  action("result-restart").click();
+  expect(action("undo").disabled).toBe(true);
+  action("restart").click();
 });
 
 test("play it out from the player, and a tap takes the game back", () => {
@@ -123,6 +123,22 @@ test("a drag turns the board and is not a tap", async () => {
   pointer("pointermove", 12, 90, "touch");
   pointer("pointercancel", 12, 90, "touch");
   expect(onView).not.toHaveBeenCalled();
+});
+
+test("only the two stones of a jump are redrawn while one is in the air, and a zoomed board is clipped", async () => {
+  const { host, player, find, cell } = open({ view: "3d" });
+  await solid(host);
+  player.set({ camera: { zoom: 1.5 } });
+  await vi.waitFor(() => expect(find(".board").hasAttribute("data-zoomed")).toBe(true));
+  cell(0).click();
+  cell(2).click();
+  const hole = find<SVGElement>("svg ellipse");
+  const flying = () => find<SVGElement>('[data-stone="0"] circle').getAttribute("cx");
+  const from = flying();
+  await vi.waitFor(() => expect(flying()).not.toBe(from));
+  expect(hole.isConnected).toBe(true);
+  await vi.waitFor(() => expect(host.querySelector('[data-stone="1"]')).toBeNull(), { timeout: 2000 });
+  expect(player.getGame().history).toHaveLength(1);
 });
 
 test("the element takes view=3d and goes back to flat", async () => {

@@ -9,7 +9,7 @@ import { contourOf, type Point2 } from "./outline3d.js";
  * ```ts
  * import type { View3d } from "@johnmorrisdotca/tobiishi/3d";
  *
- * const view: View3d = { yaw: 30, tilt: 40, zoom: 1 };
+ * const view: View3d = { yaw: 30, tilt: 40, zoom: 1, panX: 0, panY: 0 };
  * console.log(view.tilt);
  * ```
  */
@@ -20,6 +20,9 @@ export type View3d = Readonly<{
   tilt: number;
   /** Size, where 1 fits the board in its box. */
   zoom: number;
+  /** How far the picture is moved across and down, in the drawing's own units. */
+  panX: number;
+  panY: number;
 }>;
 
 /** The view a 3D board opens at.
@@ -31,7 +34,7 @@ export type View3d = Readonly<{
  * console.log(DEFAULT_VIEW3D);
  * ```
  */
-export const DEFAULT_VIEW3D: View3d = Object.freeze({ yaw: 0, tilt: 35, zoom: 1 });
+export const DEFAULT_VIEW3D: View3d = Object.freeze({ yaw: 0, tilt: 35, zoom: 1, panX: 0, panY: 0 });
 
 /** The furthest a view may tip or zoom.
  *
@@ -63,6 +66,8 @@ export function viewOf(view: Partial<View3d> = {}): View3d {
     yaw: ((((yaw + 180) % 360) + 360) % 360) - 180,
     tilt: Math.min(tiltMax, Math.max(tiltMin, number(view.tilt, DEFAULT_VIEW3D.tilt))),
     zoom: Math.min(zoomMax, Math.max(zoomMin, number(view.zoom, DEFAULT_VIEW3D.zoom))),
+    panX: Math.min(2000, Math.max(-2000, number(view.panX, 0))),
+    panY: Math.min(2000, Math.max(-2000, number(view.panY, 0))),
   };
 }
 
@@ -252,8 +257,8 @@ export function cameraOf(game: Game, given: Partial<View3d>, width: number, heig
     see: (x, y, z = 0) => {
       const p = at(x, y, z);
       return {
-        x: width / 2 + p.x * scale,
-        y: height / 2 + (p.y - middle) * scale,
+        x: width / 2 + p.x * scale + view.panX,
+        y: height / 2 + (p.y - middle) * scale + view.panY,
         depth: p.depth,
         scale: p.scale * scale,
       };

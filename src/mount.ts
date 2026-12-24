@@ -125,8 +125,7 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   const tray = part("tray");
-  const foot = part("foot");
-  root.append(style, head, board, status, tray, foot);
+  root.append(style, head, board, status, tray);
   host.append(root);
   let cells: HTMLButtonElement[] = [];
   let cellsBoard: Game["board"] | null = null;
@@ -192,7 +191,6 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
     const hadFocus = root.contains(document.activeElement) || !!current.settingsHost?.contains(document.activeElement);
     const focusedAction = (document.activeElement as HTMLElement | null)?.dataset.action;
     head.replaceChildren();
-    foot.replaceChildren();
     current.settingsHost?.replaceChildren();
     if (!current.justBoard) {
       const heading = document.createElement("h2");
@@ -281,49 +279,16 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
       : isGameStuck(game)
         ? text.stuck
         : `${pegCount(game)} ${text.remaining} ${message}`;
+    status.toggleAttribute("data-won", isGameSolved(game));
     if (current.justBoard) tray.remove();
     else {
       status.after(tray);
       fillTray(tray, game, lang, playout, {
-        again: () => act(() => restart(game)),
         fresh: freshChallenge,
         undo: () => act(() => undo(game)),
         restart: () => act(() => restart(game)),
+        hint: giveHint,
       });
-    }
-    if (!current.justBoard) {
-      const actions = document.createElement("div");
-      actions.className = "controls fam-row";
-      actions.dataset.helpEn =
-        "Undo a jump, restart, grow a new solvable challenge, or ask for a proved hint. Hints mark the run as assisted.";
-      actions.dataset.helpJa = "戻す、やり直す、新しい問題、ヒントを選べます。ヒントを使うと記録に残ります。";
-      const back = button(text.undo, () => act(() => undo(game)));
-      back.disabled = game.history.length === 0;
-      back.dataset.action = "undo";
-      actions.append(back);
-      const reset = button(text.restart, () => act(() => restart(game)));
-      reset.dataset.action = "restart";
-      actions.append(reset);
-      const fresh = button(text.newChallenge, freshChallenge);
-      fresh.disabled = game.board.jumps.length === 0;
-      fresh.dataset.action = "new";
-      actions.append(fresh);
-      const hint = button(text.hint, () => {
-        takeBack();
-        const known = provedRest(game, challenge)?.[0];
-        const result = known ? { status: "solved", jumps: [known] } : solve(game, 20000);
-        if (result.status === "solved" && result.jumps[0]) {
-          announce(markHelped(game));
-          selected = result.jumps[0].from;
-          focusCell = selected;
-          message = `${text.hint}: ${game.board.cells[result.jumps[0].to]!.x + 1}, ${game.board.cells[result.jumps[0].to]!.y + 1}`;
-        } else message = result.status === "impossible" ? text.impossible : text.limit;
-        render();
-      });
-      hint.disabled = isGameSolved(game);
-      hint.dataset.action = "hint";
-      actions.append(hint);
-      foot.append(actions);
     }
     if (hadFocus) {
       const node = focusedAction
@@ -339,6 +304,18 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
     selected = null;
     message = "";
     announce(next());
+    render();
+  }
+  function giveHint(): void {
+    takeBack();
+    const known = provedRest(game, challenge)?.[0];
+    const result = known ? { status: "solved", jumps: [known] } : solve(game, 20000);
+    if (result.status === "solved" && result.jumps[0]) {
+      announce(markHelped(game));
+      selected = result.jumps[0].from;
+      focusCell = selected;
+      message = `${text.hint}: ${game.board.cells[result.jumps[0].to]!.x + 1}, ${game.board.cells[result.jumps[0].to]!.y + 1}`;
+    } else message = result.status === "impossible" ? text.impossible : text.limit;
     render();
   }
   function freshChallenge(): void {
@@ -469,7 +446,7 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
   render();
   return {
     getGame: () => game,
-    getCamera: () => ({ yaw: 0, tilt: 35, zoom: 1, ...camera }),
+    getCamera: () => ({ yaw: 0, tilt: 35, zoom: 1, panX: 0, panY: 0, ...camera }),
     setGame: (next) => {
       takeBack();
       selected = null;

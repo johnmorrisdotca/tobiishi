@@ -1,6 +1,6 @@
 import type { Jump } from "./board.js";
 import { boundsOf, type Material, type Theme } from "./draw.js";
-import { draw3d, spotsOf3d } from "./draw3d.js";
+import { draw3d, movingPieces, type Piece, spotsOf3d } from "./draw3d.js";
 import { type Game, isGameSolved, legalJumps } from "./game.js";
 import { type View3d, viewOf } from "./scene3d.js";
 
@@ -52,6 +52,9 @@ export function createBoard3d(
   let frame = 0;
   let press: { id: number; x: number; y: number; view: View3d; dragging: boolean; touch: boolean } | null = null;
   let swallow = false;
+  /** What the standing drawing shows, while only its moving stones need drawing again. */
+  let standing: Moving | null = null;
+  let standingView: View3d | null = null;
   const still = () => window_.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
   function paint(now: number): void {
@@ -81,6 +84,13 @@ export function createBoard3d(
       }
       glow = { cell: game.pegs.indexOf(true), lift };
     }
+    board.toggleAttribute("data-zoomed", view.zoom > 1.001);
+    if (motion && standing === moving && standingView === view && redraw(drawn, motion)) {
+      request();
+      return;
+    }
+    standing = motion ? moving : null;
+    standingView = view;
     scene.innerHTML = draw3d(drawn, {
       view,
       material: look.material,
@@ -94,6 +104,30 @@ export function createBoard3d(
     scene.querySelector("svg")?.setAttribute("aria-hidden", "true");
     place();
     if (moving || finishing !== null) request();
+  }
+  /** Put the two stones a jump touches where they are now, leaving the board and the resting stones alone. */
+  function redraw(game: Game, motion: Jump & { at: number }): boolean {
+    const svg = scene.querySelector("svg");
+    if (!svg || !look) return false;
+    const pieces = movingPieces(game, { view, material: look.material, theme: look.theme, motion });
+    const read = (markup: string) => {
+      const holder = page.createElementNS("http://www.w3.org/2000/svg", "g");
+      holder.innerHTML = markup;
+      return holder.firstElementChild;
+    };
+    for (const cell of [motion.from, motion.over]) {
+      const piece: Piece | undefined = pieces.find((p) => p.cell === cell);
+      const shadow = svg.querySelector(`[data-shadow="${cell}"]`);
+      if (shadow) shadow.innerHTML = piece?.shadow ?? "";
+      svg.querySelector(`[data-stone="${cell}"]`)?.remove();
+      const stone = piece && read(piece.stone);
+      if (!stone) continue;
+      const nearer = Array.from(svg.querySelectorAll("[data-stone]")).find(
+        (other) => Number(other.getAttribute("data-depth")) > piece.depth,
+      );
+      svg.insertBefore(stone, nearer ?? null);
+    }
+    return true;
   }
   function place(): void {
     if (!look) return;

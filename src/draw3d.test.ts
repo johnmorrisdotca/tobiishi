@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { boundsOf } from "./draw.js";
 import { DEFAULT_VIEW3D, draw3d, spotsOf3d, VIEW3D_LIMITS, viewOf } from "./draw3d-entry.js";
-import { boardOf, challengeOf, jumpAt, makeBoard, newGame, SHAPES } from "./index.js";
+import { boardOf, challengeOf, classicTriangle, jumpAt, makeBoard, newGame, SHAPES } from "./index.js";
 
 const views = [{}, { yaw: 90, tilt: 0 }, { yaw: -137, tilt: 60 }, { yaw: 180, tilt: 20, zoom: 2 }];
 const custom = [
@@ -60,7 +60,7 @@ test("a stone in the air is drawn over the one it jumps, which fades", () => {
   const half = draw3d(game, { motion: { ...jump, at: 0.7 } });
   const order = [...half.matchAll(/data-stone="(\d+)"/g)].map((m) => Number(m[1]));
   expect(order.indexOf(jump.from)).toBeGreaterThan(order.indexOf(jump.over));
-  expect(half).toMatch(new RegExp(`data-stone="${jump.over}" opacity="0\\.`));
+  expect(half).toMatch(new RegExp(`data-stone="${jump.over}" data-depth="[^"]*" opacity="0\\.`));
   expect(draw3d(game, { motion: { ...jump, at: 1 } })).not.toContain(`data-stone="${jump.over}"`);
   expect(jumpAt(game, jump.from, jump.to)).not.toBe(game);
 });
@@ -93,6 +93,10 @@ test("a view is completed, turned into half turns and held inside its limits", (
     yaw: -160,
     tilt: VIEW3D_LIMITS.tiltMax,
     zoom: VIEW3D_LIMITS.zoomMax,
+    panX: 0,
+    panY: 0,
   });
-  expect(viewOf({ yaw: Number.NaN, tilt: -5 })).toEqual({ yaw: 0, tilt: 0, zoom: 1 });
+  expect(viewOf({ yaw: Number.NaN, tilt: -5 })).toEqual({ ...DEFAULT_VIEW3D, tilt: 0 });
+  const [at, moved] = [{}, { panX: 10, panY: -4 }].map((view) => spotsOf3d(classicTriangle().game, view)[0]!);
+  expect([moved!.x - at!.x, moved!.y - at!.y]).toEqual([10, -4]);
 });
