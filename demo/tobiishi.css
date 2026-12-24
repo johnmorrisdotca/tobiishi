@@ -3,6 +3,9 @@
   --intro-room: 8rem;
   --intro-room-wide: 5.25rem;
 }
+kazoku-page-header {
+  margin-bottom: 12px;
+}
 .layout {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);

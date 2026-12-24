@@ -15,6 +15,11 @@ All notable changes to this project are written here. The format follows
 
 - The demo, the builder and the embed page carry the family's page header and credit line, from Kazoku UI.
 
+### Fixed
+
+- The line under the board is a whole sentence in Japanese (「32 個の石が残っています。」), with a Japanese full stop. `STRINGS` now holds the sentence's full stop in every language.
+- The builder's preview shows the game's buttons in readable colours.
+
 ## [0.5.1] - 2026-12-23
 
 ### Fixed

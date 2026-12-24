@@ -82,7 +82,7 @@ const shapeNames = {
     triangle: "三角盤",
     european: "ヨーロッパ盤",
     diamond: "ひし形盤",
-    heart: "ハート形盤",
+    heart: "ハート盤",
     star: "星形盤",
     hexagon: "六角盤",
     wide: "横長盤",

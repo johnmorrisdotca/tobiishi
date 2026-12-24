@@ -13,7 +13,7 @@ open a *Fix a translation* issue with the string's name.
 | `undo` | Undo | Annuler |
 | `restart` | Restart | Recommencer |
 | `hint` | Hint | Indice |
-| `remaining` | pegs left | billes restantes |
+| `remaining` | pegs left. | billes restantes. |
 | `won` | Solved — one peg remains! | Résolu — il ne reste qu'une bille! |
 | `stuck` | No jumps remain. Undo a move to try another path. | Plus aucun saut possible. Annulez un coup pour essayer un autre chemin. |
 | `selected` | Selected | Sélectionnée |

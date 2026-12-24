@@ -83,6 +83,12 @@ kazoku-page-header {
   border-radius: 12px;
   padding: 12px;
 }
+/* The preview is a white box, so its buttons keep the page's colours, not the cloth's. */
+.fam-felt .family-bld-stage tobiishi-game .fam-button {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
 
 /* The header keeps the same rows and height in both languages. */
 header .intro {

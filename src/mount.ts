@@ -328,7 +328,7 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
       ? text.won
       : isGameStuck(game)
         ? text.stuck
-        : `${pegCount(game)} ${text.remaining}. ${message}`;
+        : `${pegCount(game)} ${text.remaining} ${message}`;
     root.append(status);
     if (!current.justBoard) {
       const actions = document.createElement("div");

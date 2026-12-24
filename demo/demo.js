@@ -79,7 +79,7 @@ const WORDS = {
     shape_triangle: "三角盤",
     shape_european: "ヨーロッパ盤",
     shape_diamond: "ひし形盤",
-    shape_heart: "ハート形盤",
+    shape_heart: "ハート盤",
     shape_star: "星形盤",
     shape_hexagon: "六角盤",
     shape_wide: "横長盤",
