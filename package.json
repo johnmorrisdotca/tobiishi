@@ -21,6 +21,11 @@
       "import": "./dist/draw-entry.js",
       "default": "./dist/draw-entry.js"
     },
+    "./3d": {
+      "types": "./dist/draw3d-entry.d.ts",
+      "import": "./dist/draw3d-entry.js",
+      "default": "./dist/draw3d-entry.js"
+    },
     "./play": {
       "types": "./dist/play-entry.d.ts",
       "import": "./dist/play-entry.js",
