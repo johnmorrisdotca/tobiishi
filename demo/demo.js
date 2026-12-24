@@ -183,6 +183,8 @@ function saveProgress(next) {
     /* Browser storage is optional. */
   }
   gameHost.dataset.helped = String(next.helped);
+  const box = boundsOf(next);
+  gameHost.style.setProperty("--ratio", String(box.width / box.height));
 }
 
 function show(language, game, challenge = activeChallenge) {

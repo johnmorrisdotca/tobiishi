@@ -79,3 +79,31 @@ test("with reduced motion a jump is drawn in place at once", async ({ page }) =>
   );
   expect(stones).toEqual([false, false, true]);
 });
+
+test("the board and its buttons are on the first screen, and stay put between flat and 3D", async ({
+  page,
+  isMobile,
+}) => {
+  const size = isMobile ? { width: 390, height: 844 } : { width: 1280, height: 860 };
+  await page.setViewportSize(size);
+  await page.goto("/");
+  const boxes = () =>
+    page.evaluate(() => {
+      const board = document.querySelector("#game .board");
+      const buttons = [...document.querySelectorAll("#game .tray button")].map((b) => b.getBoundingClientRect());
+      return {
+        board: [board.offsetTop, board.offsetHeight],
+        top: Math.min(...buttons.map((b) => b.top)),
+        bottom: Math.max(...buttons.map((b) => b.bottom)),
+      };
+    });
+  await expect(page.locator("#game .tray button").first()).toBeVisible();
+  const flat = await boxes();
+  expect(flat.bottom).toBeLessThanOrEqual(size.height);
+  await page.locator('#view-choice [data-value="3d"]').click();
+  await expect(page.locator('#game svg[data-view="3d"]')).toBeVisible();
+  expect(await boxes()).toEqual(flat);
+  await page.locator('#game [data-action="playout"]').click();
+  await expect(page.locator('#game [data-action="pause"]')).toBeVisible();
+  expect((await boxes()).top).toBe(flat.top);
+});

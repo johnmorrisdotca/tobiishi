@@ -87,8 +87,9 @@ aside p {
   font-size: 0.85rem;
 }
 .game-screen .tobiishi .status {
-  min-height: 1.6em;
-  margin: 4px 0 8px;
+  min-height: 1.5rem;
+  line-height: 1.5rem;
+  margin: 2px 0 6px;
   font-size: 0.9rem;
   text-align: center;
 }
@@ -199,7 +200,7 @@ header .name a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* The room under the game is the same flat or solid. */
+/* The view controls are there for the solid board only. */
 #turn-row {
   margin-top: 8px;
   padding: 8px;
@@ -208,10 +209,56 @@ header .name a {
   color: var(--ink);
 }
 #turn-row[data-off="true"] {
-  visibility: hidden;
+  display: none;
 }
 #turn-frame {
   position: absolute;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* On a desk the board is no taller than leaves the count and the buttons on the first screen. */
+@media (min-width: 701px) {
+  .game-screen {
+    padding-top: 12px;
+  }
+  .game-screen .tobiishi .board {
+    max-width: calc((100svh - 352px) * var(--ratio, 1));
+    margin-inline: auto;
+  }
+}
+/* A tipped board leaves room above and below it in the flat board's box, so it is drawn a little larger. */
+@media (min-width: 1100px) {
+  .game-screen .tobiishi .board[data-view="3d"] {
+    scale: 1.14;
+  }
+}
+/* A zoomed or moved board runs to the felt's own edges, under the words and buttons. */
+.game-screen .tobiishi .board[data-view="3d"] {
+  z-index: 0;
+}
+.game-screen .tobiishi .board[data-view="3d"][data-zoomed],
+.game-screen .tobiishi .board[data-view="3d"][data-zoomed] svg {
+  overflow: visible;
+}
+.game-screen .panel-head,
+.game-screen .tobiishi .status,
+.game-screen .tobiishi .tray {
+  position: relative;
+  z-index: 4;
+}
+.game-screen:has(.board[data-zoomed]) .panel-head h2,
+.game-screen .tobiishi:has(.board[data-zoomed]) .status,
+.game-screen .tobiishi:has(.board[data-zoomed]) .tray p {
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background: var(--felt-deep);
+}
+.game-screen:has(.board[data-zoomed]) .panel-head h2 {
+  margin-inline: 0;
+}
+.game-screen .tobiishi:has(.board[data-zoomed]) .controls button {
+  background: var(--felt-deep);
 }

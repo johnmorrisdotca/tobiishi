@@ -15,10 +15,10 @@ export function fillTray(
 ): void {
   const text = { ...STRINGS[language], ...PLAY_WORDS[language] };
   tray.replaceChildren();
+  // The words go under the buttons, so that the buttons stand in one place whatever is said.
+  let said = "";
   const line = (words: string) => {
-    const p = document.createElement("p");
-    p.textContent = words;
-    tray.append(p);
+    said = words;
   };
   const row = () => {
     const div = document.createElement("div");
@@ -62,18 +62,18 @@ export function fillTray(
     if (state === "playing") button("pause", text.pause, () => playout.pause());
     else button("resume", text.resume, () => playout.resume());
     button("step", text.stepForward, () => playout.forward());
-    const second = row();
+    const controls = into;
     const speeds = document.createElement("div");
     speeds.className = "tray-row";
     speeds.setAttribute("role", "group");
     speeds.setAttribute("aria-label", text.speed);
-    second.append(speeds);
+    controls.append(speeds);
     into = speeds;
     for (const speed of SPEEDS) {
       const b = button(`speed-${speed}`, `${speed}×`, () => playout.setSpeed(speed));
       b.setAttribute("aria-pressed", String(playout.speed() === speed));
     }
-    into = second;
+    into = controls;
     button("stop", text.stop, () => playout.stop());
     undo();
   } else if (state === "cannot" || state === "ran-out" || state === "no-way-back") {
@@ -102,5 +102,10 @@ export function fillTray(
     restart();
     fresh();
     button("hint", text.hint, actions.hint);
+  }
+  if (said) {
+    const p = document.createElement("p");
+    p.textContent = said;
+    tray.append(p);
   }
 }
