@@ -29,6 +29,9 @@ export const TOBIISHI_EMBED_OPTION_KEYS = Object.keys({
   material: true,
   theme: true,
   justBoard: true,
+  view: true,
+  camera: true,
+  onView: true,
   settingsHost: true,
   onChange: true,
 } satisfies Record<keyof MountOptions, boolean>);
@@ -64,6 +67,7 @@ export class TobiishiGame extends ElementBase {
     "size",
     "width",
     "label",
+    "view",
   ];
   #player: Player | null = null;
   #options: TobiishiElementOptions = {};
@@ -213,6 +217,13 @@ export class TobiishiGame extends ElementBase {
   set label(value: string | number | boolean | null | undefined) {
     writeAttribute(this, "label", value);
   }
+  /** The `view` attribute, reflected. */
+  get view(): string | null {
+    return this.getAttribute("view");
+  }
+  set view(value: string | number | boolean | null | undefined) {
+    writeAttribute(this, "view", value);
+  }
   #frame(): void {
     this.style.display = "block";
     this.style.maxWidth = "100%";
@@ -251,7 +262,7 @@ export class TobiishiGame extends ElementBase {
       this.#labelBefore = null;
     }
   }
-  #look(): Pick<MountOptions, "language" | "material" | "theme" | "justBoard"> {
+  #look(): Pick<MountOptions, "language" | "material" | "theme" | "justBoard" | "view"> {
     const language =
       this.getAttribute("lang") ??
       this.getAttribute("language") ??
@@ -270,6 +281,7 @@ export class TobiishiGame extends ElementBase {
     return {
       language: (["ja", "fr"] as const).find((code) => language?.toLowerCase().startsWith(code)) ?? "en",
       material: chosen,
+      view: (this.getAttribute("view") ?? this.#options.view) === "3d" ? "3d" : "flat",
       theme: dark ? { ...palette[chosen], ...this.#options.theme } : this.#options.theme,
       justBoard: this.hasAttribute("controls")
         ? !isOn(this.getAttribute("controls"), true)

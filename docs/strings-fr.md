@@ -1,6 +1,6 @@
 # Tobiishi's words, in English and French
 
-Made from `src/strings.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.
+Made from `src/strings.ts`, `src/play-words.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name.
@@ -39,6 +39,26 @@ open a *Fix a translation* issue with the string's name.
 | `material_stone` | stone | pierre |
 | `material_wood` | wood | bois |
 | `material_glass` | glass | verre |
+| `playOut` | Play it out | Voir la solution |
+| `pause` | Pause | Pause |
+| `resume` | Play | Reprendre |
+| `stepForward` | Step forward | Coup suivant |
+| `stepBack` | Step back | Coup précédent |
+| `stop` | Stop | Arrêter |
+| `speed` | Speed | Vitesse |
+| `searching` | Looking for a way to finish… | Recherche d'une solution… |
+| `cancelSearch` | Stop searching | Arrêter la recherche |
+| `cannot` | The goal cannot be reached from here. | Impossible d'atteindre le trou d'arrivée à partir d'ici. |
+| `goBack` | Go back to where it can still be won | Revenir là où on peut encore gagner |
+| `ranOut` | The search ran out before it found a way. There may still be one. | La recherche s'est arrêtée avant de trouver une solution. Il en existe peut-être une. |
+| `noWayBack` | No earlier position can be won. | Aucune position précédente ne permet de gagner. |
+| `oneJump` | 1 jump | 1 saut |
+| `jumps` | {n} jumps | {n} sauts |
+| `withHelp` | with help | avec aide |
+| `withoutHelp` | without help | sans aide |
+| `playAgain` | Play again | Rejouer |
+| `oneLeft` | {n} peg left. | Il reste {n} bille. |
+| `left` | {n} pegs left. | Il reste {n} billes. |
 
 ## Challenge packs and their goals
 

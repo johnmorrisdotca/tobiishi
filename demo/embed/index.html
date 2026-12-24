@@ -10,7 +10,7 @@ import { STRINGS } from "../dist/play-entry.js";
 const query = new URLSearchParams(location.search);
 const game = document.createElement("tobiishi-game");
 game.setAttribute("size", "medium");
-for(const[name,choices]of[["shape",SHAPES],["material",MATERIALS],["theme",["auto","light","dark"]],["size",["small","medium","large"]],["lang",["en","ja","fr"]],["language",["en","ja","fr"]]])if(choices.includes(query.get(name)))game.setAttribute(name,query.get(name));
+for(const[name,choices]of[["shape",SHAPES],["material",MATERIALS],["view",["flat","3d"]],["theme",["auto","light","dark"]],["size",["small","medium","large"]],["lang",["en","ja","fr"]],["language",["en","ja","fr"]]])if(choices.includes(query.get(name)))game.setAttribute(name,query.get(name));
 for(const[name,min,max]of[["width",100,2000],["challenge-jumps",1,100]]){const value=query.get(name);if(value!==null&&/^\d+$/.test(value)&&Number(value)>=min&&Number(value)<=max)game.setAttribute(name,value);}
 for(const name of["controls","just-board"])if(query.has(name)&&["","true","on","1","false","off","no","0"].includes(query.get(name).trim().toLowerCase()))game.setAttribute(name,query.get(name));
 const seed = query.get("seed");

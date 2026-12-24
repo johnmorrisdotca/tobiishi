@@ -2,24 +2,46 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 22174,
-      "gzip": 7806
+      "minified": 22224,
+      "gzip": 7817
     },
     "./draw": {
       "minified": 1944,
       "gzip": 1050
     },
+    "./3d": {
+      "minified": 12954,
+      "gzip": 5781
+    },
     "./play": {
-      "minified": 26845,
-      "gzip": 9455
+      "minified": 26616,
+      "gzip": 9979,
+      "chunks": {
+        "count": 2,
+        "minified": 26723,
+        "gzip": 11076,
+        "largestGzip": 7231
+      }
     },
     "./element": {
-      "minified": 35244,
-      "gzip": 12032
+      "minified": 34667,
+      "gzip": 12392,
+      "chunks": {
+        "count": 2,
+        "minified": 27311,
+        "gzip": 11352,
+        "largestGzip": 7230
+      }
     },
     "./element/define": {
-      "minified": 35249,
-      "gzip": 12036
+      "minified": 34672,
+      "gzip": 12396,
+      "chunks": {
+        "count": 2,
+        "minified": 27311,
+        "gzip": 11363,
+        "largestGzip": 7230
+      }
     }
   }
 }

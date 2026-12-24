@@ -1,3 +1,4 @@
+import { boundsOf } from "../dist/draw.js";
 import { gameCode, gameFromCode, generateTobiishiChallenge, restart, TOBIISHI_CHALLENGE_PACKS } from "../dist/index.js";
 import { mount } from "../dist/play-entry.js";
 import { mountPanel } from "./embed-panel.js";
@@ -15,6 +16,9 @@ const WORDS = {
     readme: "Readme",
     foot: "Nine boards · Three stone materials · Keyboard and touch",
     release: "Open source · @johnmorrisdotca/tobiishi",
+    boardView: "Board view",
+    viewFlat: "Flat",
+    viewSolid: "3D",
     challengePacks: "Short goal challenges",
     boardPack: "Board pack",
     difficulty: "Difficulty",
@@ -59,6 +63,9 @@ const WORDS = {
     readme: "説明書",
     foot: "9種類の盤・3種類の石・キーボードとタッチ操作",
     release: "オープンソース · @johnmorrisdotca/tobiishi",
+    boardView: "盤の見え方",
+    viewFlat: "平面",
+    viewSolid: "立体",
     challengePacks: "ゴール付きの短い問題",
     boardPack: "盤のパック",
     difficulty: "難易度",
@@ -104,6 +111,20 @@ let player;
 let activeChallenge = null;
 let languageState;
 let preferredMaterial = "stone";
+const VIEW_KEY = "tobiishi-view";
+const HOME_TILT = 35;
+let view = params.get("view");
+if (!["flat", "3d"].includes(view)) {
+  try {
+    view = localStorage.getItem(VIEW_KEY);
+  } catch {
+    view = null;
+  }
+}
+if (view !== "3d") view = "flat";
+let camera = { yaw: 0, tilt: HOME_TILT, zoom: 1, panX: 0, panY: 0 };
+const turn = select("turn");
+const turnFrame = select("turn-frame");
 
 function populatePacks(language) {
   const selected = packSelector.value;
@@ -162,6 +183,8 @@ function saveProgress(next) {
     /* Browser storage is optional. */
   }
   gameHost.dataset.helped = String(next.helped);
+  const box = boundsOf(next);
+  gameHost.style.setProperty("--ratio", String(box.width / box.height));
 }
 
 function show(language, game, challenge = activeChallenge) {
@@ -175,6 +198,12 @@ function show(language, game, challenge = activeChallenge) {
     ...(challenge ? { challenge, shape: challenge.game.board.name } : {}),
     ...(game ? { game } : {}),
     material,
+    view,
+    camera,
+    onView: (next) => {
+      camera = next;
+      turn.set({ yaw: next.yaw, tilt: next.tilt - HOME_TILT });
+    },
     onChange: saveProgress,
   });
   saveProgress(player.getGame());
@@ -195,6 +224,7 @@ function playSelectedChallenge() {
       goal: challenge.goal.id,
       difficulty: challenge.difficulty,
       lang: languageState.lang,
+      ...(view === "3d" ? { view } : {}),
     });
     history.replaceState(history.state, "", `${location.pathname}?${query}`);
   } catch {
@@ -249,6 +279,50 @@ function restore(language) {
   show(language, game ?? undefined, null);
 }
 
+/** The view controls work on a frame lying over the board: they learn its size for moving a zoomed board, and take no press from it. */
+function frameBoard() {
+  const board = gameHost.querySelector(".board");
+  if (!board) return;
+  Object.assign(turnFrame.style, {
+    left: `${board.offsetLeft}px`,
+    top: `${board.offsetTop}px`,
+    width: `${board.offsetWidth}px`,
+    height: `${board.offsetHeight}px`,
+  });
+}
+new ResizeObserver(frameBoard).observe(gameHost);
+turn.addEventListener("kazoku-viewchange", ({ detail }) => {
+  if (view !== "3d" || !player) return;
+  const board = gameHost.querySelector(".board");
+  const unit = boundsOf(player.getGame()).width / (board?.clientWidth || 1);
+  camera = {
+    yaw: detail.yaw,
+    tilt: HOME_TILT + detail.tilt,
+    zoom: detail.zoom,
+    panX: detail.panX * unit,
+    panY: detail.panY * unit,
+  };
+  player.set({ camera });
+});
+
+function showView() {
+  for (const button of select("view-choice").querySelectorAll("button"))
+    button.setAttribute("aria-pressed", String(button.dataset.value === view));
+  select("turn-row").dataset.off = String(view !== "3d");
+  if (view !== "3d") turn.pause?.();
+}
+for (const button of select("view-choice").querySelectorAll("button"))
+  button.addEventListener("click", () => {
+    view = button.dataset.value;
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      /* Browser storage is optional. */
+    }
+    showView();
+    player.set({ view });
+  });
+
 languageState = familyLanguage({
   id: "tobiishi",
   words: WORDS,
@@ -264,6 +338,23 @@ populateGoals(languageState.lang);
 if (params.has("goal")) goalSelector.value = params.get("goal");
 if (params.has("difficulty")) difficultySelector.value = params.get("difficulty");
 restore(languageState.lang);
+showView();
+/** With reduced motion the board is not offered to turn by itself. */
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function followMotion() {
+  const own = '[data-g="axes"], [data-g="pacing"], [data-b="play"], [data-b="pace-now"]';
+  for (const part of turn.shadowRoot?.querySelectorAll(own) ?? [])
+    part.style.display = lessMotion.matches ? "none" : "";
+  if (lessMotion.matches) turn.pause?.();
+}
+lessMotion.addEventListener("change", followMotion);
+customElements.whenDefined("kazoku-view-controls").then(() => {
+  turn.view = turnFrame;
+  followMotion();
+  // The board never rolls, so the controls do not offer it.
+  turn.shadowRoot?.querySelector('[data-b="axis-roll"]')?.style.setProperty("display", "none");
+  frameBoard();
+});
 mountPanel();
 window.tobiishi = { getGame: () => player.getGame() };
 

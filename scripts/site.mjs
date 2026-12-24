@@ -147,7 +147,12 @@ writeFileSync(
 
 const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
 await bundle({
-  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  stdin: {
+    contents: ["page-frame", "view-controls"]
+      .map((part) => `import "@johnmorrisdotca/kazoku-ui/${part}/define";`)
+      .join(""),
+    resolveDir: process.cwd(),
+  },
   outfile: "site/page-frame.js",
 });
 // "Put it in your page": Kazoku UI's embed panel, filled with this package's choices and code.

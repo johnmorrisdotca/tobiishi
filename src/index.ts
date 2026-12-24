@@ -15,4 +15,4 @@ export { TAGS, type TobiishiTag, type TobiishiTagId } from "./tags.data.js";
  * ```
  */
 
-export const VERSION = "0.5.1";
+export const VERSION = "0.6.0";

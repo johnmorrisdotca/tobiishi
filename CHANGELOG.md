@@ -6,13 +6,21 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
 ### Added
 
+- A 3D board: `view: "3d"` in the player, `view="3d"` on the element, and `draw3d` in the new `./3d` entry, which returns SVG text and needs no page. Drag to turn and tilt it, or use Shift and the arrow keys. The flat drawing is still the default, and the player loads the 3D code only when it is asked for.
+- A result when a game ends: the jumps made and whether help was used, or the pegs left when no jump remains.
+- Play it out: the player finds a way to finish and plays it, with pause, step forward and back, speed and stop. It says when the goal cannot be reached and offers to go back, and says when its search ran out. A game finished this way counts as helped.
+- `PLAY_WORDS` in `./play`: the words of these controls in English, Japanese and French.
+- The demo, the builder and the embed code offer the flat or 3D view. The demo has controls for the angle, tilt and zoom, and turns the board by itself on request.
 - The demo has "Put it in your page": choose a board, a material and a size, see the result and copy the code for HTML, an ES module, React, Vue or an iframe.
 - A tested guide to using the package in your own project, and Japanese versions of every guide.
 
 ### Changed
 
+- While a result shows, the player's Play again, New challenge and Undo take the place of the other buttons.
 - The demo, the builder and the embed page carry the family's page header and credit line, from Kazoku UI.
 
 ### Fixed

@@ -1,6 +1,6 @@
 # Tobiishi's words, in English and Japanese
 
-Made from `src/strings.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.
+Made from `src/strings.ts`, `src/play-words.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name.
@@ -39,6 +39,26 @@ open a *Fix a translation* issue with the string's name.
 | `material_stone` | stone | 石 |
 | `material_wood` | wood | 木 |
 | `material_glass` | glass | ガラス |
+| `playOut` | Play it out | 自動で最後まで |
+| `pause` | Pause | 一時停止 |
+| `resume` | Play | 再生 |
+| `stepForward` | Step forward | 1手進む |
+| `stepBack` | Step back | 1手戻る |
+| `stop` | Stop | やめる |
+| `speed` | Speed | 速さ |
+| `searching` | Looking for a way to finish… | 最後までの手順を探しています… |
+| `cancelSearch` | Stop searching | 探すのをやめる |
+| `cannot` | The goal cannot be reached from here. | ここからはゴールできません。 |
+| `goBack` | Go back to where it can still be won | まだ解けるところまで戻る |
+| `ranOut` | The search ran out before it found a way. There may still be one. | 手順を探しきれませんでした。まだ解けるかもしれません。 |
+| `noWayBack` | No earlier position can be won. | どこまで戻っても解けません。 |
+| `oneJump` | 1 jump | 1手 |
+| `jumps` | {n} jumps | {n}手 |
+| `withHelp` | with help | 手助けあり |
+| `withoutHelp` | without help | 手助けなし |
+| `playAgain` | Play again | もう一度 |
+| `oneLeft` | {n} peg left. | 石が{n}個残りました。 |
+| `left` | {n} pegs left. | 石が{n}個残りました。 |
 
 ## Challenge packs and their goals
 

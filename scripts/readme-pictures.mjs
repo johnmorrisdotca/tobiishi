@@ -14,6 +14,23 @@ const choose = (shape, material) => async (page) => {
   await page.waitForSelector(`${BOARD} svg`);
 };
 
+/** The solid board in one material, after its first jump. */
+const solid = (subject, material) => ({
+  subject,
+  views: ["desk"],
+  scale: 2,
+  url: "/?lang=en&view=3d",
+  ready: `${BOARD} svg[data-view="3d"]`,
+  target: BOARD,
+  async prepare(page) {
+    await choose("english", material)(page);
+    const move = await page.evaluate(async () => (await import("/dist/index.js")).classicEnglish().answer[0]);
+    await page.locator(`.cell[data-cell="${move.from}"]`).click();
+    await page.locator(`.cell[data-cell="${move.to}"]`).click();
+    await page.waitForTimeout(800);
+  },
+});
+
 /** One board, cropped to the board. */
 const board = (subject, shape, material) => ({
   subject,
@@ -61,6 +78,9 @@ await takePictures({
     // The three materials, on the same hexagon.
     board("wood", "hexagon", "wood"),
     board("glass", "hexagon", "glass"),
+    solid("solid-stone", "stone"),
+    solid("solid-wood", "wood"),
+    solid("solid-glass", "glass"),
     // A short goal challenge: the pack, the goal and the difficulty chosen, then played.
     {
       subject: "challenge",

@@ -7,6 +7,7 @@ export function mountPanel() {
   const rows = {
     shape: document.getElementById("embed-shape"),
     material: document.getElementById("embed-material"),
+    view: document.getElementById("embed-view"),
     size: document.getElementById("embed-size"),
   };
   const choices = { ...USUAL };
