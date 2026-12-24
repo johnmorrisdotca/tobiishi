@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { test } from "vitest";
 import { TOBIISHI_CHALLENGE_PACKS } from "../src/index.js";
-import { STRINGS } from "../src/play-entry.js";
+import { PLAY_WORDS, STRINGS as PLAYER } from "../src/play-entry.js";
 import { TAG_DEFINITIONS } from "../src/tags.data.js";
 
+const STRINGS = Object.fromEntries(
+  Object.keys(PLAYER).map((language) => [language, { ...PLAYER[language], ...PLAY_WORDS[language] }]),
+);
 const places = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 test("every language has every English line, and the challenge packs are named in each", () => {
@@ -31,7 +34,7 @@ for (const [code, name] of [
     const lines = [
       `# Tobiishi's words, in English and ${name}`,
       "",
-      "Made from `src/strings.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.",
+      "Made from `src/strings.ts`, `src/play-words.ts`, the challenge packs in `src/challenges.ts` and the vocabulary in `src/tags.data.ts`; a test holds this list to the source.",
       "",
       `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
       "open a *Fix a translation* issue with the string's name.",
