@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/tobiishi",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Tobiishi 飛び石 — Peg solitaire: nine classic, shaped, wide and tall boards, immutable rules, seeded solvable challenges, SVG drawing and accessible English/Japanese play. Zero runtime dependencies.",
   "type": "module",
   "author": "John Morris",
@@ -79,7 +79,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.17.1",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3",
     "@playwright/test": "1.63.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -106,6 +106,12 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "family": {
+    "ownButtons": {
+      ".game-screen .tobiishi .controls button": "The buttons the game itself draws under its board, on the green table.",
+      ".game-screen .tobiishi:has(.board[data-zoomed]) .controls button": "The same buttons while a zoomed board runs behind them."
+    }
   },
   "keywords": [
     "3d",

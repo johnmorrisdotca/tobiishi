@@ -1,10 +1,9 @@
 /* Tobiishi's own layout, after the unchanged family.css. */
-:root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
-}
-kazoku-page-header {
-  margin-bottom: 12px;
+/* The words above the tabs are short here, so a phone keeps less room for them and shows the board with its buttons at once. */
+@media (max-width: 699px) {
+  :root {
+    --intro-room: 13.75rem;
+  }
 }
 .layout {
   display: grid;
@@ -103,7 +102,19 @@ aside p {
   /* On a phone the board comes first, so that it and its buttons fit one screen. */
   .game-screen {
     order: -1;
-    padding: 10px 8px;
+    margin: -14px -15px 0;
+    padding: 6px 8px;
+  }
+  .game-screen .tobiishi .status {
+    min-height: 1.25rem;
+    line-height: 1.25rem;
+    margin: 0 0 4px;
+  }
+  .game-screen .tobiishi .controls {
+    row-gap: 4px;
+  }
+  .game-screen .panel-head {
+    margin-bottom: 2px;
   }
 }
 
@@ -114,39 +125,7 @@ aside {
   background: var(--surface);
 }
 
-/* The header keeps the same rows and height in both languages. */
-header .intro {
-  flex: 1 1 0;
-}
-header .name a {
-  white-space: nowrap;
-}
-@media (max-width: 1099px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 480px) {
-  header nav a {
-    min-width: 24px;
-    padding: 0 2px;
-  }
-}
-@media (max-width: 599px) {
-  kazoku-page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 2.75rem;
-  }
-  kazoku-page-header p {
-    margin: 0;
-  }
-}
-
 .embed-own {
-  margin-top: 20px;
   display: grid;
   gap: 10px;
 }
@@ -184,6 +163,13 @@ header .name a {
 }
 .game-screen .panel-head h2 {
   margin: 0;
+}
+/* The solid board is drawn a little over this row: only the row's buttons take a press. */
+.game-screen .panel-head {
+  pointer-events: none;
+}
+.game-screen .panel-head button {
+  pointer-events: auto;
 }
 .view-row {
   margin: 0;
@@ -223,7 +209,7 @@ header .name a {
     padding-top: 12px;
   }
   .game-screen .tobiishi .board {
-    max-width: calc((100svh - 352px) * var(--ratio, 1));
+    max-width: calc((100svh - 428px) * var(--ratio, 1));
     margin-inline: auto;
   }
 }
