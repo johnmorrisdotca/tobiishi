@@ -10,7 +10,7 @@ const speak = async (page, lang) => {
 test("Put it in your page follows the choices and the language, and shows the board", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#embed-panel");
   const panel = page.locator("#embed-panel");
   await expect(panel.locator("pre")).toContainText(snippet("html", USUAL).split("\n")[1]);
   await page.getByTestId("embed-shape").getByRole("button", { name: "Tall", exact: true }).click();
@@ -19,7 +19,7 @@ test("Put it in your page follows the choices and the language, and shows the bo
   await speak(page, "ja");
   await expect(page.locator("#embed-title")).toHaveText("自分のページに入れる");
   await expect(panel.locator("pre")).toContainText('lang="ja"');
-  await expect(page.locator('header [data-say="pageApi"]')).toHaveText("API");
+  await expect(page.locator('header nav > [data-say="pageApi"]')).toHaveText("API");
   expect(errors).toEqual([]);
 });
 
@@ -39,8 +39,20 @@ for (const path of ["/", "/builder.html"]) {
 }
 
 test("every page says what it is and where its pictures come from", async ({ page }) => {
-  for (const path of ["/", "/builder.html", "/embed/"]) {
+  await page.goto("/");
+  await expect(page.locator('footer a[href$="/tobiishi/blob/main/LICENSE"]').first()).toBeVisible();
+  for (const path of ["/builder.html", "/embed/"]) {
     await page.goto(path);
     await expect(page.locator("kazoku-page-credits")).toBeVisible();
   }
+});
+
+test("How to play explains the game in both languages, and Play brings the board back", async ({ page }) => {
+  await page.goto("/#how");
+  const facts = page.locator("#how .fam-facts dd");
+  await expect(facts).toHaveText(Array(5).fill(/[a-z]/));
+  await speak(page, "ja");
+  await expect(facts).toHaveText(Array(5).fill(/[ぁ-ん]/));
+  await page.locator('[data-family-tabs] [role="tab"][href="#play"]').click();
+  await expect(page.locator("#game .board")).toBeVisible();
 });

@@ -30,6 +30,17 @@ const WORDS = {
     challengeStarted: "{pack} · {goal} · {difficulty}. A complete answer is built into the hint.",
     challengeSaved: "Challenge progress is saved on this device.",
     freePlay: "Free play. Choose a board below or start a goal challenge.",
+    howGoal: "The goal",
+    howGoalText: "Take away every peg but one. In a challenge, the last peg must end in the marked hole.",
+    howJump: "A jump",
+    howJumpText:
+      "Choose a peg, then an empty hole two steps away with a peg between them. Your peg lands there and the peg it jumped over is taken off.",
+    howHelp: "Stuck?",
+    howHelpText: "Undo takes back a jump, Hint shows the next one, and Play it out finishes the board for you.",
+    howEnd: "The end",
+    howEndText: "The game is over when no peg can jump. The fewer pegs left, the better.",
+    howChallenge: "Short challenges",
+    howChallengeText: "Pick a board pack, how hard it is and a target hole. Each one can be solved in 3, 6 or 9 jumps.",
     embedTitle: "Put it in your page",
     embedText: "Choose a board and a look, then copy the code for your page.",
     boardShape: "Board shape",
@@ -77,6 +88,18 @@ const WORDS = {
     challengeStarted: "{pack} · {goal} · {difficulty}。ヒントには完成までの手順が入っています。",
     challengeSaved: "問題の進行をこの端末に保存しました。",
     freePlay: "自由に遊ぶモードです。下から盤を選ぶか、ゴール付きの問題を始めます。",
+    howGoal: "目標",
+    howGoalText: "石を取っていき、最後の1つだけを残します。問題では、最後の石を目印の穴に残します。",
+    howJump: "飛び越え方",
+    howJumpText:
+      "石を選び、となりの石の向こうにある空いた穴を選びます。石がそこへ移り、飛び越えられた石は盤から取れます。",
+    howHelp: "困ったとき",
+    howHelpText:
+      "「戻す」で1手前に戻り、「ヒント」で次の手がわかります。「自動で最後まで」を押すと、残りを自動で進めます。",
+    howEnd: "終わり方",
+    howEndText: "飛び越えられる石がなくなると終わりです。残った石が少ないほど、よい結果です。",
+    howChallenge: "短い問題",
+    howChallengeText: "盤のパック、難易度、ゴールの穴を選びます。どの問題も3手、6手、9手のどれかで解けます。",
     embedTitle: "自分のページに入れる",
     embedText: "盤と見た目を選んで、ページ用のコードをコピーできます。",
     boardShape: "盤の形",
@@ -359,8 +382,7 @@ mountPanel();
 window.tobiishi = { getGame: () => player.getGame() };
 
 function docsLink(language) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink(languageState.lang);

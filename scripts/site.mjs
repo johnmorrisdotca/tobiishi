@@ -12,31 +12,17 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tobiishi";
 const ALT =
   "Tobiishi: three peg solitaire boards drawn as SVG, the English cross in stone, a hexagon in wood and a heart in glass.";
-const ICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='68' font-size='34' text-anchor='middle' fill='%23f3efe4'%3E飛び石%3C/text%3E%3C/svg%3E";
 
-const HEADER = {
-  en: {
-    name: "Tobiishi 飛び石",
-    what: "Peg solitaire",
-    description: "Jump a stone over its neighbour, on nine boards.",
-  },
-  ja: {
-    name: "飛び石 Tobiishi",
-    what: "ペグ・ソリティア",
-    description: "隣の石を飛び越えて遊ぶパズルです。盤は9種類あります。",
-  },
-};
 const BUILDER_HEADER = {
   en: {
     name: "Tobiishi 飛び石",
@@ -49,14 +35,8 @@ const BUILDER_HEADER = {
     description: "盤を選んで、ページに入れるコードをコピーできます。",
   },
 };
-const credits = () =>
-  pageCreditsHtml(
-    {
-      en: ["Tobiishi draws its own boards and stones (MIT)."],
-      ja: ["盤と石は Tobiishi 独自の絵です（MIT）。"],
-    },
-    { href: "https://github.com/johnmorrisdotca/tobiishi/blob/main/LICENSE" },
-  );
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
 const filled = (html, frame) => html.replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
 
 rmSync("site", { recursive: true, force: true });
@@ -83,7 +63,7 @@ const parts = {
     ],
   }),
   "<!-- family:unreviewed -->": familyUnreviewed({ id }),
-  "<!-- family:footer -->": familyFooter({ id }),
+  "<!-- family:footer -->": footer,
   "<!-- family:script -->": `<script>${FAMILY_SCRIPT}</script>`,
 };
 let page = readFileSync("demo/index.html", "utf8");
@@ -91,11 +71,9 @@ for (const [mark, part] of Object.entries(parts)) {
   if (!page.includes(mark)) throw new Error(`demo/index.html has no ${mark}`);
   page = page.replace(mark, () => part);
 }
-writeFileSync("site/index.html", filled(page, { header: pageHeaderHtml(HEADER), credits: credits() }));
+writeFileSync("site/index.html", withFamilyTabs(page, { id, api: "api.html" }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Tobiishi", icon: ICON }));
 
 writeFileSync(
   "site/family-embed-builder.js",
@@ -110,13 +88,12 @@ const builderParts = {
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer: footer,
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page-frame.js"></script>`,
@@ -128,7 +105,10 @@ writeFileSync(
       /<!-- ?family:([A-Za-z]+) ?-->/g,
       (_match, key) => builderParts[key],
     ),
-    { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() },
+    {
+      header: pageHeaderHtml(BUILDER_HEADER),
+      credits: pageCreditsHtml({ en: [credits.en], ja: [credits.ja] }, { href: credits.href }),
+    },
   ),
 );
 for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);

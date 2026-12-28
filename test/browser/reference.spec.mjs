@@ -38,7 +38,9 @@ test("the API reference covers every entry and fits a phone", async ({ page }) =
 
 test("the development server serves Docs and machine-readable documentation", async ({ page, request }) => {
   await page.goto("/");
-  await page.locator('[data-say="pageDocs"]').click();
+  const docs = page.locator('header nav > [data-say="pageDocs"]');
+  if (!(await docs.isVisible())) await page.locator("header kazoku-menu.fam-menu .opener").click();
+  await page.locator('header [data-say="pageDocs"]').filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/docs\/index\.html$/);
   await expect(page.locator("h1")).toContainText("Peg solitaire");
   const response = await request.get("/llms.txt");
