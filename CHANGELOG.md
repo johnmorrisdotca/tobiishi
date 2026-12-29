@@ -6,10 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-28
+
 ### Fixed
 
-- Replacing the game as Play it out starts leaves the new game ready to play. Keyboard focus moves to Pause when Step back is unavailable. / 自動再生が始まるときにゲームを替えると、新しいゲームをすぐに遊べます。ひとつ戻れないときは、キーボードのフォーカスが一時停止に移ります。
-- The player reports the view shown by the 3D board. Changing the element's camera options now turns the board in place. / 立体の盤に表示されている視点を取得できます。要素の視点の設定を変えると、その場で盤が回ります。
+- Replacing the game as Play it out starts leaves the new game ready to play. Keyboard focus moves to Pause when Step back is unavailable. / 「自動で最後まで」が始まるときにゲームを入れ替えても、新しいゲームをそのまま遊べます。「1手戻る」が使えないときは、キーボードのフォーカスが「一時停止」に移ります。
+- The player reports the view shown by the 3D board. Changing the element's camera options now turns the board in place. / プレーヤーから、立体の盤に表示中の視点を取得できます。要素の視点の設定を変えると、その場で盤が回ります。
 
 ## [0.6.1] - 2026-12-28
 
