@@ -73,6 +73,7 @@ export class TobiishiGame extends ElementBase {
   #options: TobiishiElementOptions = {};
   #gameKey = "";
   #lookKey = "";
+  #cameraKey = "";
   #media: MediaQueryList | null = null;
   #languageWatch: MutationObserver | null = null;
   #mediaChange = (): void => {
@@ -310,8 +311,12 @@ export class TobiishiGame extends ElementBase {
       const key = JSON.stringify([shape, seed, jumps, this.#options.game, this.#options.challenge]);
       const look = this.#look();
       const lookKey = JSON.stringify(look);
+      const cameraKey = JSON.stringify(this.#options.camera ?? {});
       if (key === this.#gameKey && this.#player !== null) {
+        // A change of language or theme must keep the player's own turns.
+        if (cameraKey !== this.#cameraKey) this.#player.set({ camera: this.#options.camera });
         if (lookKey !== this.#lookKey) this.#player.set(look);
+        this.#cameraKey = cameraKey;
         this.#lookKey = lookKey;
         return;
       }
@@ -345,6 +350,7 @@ export class TobiishiGame extends ElementBase {
       });
       this.#gameKey = key;
       this.#lookKey = lookKey;
+      this.#cameraKey = cameraKey;
       this.dispatchEvent(
         new CustomEvent("tobiishi-load", {
           bubbles: true,
