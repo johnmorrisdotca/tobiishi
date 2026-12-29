@@ -131,7 +131,11 @@ test("it says when no earlier position can be won either", () => {
 
 test("a search can be cancelled part way, and nothing moves", () => {
   // Nine independent jumps give more than 400 positions to try.
-  const start = line("cancel", Array.from({ length: 45 }, (_, i) => i % 5 < 2), 2);
+  const start = line(
+    "cancel",
+    Array.from({ length: 45 }, (_, i) => i % 5 < 2),
+    2,
+  );
   const { playout, game } = player(start, { game: start, answer: [], seed: "cancel" });
   playout.start();
   const clock = vi.spyOn(Date, "now").mockReturnValueOnce(0).mockReturnValueOnce(12);
