@@ -76,6 +76,37 @@ test("play it out from the player, and a tap takes the game back", () => {
   expect(find(".tray").textContent).toContain("with help");
 });
 
+test("replacing the game when help is marked stops playback", () => {
+  vi.useFakeTimers();
+  const next = start();
+  const { player, action } = open({
+    game: undefined,
+    onChange: (game) => {
+      if (game.helped) player.setGame(next);
+    },
+  });
+  action("playout").click();
+  expect(player.getGame()).toBe(next);
+  expect(action("playout")).not.toBeNull();
+  expect(action("pause")).toBeNull();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("starting playback with no moves yet focuses Pause", () => {
+  vi.useFakeTimers();
+  const { action } = open({ game: undefined });
+  action("playout").focus();
+  action("playout").click();
+  expect(action("step-back").disabled).toBe(true);
+  expect(document.activeElement).toBe(action("pause"));
+});
+
+test("the initial camera reports the view drawn when the 3D board loads", async () => {
+  const { host, player } = open({ view: "3d", camera: { yaw: 180, tilt: 90 } });
+  await solid(host);
+  expect(player.getCamera()).toEqual({ yaw: -180, tilt: 60, zoom: 1, panX: 0, panY: 0 });
+});
+
 test("the 3D view draws, plays the same, moves focus by the screen and turns", async () => {
   const onView = vi.fn();
   const { host, player, find, cell } = open({ view: "3d", onView });
@@ -149,6 +180,23 @@ test("the element takes view=3d and goes back to flat", async () => {
   expect(element.view).toBe("3d");
   element.view = "flat";
   expect(element.querySelector("svg[data-view='3d']")).toBeNull();
+});
+
+test("camera options turn a connected element and a language change keeps the player's turn", async () => {
+  const element = document.createElement("tobiishi-game") as TobiishiGame;
+  element.options = { view: "3d" };
+  document.body.append(element);
+  await solid(element);
+  const player = element.player!;
+  const hole = element.querySelector<HTMLButtonElement>('[data-cell="0"]')!;
+  const before = hole.style.left;
+  element.options = { view: "3d", camera: { yaw: 90 } };
+  expect(element.player).toBe(player);
+  expect(player.getCamera().yaw).toBe(90);
+  await vi.waitFor(() => expect(hole.style.left).not.toBe(before));
+  hole.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true }));
+  element.language = "fr";
+  expect(player.getCamera().yaw).toBe(105);
 });
 
 test("the messages under the buttons are said once, by the status line alone", () => {

@@ -130,13 +130,23 @@ test("it says when no earlier position can be won either", () => {
 });
 
 test("a search can be cancelled part way, and nothing moves", () => {
-  const challenge = challengeOf("english", "cancel", 20);
-  const { playout, game } = player(challenge.game, { ...challenge, answer: [] });
+  // Nine independent jumps give more than 400 positions to try.
+  const start = line(
+    "cancel",
+    Array.from({ length: 45 }, (_, i) => i % 5 < 2),
+    2,
+  );
+  const { playout, game } = player(start, { game: start, answer: [], seed: "cancel" });
   playout.start();
+  const clock = vi.spyOn(Date, "now").mockReturnValueOnce(0).mockReturnValueOnce(12);
+  vi.advanceTimersToNextTimer();
+  clock.mockRestore();
+  expect(playout.state()).toBe("searching");
+  expect(vi.getTimerCount()).toBe(1);
   playout.stop();
-  vi.runAllTimers();
+  expect(vi.getTimerCount()).toBe(0);
   expect(playout.state()).toBe("idle");
-  expect(game()).toBe(challenge.game);
+  expect(game()).toBe(start);
 });
 
 test("the sliced search agrees with solve, and a spent budget is a limit and never a proof", () => {

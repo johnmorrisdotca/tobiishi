@@ -24,11 +24,22 @@ test("a short challenge is played to the end on the 3D board", async ({ page, ha
     const hole = page.locator(`#game .cell[data-cell="${cell}"]`);
     return hasTouch ? hole.tap() : hole.click();
   };
-  for (const jump of answer) {
+  const positions = () =>
+    page.locator("#game").evaluate((game) => {
+      const board = game.querySelector(".board");
+      const tray = game.querySelector(".tray");
+      return [board.offsetTop, board.offsetHeight, tray.offsetTop];
+    });
+  for (const jump of answer.slice(0, -1)) {
     await press(jump.from);
     await press(jump.to);
   }
+  const last = answer.at(-1);
+  await press(last.from);
+  const before = await positions();
+  await press(last.to);
   await expect(status(page)).toContainText("Solved");
+  expect(await positions()).toEqual(before);
   await expect(page.locator("#game .tray")).toContainText(`${answer.length} jumps · without help`);
   for (const name of ["Play again", "New challenge", "Undo"])
     await expect(page.locator("#game").getByRole("button", { name, exact: true })).toHaveCount(1);

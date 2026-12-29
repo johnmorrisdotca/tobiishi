@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Replacing the game as Play it out starts leaves the new game ready to play. Keyboard focus moves to Pause when Step back is unavailable. / 自動再生が始まるときにゲームを替えると、新しいゲームをすぐに遊べます。ひとつ戻れないときは、キーボードのフォーカスが一時停止に移ります。
+- The player reports the view shown by the 3D board. Changing the element's camera options now turns the board in place. / 立体の盤に表示されている視点を取得できます。要素の視点の設定を変えると、その場で盤が回ります。
+
 ## [0.6.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

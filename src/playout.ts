@@ -76,9 +76,9 @@ export function createPlayout(host: {
   }
   function play(jumps: Jump[]): void {
     queue = [...jumps];
+    state = queue.length ? "playing" : "idle";
     host.apply(markHelped(host.game()));
-    become(queue.length ? "playing" : "idle");
-    if (queue.length) schedule(PACE / speed / 3);
+    if (state === "playing" && queue.length) schedule(PACE / speed / 3);
   }
   /** Search without holding the page: one slice, then let it draw and listen. */
   function search(position: Game, done: (status: "solved" | "impossible" | "limit", jumps: Jump[]) => void): void {

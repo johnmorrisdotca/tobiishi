@@ -158,6 +158,7 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
     void import("./board3d.js").then(
       (code) => {
         solidCode = code;
+        camera = code.viewOf(camera);
         if (!destroyed) render();
       },
       () => undefined,
@@ -299,8 +300,8 @@ export function mount(host: HTMLElement, options: MountOptions = {}): Player {
     if (hadFocus) {
       const node = focusedAction
         ? (current.settingsHost?.querySelector<HTMLElement>(`[data-action="${focusedAction}"]`) ??
-          root.querySelector<HTMLElement>(`[data-action="${focusedAction}"]`) ??
-          tray.querySelector<HTMLElement>("button"))
+          root.querySelector<HTMLElement>(`[data-action="${focusedAction}"]:not([disabled])`) ??
+          tray.querySelector<HTMLElement>("button:not([disabled])"))
         : board.querySelector<HTMLButtonElement>(`button[data-cell="${focusCell}"]`);
       node?.focus();
     }
