@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-28
+
 ### Fixed
 
 - Replacing the game as Play it out starts leaves the new game ready to play. Keyboard focus moves to Pause when Step back is unavailable. / 「自動で最後まで」が始まるときにゲームを入れ替えても、新しいゲームをそのまま遊べます。「1手戻る」が使えないときは、キーボードのフォーカスが「一時停止」に移ります。

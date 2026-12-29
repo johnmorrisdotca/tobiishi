@@ -783,9 +783,9 @@ Bug reports and pull requests are welcome in the [issues](https://github.com/joh
 
 ## Changes / 変更履歴
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.1, updates the header, tabs, buttons and footer on the demo and documentation sites.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.6.2, updates the header, tabs, buttons and footer on the demo and documentation sites.
 
-各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.1 では、デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを新しくしました。
+各リリースの内容は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.6.2 では、デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを新しくしました。
 
 ## Licence / ライセンス
 
