@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
 ### Changed
 
 - The embed builder shows the limits for width and spoken labels. Open is available with whole pixels and a label of up to 200 characters. / 埋め込みコードの作成画面で、幅と読み上げる名前の制限を表示します。幅が整数のピクセル数で、名前が200文字以内なら、ゲームを開けます。
