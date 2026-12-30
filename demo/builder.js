@@ -145,8 +145,8 @@ const options = [
   row(
     "width",
     "number",
-    ["Width", "Pixels, fitting a narrower parent."],
-    ["幅", "ピクセルで指定します。狭い表示枠にも収まります。"],
+    ["Width", "Pixels, fitting a narrower parent. The embed page requires whole pixels."],
+    ["幅", "ピクセルで指定します。狭い表示枠にも収まります。埋め込みページでは整数で指定してください。"],
     { range: { min: 200, max: 1000, step: 10 } },
   ),
   row(
@@ -170,8 +170,8 @@ const options = [
   row(
     "label",
     "text",
-    ["Spoken label", "An optional screen-reader label."],
-    ["読み上げる名前", "スクリーンリーダー用の名前です。指定は任意です。"],
+    ["Spoken label", "An optional screen-reader label. The embed page accepts up to 200 characters."],
+    ["読み上げる名前", "スクリーンリーダー用の名前です。指定は任意です。埋め込みページでは200文字までです。"],
   ),
 ];
 const leftOut = {
@@ -250,7 +250,9 @@ const builder = familyEmbedBuilder({
       return null;
     }
     const frame = { ...settings, lang: settings.lang ?? page.lang };
-    panel.openHref = builder.embedAddress(options, frame, maker);
+    const canOpen =
+      (settings.width === undefined || Number.isInteger(settings.width)) && (settings.label?.length ?? 0) <= 200;
+    panel.openHref = canOpen ? builder.embedAddress(options, frame, maker) : "";
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
       return builder.codeFor(maker, format, options, frame);
     return undefined;

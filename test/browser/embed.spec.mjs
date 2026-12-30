@@ -28,6 +28,9 @@ test("the builder keeps its choices, nine tabs and three actions", async ({ page
   await expect(page.locator("#opt-shape option")).toHaveCount(9);
   await page.locator("#opt-shape").selectOption("heart");
   await expect(page.locator("#bld-stage tobiishi-game")).toHaveAttribute("shape", "heart");
+  const unset = page.locator('#opt-lang [data-value=""]');
+  await unset.click();
+  await expect(unset).toHaveAttribute("aria-pressed", "true");
   const address = "embed/?shape=heart&seed=tobiishi&size=medium&lang=ja";
   await expect(panel.locator('[part="open"]')).toHaveAttribute("href", address);
   const formats = [
@@ -48,21 +51,51 @@ test("the builder keeps its choices, nine tabs and three actions", async ({ page
     await tab.click();
     await expect(tab).toHaveAttribute("aria-selected", "true");
     await expect(code).toContainText(example);
+    if (format === "iframe") await expect(code).toContainText(address.replaceAll("&", "&amp;"));
     await expect(code).toContainText("heart");
     copied.push(await code.textContent());
     await copy.click();
   }
   await link.click();
   await expect(page.getByTestId("bld-copied")).toHaveText("リンクをコピーしました");
-  expect(await page.evaluate(() => globalThis.copied)).toEqual([...copied, page.url()]);
-  await page.reload();
-  await expect(panel.locator('[data-kind="url"]')).toHaveAttribute("aria-selected", "true");
-  await expect(code).toContainText(address);
+  const writes = await page.evaluate(() => globalThis.copied);
+  expect(writes).toEqual([...copied, page.url()]);
+  const reopened = await page.context().newPage();
+  await reopened.goto(writes.at(-1));
+  await expect(reopened.locator("#bld-stage tobiishi-game")).toHaveAttribute("shape", "heart");
+  await expect(reopened.locator('[data-kind="url"]')).toHaveAttribute("aria-selected", "true");
+  await expect(reopened.locator('[part="code"]')).toContainText(address);
+  await reopened.close();
   await reset.click();
   await expect(page.locator("#opt-shape")).toHaveValue("english");
   await expect(code).toContainText("shape=english");
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+test("Open requires whole pixels and a label of at most 200 characters", async ({ page }) => {
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  const open = panel.locator('[part="open"]');
+  const code = panel.locator('[part="code"]');
+  const game = page.locator("#bld-stage tobiishi-game");
+  await expect(open).toBeVisible();
+  await page.locator("#opt-width").fill("250.5");
+  await expect(game).toHaveAttribute("width", "250.5");
+  await expect(code).toContainText('width="250.5"');
+  await expect(open).toBeHidden();
+  await expect(panel.locator('[part="copy"]')).toBeEnabled();
+  await page.locator("#opt-width").fill("250");
+  await expect(open).toHaveAttribute("href", /width=250&/);
+  const label = "a".repeat(200);
+  await page.locator("#opt-label").fill(label);
+  await expect(open).toHaveAttribute("href", new RegExp(`label=${label}$`));
+  await page.locator("#opt-label").fill(`${label}b`);
+  await expect(game).toHaveAttribute("aria-label", `${label}b`);
+  await expect(code).toContainText(`label="${label}b"`);
+  await expect(open).toBeHidden();
+  await expect(panel.locator('[part="copy"]')).toBeEnabled();
+  await page.locator("#opt-label").fill("");
+  await expect(open).toHaveAttribute("href", /width=250&/);
 });
 test("the builder disables Copy and Open when the challenge length is invalid", async ({ page }) => {
   await page.goto("/builder.html?lang=en");

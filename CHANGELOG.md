@@ -8,6 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The embed builder shows the limits for width and spoken labels. Open is available with whole pixels and a label of up to 200 characters. / 埋め込みコードの作成画面で、幅と読み上げる名前の制限を表示します。幅を整数のピクセル数で指定し、名前を200文字以内にすると、ゲームを開けます。
+
 - The embed builder puts Copy code, Copy a link to this puzzle and Start again together below all nine tabs. You can open the game with your choices and read the guide in English or Japanese. / 埋め込みコードの作成画面では、9つのタブの下に「コードをコピー」「このパズルへのリンクをコピー」「最初からやり直す」をまとめました。選んだ設定でゲームを開いたり、英語や日本語でガイドを読んだりできます。
 
 ## [0.6.2] - 2026-12-28
