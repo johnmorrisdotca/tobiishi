@@ -1,8 +1,9 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { MATERIALS } from "./dist/draw.js";
 import { TOBIISHI_EMBED_OPTION_KEYS, TobiishiGame } from "./dist/element.js";
 import { SHAPES, VERSION } from "./dist/index.js";
 import "./dist/element-define.js";
-import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
+import { BUILDER_CREDITS, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
 
 const words = {
   en: {
@@ -203,6 +204,16 @@ function problem(settings) {
     ? null
     : "badJumps";
 }
+const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector("[part=copy]");
+// A click can finish a pending edit and disable Copy before the panel writes to the clipboard.
+copy.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled) event.stopImmediatePropagation();
+  },
+  true,
+);
 const builder = familyEmbedBuilder({
   id: "tobiishi",
   packageName: "@johnmorrisdotca/tobiishi",
@@ -210,6 +221,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/tobiishi/",
   title: "Tobiishi · peg solitaire",
   titleJa: "飛び石の埋め込み",
+  credits: ({ lang }) => [{ text: BUILDER_CREDITS[lang], href: BUILDER_CREDITS.href }],
   options,
   leftOut,
   groups: { game: { en: "The peg puzzle", ja: "パズルの設定" } },
@@ -232,9 +244,15 @@ const builder = familyEmbedBuilder({
     },
   },
   code: ({ maker, format, settings }) => {
-    if (problem(settings) !== null) return null;
+    copy.disabled = problem(settings) !== null;
+    if (copy.disabled) {
+      panel.openHref = "";
+      return null;
+    }
+    const frame = { ...settings, lang: settings.lang ?? page.lang };
+    panel.openHref = builder.embedAddress(options, frame, maker);
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, frame);
     return undefined;
   },
 });
@@ -272,6 +290,7 @@ mounted = builder.mount({
 });
 
 function docsLink() {
+  panel.docsHref = page.lang === "ja" ? "docs/ja/guides/embed-and-mount.html" : "docs/guides/embed-and-mount.html";
   for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
     link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }

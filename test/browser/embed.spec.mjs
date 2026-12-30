@@ -1,19 +1,104 @@
 import { expect, test } from "@playwright/test";
 
-test("the shared builder covers every option and copies every host format", async ({ page }) => {
+test("the builder keeps its choices, nine tabs and three actions", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    globalThis.copied = [];
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: (text) => globalThis.copied.push(text) } });
+  });
   await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage svg")).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
-  await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
-  await page.locator('#bld-makers [data-maker="game"]').click();
-  for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+  const panel = page.getByTestId("bld-embed");
+  const code = panel.locator('[part="code"]');
+  const copy = panel.locator('[part="copy"]');
+  const link = panel.getByTestId("bld-link");
+  const reset = panel.getByTestId("bld-reset");
+  await expect(copy).toHaveText("コードをコピー");
+  await expect(link).toHaveText("このパズルへのリンクをコピー");
+  await expect(reset).toHaveText("最初からやり直す");
+  await expect(panel.locator('[part="note"]')).toContainText("初期値");
+  await expect(panel.locator('[part="credit-link"]')).toHaveText("盤と石は Tobiishi 独自の絵です（MIT）。");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/guides/embed-and-mount.html");
+  await expect(panel.locator('[part="preview"]')).toBeHidden();
+  await expect(panel.locator('[part="size"]')).toBeHidden();
+  await expect(page.locator("#bld-makers [data-maker]")).toHaveCount(1);
+  await expect(page.locator("#bld-groups .family-bld-option")).toHaveCount(11);
+  await expect(page.locator("#opt-shape option")).toHaveCount(9);
+  await page.locator("#opt-shape").selectOption("heart");
+  await expect(page.locator("#bld-stage tobiishi-game")).toHaveAttribute("shape", "heart");
+  const address = "embed/?shape=heart&seed=tobiishi&size=medium&lang=ja";
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", address);
+  const formats = [
+    ["element", "<tobiishi-game"],
+    ["iframe", "<iframe"],
+    ["module", "document.createElement"],
+    ["react", "React 19"],
+    ["vue", "<script setup>"],
+    ["svelte", "<script>"],
+    ["angular", "@Component"],
+    ["html", "<tobiishi-game"],
+    ["url", address],
+  ];
+  await expect(panel.getByRole("tab")).toHaveCount(formats.length);
+  const copied = [];
+  for (const [format, example] of formats) {
+    const tab = panel.locator(`[data-kind="${format}"]`);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(code).toContainText(example);
+    await expect(code).toContainText("heart");
+    copied.push(await code.textContent());
+    await copy.click();
   }
+  await link.click();
+  await expect(page.getByTestId("bld-copied")).toHaveText("リンクをコピーしました");
+  expect(await page.evaluate(() => globalThis.copied)).toEqual([...copied, page.url()]);
+  await page.reload();
+  await expect(panel.locator('[data-kind="url"]')).toHaveAttribute("aria-selected", "true");
+  await expect(code).toContainText(address);
+  await reset.click();
+  await expect(page.locator("#opt-shape")).toHaveValue("english");
+  await expect(code).toContainText("shape=english");
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+test("the builder disables Copy and Open when the challenge length is invalid", async ({ page }) => {
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  const copy = panel.locator('[part="copy"]');
+  const open = panel.locator('[part="open"]');
+  await expect(panel.getByRole("tab")).toHaveText([
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ]);
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/guides/embed-and-mount.html");
+  await expect(panel.locator('[part="credit-link"]')).toHaveText("Tobiishi draws its own boards and stones (MIT).");
+  const writes = await page.evaluate(() => {
+    const values = [];
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: (text) => values.push(text) } });
+    const length = document.getElementById("opt-challenge-jumps");
+    length.value = "2.5";
+    length.dispatchEvent(new Event("input"));
+    document.getElementById("bld-embed").shadowRoot.querySelector("[part=copy]").click();
+    return values;
+  });
+  expect(writes).toEqual([]);
+  await expect(page.getByTestId("bld-note")).toContainText("whole challenge length");
+  await expect(copy).toBeDisabled();
+  await expect(open).toBeHidden();
+  await page.locator("#opt-challenge-jumps").fill("4");
+  await expect(copy).toBeEnabled();
+  await expect(open).toHaveAttribute("href", /challenge-jumps=4/);
+  await expect(panel.locator('[part="code"]')).toContainText('challenge-jumps="4"');
 });
 test("native state and player identity survive properties and page language changes", async ({ page }) => {
   await page.goto("/embed/?shape=english&size=small");
@@ -106,8 +191,9 @@ test("custom tags emit the original game shape across shadow roots", async ({ pa
 test("copied iframe forwards JSON detail and fits later taller board choices", async ({ page, baseURL }) => {
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage svg")).toBeVisible();
-  await page.locator('#bld-formats [data-format="iframe"]').click();
-  const code = (await page.locator("#bld-code").textContent())
+  const panel = page.getByTestId("bld-embed");
+  await panel.locator('[data-kind="iframe"]').click();
+  const code = (await panel.locator('[part="code"]').textContent())
     .replaceAll("https://johnmorrisdotca.github.io/tobiishi/", `${baseURL}/`)
     .replace('loading="lazy"', "");
   await page.route(`${baseURL}/article.html`, (route) =>

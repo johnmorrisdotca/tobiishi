@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The embed builder puts Copy code, Copy a link to this puzzle and Start again together below all nine tabs. You can open the game with your choices and read the guide in English or Japanese. / 埋め込みコードの作成画面では、9つのタブの下に「コードをコピー」「このパズルへのリンクをコピー」「最初からやり直す」をまとめました。選んだ設定でゲームを開いたり、英語や日本語でガイドを読んだりできます。
+
 ## [0.6.2] - 2026-12-28
 
 ### Fixed
