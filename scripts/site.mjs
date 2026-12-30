@@ -77,7 +77,7 @@ publishThumbnails(".", "site");
 
 writeFileSync(
   "site/family-embed-builder.js",
-  `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
+  `export const BUILDER_CREDITS = ${JSON.stringify(credits)};\nexport const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
   head: familyHead({
@@ -107,11 +107,11 @@ writeFileSync(
     ),
     {
       header: pageHeaderHtml(BUILDER_HEADER),
-      credits: pageCreditsHtml({ en: [credits.en], ja: [credits.ja] }, { href: credits.href }),
+      credits: pageCreditsHtml(undefined, { href: credits.href }),
     },
   ),
 );
-for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
+cpSync("demo/builder.css", "site/builder.css");
 
 // The embed page carries the small credit line.
 cpSync("demo/embed", "site/embed", { recursive: true });
@@ -126,6 +126,11 @@ writeFileSync(
 );
 
 const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  entryPoints: ["demo/builder.js"],
+  external: ["./dist/*", "./family-embed-builder.js"],
+  outfile: "site/builder.js",
+});
 await bundle({
   stdin: {
     contents: ["page-frame", "view-controls"]
