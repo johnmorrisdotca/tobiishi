@@ -107,7 +107,7 @@ writeFileSync(
     ),
     {
       header: pageHeaderHtml(BUILDER_HEADER),
-      credits: pageCreditsHtml({ en: [credits.en], ja: [credits.ja] }, { href: credits.href }),
+      credits: pageCreditsHtml(undefined, { href: credits.href }),
     },
   ),
 );
